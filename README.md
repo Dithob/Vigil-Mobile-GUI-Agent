@@ -2,8 +2,9 @@
 
 > 输入「沉淀经验 + 初步测试需求」→ 产出「完整测试用例」→ 产出「可执行自动化脚本」。
 
-当前状态：**P0 地基已完成**（`config` / `device` / `llm` / `cli` 可跑通并有单测；
-`perception` / `locator` / `runtime` / `orchestration` / 平台层待实现，见 `src/vigil/README.md` 的实现顺序）。
+当前状态：**P0 + P1 已完成**（`config` / `device` / `llm` / `cli` 可跑通并有单测；
+`perception` 感知层与 `locator` L0–L5 定位证据链已实现，含 ADB 驱动的三级/两级降级链；
+`runtime` / `orchestration` / 平台层待实现，见 `src/vigil/README.md` 的实现顺序）。
 
 - 技术栈：Python 3.11+ / Android 优先 / uiautomator2 / OpenAI 兼容 LLM 接口
 - 流水线三阶段：`知识注入` → `用例生成` → `脚本生成`
