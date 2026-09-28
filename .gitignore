@@ -1,0 +1,48 @@
+# --- secrets ---
+.env
+.env.local
+*.key
+*.pem
+
+# --- WorkBuddy local memory (keep .workbuddy/skills tracked) ---
+.workbuddy/memory/
+.workbuddy/*.local.json
+
+# --- backups / 素材备份 ---
+# backup/ 存放已退休的原始素材（含内部公司资料），不进版本控制。
+# 注意：仅在"从未提交过"的前提下有效；若历史提交里已有，需另行清理历史。
+backup/
+
+# --- generated artifacts (keep the tree, drop the bulk) ---
+outputs/**/*.py
+!outputs/**/.gitkeep
+outputs/reports/*
+!outputs/reports/.gitkeep
+
+# --- python ---
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+build/
+dist/
+.venv/
+venv/
+.pytest_tmp/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# --- 本地参考资料与示例素材（只留本地，不进版本控制） ---
+knowledge/example-domain*/
+
+# --- 冻结版本的 APK 归档（体积大且非源码；*.apk 已在下方忽略） ---
+assets/apk/
+
+# --- device / runtime ---
+*.log
+*.apk
+*.ipa
+.adb/

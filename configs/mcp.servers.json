@@ -1,0 +1,31 @@
+{
+  "_readme": "本项目 MCP Server 唯一事实源。WorkBuddy 实际读取 ~/.workbuddy/mcp.json，请把下方 mcpServers 内容【合并】写入该文件（勿覆盖已有项），再到「连接器管理」点信任启用。占位路径为绝对路径，如项目位置变更需同步修改。",
+  "mcpServers": {
+    "vigil-device-bridge": {
+      "command": "python",
+      "args": ["D:/TestProjects/Vigil-Mobile-GUI-Agent/mcp/servers/device-bridge/server.py"],
+      "env": {
+        "DEVICE_SERIAL": "${DEVICE_SERIAL}",
+        "ADB_HOST": "${ADB_HOST}",
+        "ADB_PORT": "${ADB_PORT}"
+      },
+      "description": "Vigil 设备控制：启停被测 App、点击/滑动/输入、拉起调试桥，供 Agent 在真机上复现与验证用例"
+    },
+    "vigil-ui-inspector": {
+      "command": "python",
+      "args": ["D:/TestProjects/Vigil-Mobile-GUI-Agent/mcp/servers/ui-inspector/server.py"],
+      "env": {
+        "DEVICE_SERIAL": "${DEVICE_SERIAL}"
+      },
+      "description": "Vigil UI 探针：导出当前页面控件树、截图、控件定位候选，为脚本生成提供真实选择器"
+    },
+    "vigil-artifact-store": {
+      "command": "python",
+      "args": ["D:/TestProjects/Vigil-Mobile-GUI-Agent/mcp/servers/artifact-store/server.py"],
+      "env": {
+        "VIGIL_WORKSPACE": "D:/TestProjects/Vigil-Mobile-GUI-Agent"
+      },
+      "description": "Vigil 产物库：读写 outputs/ 下的用例与脚本、归档版本、回写执行结果"
+    }
+  }
+}

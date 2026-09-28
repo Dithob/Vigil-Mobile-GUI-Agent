@@ -1,0 +1,60 @@
+# ============================================================
+# Android 设备与 uiautomator2 配置
+# ============================================================
+
+platform: android
+
+connection:
+  # usb | wifi | emulator
+  mode: usb
+  serial: ${DEVICE_SERIAL}     # 留空则自动选取唯一在线设备
+  adb_host: ${ADB_HOST}
+  adb_port: ${ADB_PORT}
+  # Wi-Fi 调试时填，如 192.168.1.20:5555
+  wifi_address:
+
+driver:
+  name: uiautomator2
+  # 控件等待超时（秒）——生成脚本时该值会写进模板
+  implicit_wait: 10
+  # 每次操作前的稳定性等待，防动画抖动误判
+  settle_delay: 0.5
+  # 查找控件时的兜底策略顺序
+  locator_priority:
+    - resourceId
+    - text
+    - contentDesc
+    - xpath
+
+app:
+  # 被测 App：豆包先行，ChatGPT 二期。
+  # 包名 / Activity 必须真机实测得出，禁止臆造：
+  #   adb shell pm list packages | grep -i <关键字>
+  #   adb shell dumpsys window | grep -E 'mCurrentFocus|mFocusedApp'
+  # 也可用环境变量 VIGIL_APP_PACKAGE / VIGIL_APP_ACTIVITY 注入（优先级高于本文件）。
+  package: ${VIGIL_APP_PACKAGE}
+  activity: ${VIGIL_APP_ACTIVITY}
+  # 冻结版本：侧载指定版本 APK 后填 versionName，禁止自动更新
+  # （第三方 App 随发版漂移会让定位链批量失效，先冻结再谈真实回归）
+  pinned_version: ""
+  auto_update: false
+  # 是否每次用例执行前重置 App 状态
+  reset_between_cases: true
+  clear_data_on_start: false
+
+evidence:
+  screenshot_on_failure: true
+  screenshot_dir: outputs/reports/screenshots
+  dump_hierarchy_on_failure: true
+  hierarchy_dir: outputs/reports/hierarchy
+
+timeouts:
+  app_launch: 15
+  page_transition: 8
+  network_request: 20
+
+# 兼容性矩阵：生成「兼容性」维度用例时按这里的维度做笛卡尔裁剪
+compatibility_matrix:
+  android_versions: ["13", "14", "15"]
+  resolutions: ["1080x2340", "1440x3200"]
+  locales: ["zh-CN", "en-US"]

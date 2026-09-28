@@ -1,0 +1,74 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "vigil"
+version = "0.1.0"
+description = "AI-assisted mobile UI test framework: requirements -> cases -> automation scripts"
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "Proprietary" }
+
+dependencies = [
+    # --- LLM (OpenAI-compatible: DeepSeek / Hunyuan / Qwen / vLLM ...) ---
+    "openai>=1.40.0",
+    # --- data modeling & config ---
+    "pydantic>=2.7.0",
+    "pydantic-settings>=2.3.0",
+    "pyyaml>=6.0.1",
+    # --- code generation ---
+    "jinja2>=3.1.4",
+    # --- CLI & terminal UX ---
+    "typer>=0.12.3",
+    "rich>=13.7.1",
+    # --- mobile automation (Android-first) ---
+    "uiautomator2>=3.2.0",
+    "adbutils>=2.5.0",
+    # --- MCP ---
+    "mcp>=1.2.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.2.0",
+    "pytest-asyncio>=0.23.0",
+    "pytest-html>=4.1.1",
+    "ruff>=0.5.0",
+    "mypy>=1.10.0",
+]
+
+[project.scripts]
+vigil = "vigil.cli:app"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM"]
+ignore = ["E501"]
+
+[tool.ruff.lint.per-file-ignores]
+# typer 的惯用写法就是「在默认值里调用 typer.Option」，B008 在此必然误报
+"src/vigil/cli.py" = ["B008"]
+
+[tool.mypy]
+python_version = "3.11"
+packages = ["vigil"]
+mypy_path = "src"
+ignore_missing_imports = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+# --basetemp 指到工作区内：部分受限环境（沙箱 / 只读 %TEMP%）不允许在系统临时目录建目录
+addopts = "-ra -q --basetemp=.pytest_tmp"
+markers = [
+    "device: requires a connected Android device",
+    "llm: requires a live LLM API key",
+]

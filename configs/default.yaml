@@ -1,0 +1,82 @@
+# ============================================================
+# Vigil 主配置
+# 所有键均可被环境变量或 CLI 参数覆盖，优先级：CLI > env > 本文件 > 代码默认值
+# ============================================================
+
+project:
+  name: vigil
+  # 阶段产物落盘根目录
+  workspace: .
+
+paths:
+  knowledge: knowledge          # 经验沉淀库（只读输入）
+  inputs: inputs                # 测试需求输入
+  outputs: outputs              # 产物输出
+  templates: templates          # 代码生成模板
+  cases_out: outputs/cases
+  scripts_out: outputs/scripts
+  reports_out: outputs/reports
+
+llm:
+  # 厂商预设见 configs/llm.providers.yaml；这里只写「用哪个」
+  provider: deepseek
+  model: ${LLM_MODEL}
+  base_url: ${LLM_BASE_URL}
+  api_key: ${LLM_API_KEY}
+  temperature: 0.2              # 用例生成要确定性，别调高
+  max_tokens: 8192
+  timeout: 120
+  max_retries: 3
+  # 结构化输出校验失败时的重试次数
+  schema_retry: 2
+
+device:
+  # 详细参数见 configs/device.yaml
+  platform: android
+  driver: uiautomator2
+  serial: ${DEVICE_SERIAL}
+  # 被测 App 包名 / 启动 Activity：以真机实测为准（说明见 configs/device.yaml）。
+  # 这里与 device.yaml 用同一个环境变量，保证「同一事实只有一处」。
+  app_package: ${VIGIL_APP_PACKAGE}
+  app_activity: ${VIGIL_APP_ACTIVITY}
+
+pipeline:
+  # 三阶段流水线开关与策略
+  knowledge_injection:
+    enabled: true
+    top_k: 12                    # 召回多少条经验片段注入 prompt
+    categories: [guidelines, patterns, incidents, cases]
+    # 经验库超过阈值时必须先建索引，避免全量塞进上下文
+    index_required_over: 50
+  case_generation:
+    enabled: true
+    # 覆盖的测试设计维度，决定「完整用例」的完整度
+    dimensions:
+      - happy_path               # 主流程
+      - equivalence_class        # 等价类
+      - boundary_value           # 边界值
+      - exception_flow           # 异常流 / 错误提示
+      - interrupt                # 中断（来电、切后台、断网）
+      - permission               # 权限授权与拒绝
+      - compatibility            # 机型 / 系统版本 / 分辨率
+      - performance_smoke        # 启动耗时、卡顿冒烟
+    # 每条初步需求最少扩展出多少条用例，低于此值触发二次扩展
+    min_cases_per_requirement: 5
+    dedup: true
+  script_generation:
+    enabled: true
+    framework: pytest
+    driver: uiautomator2
+    # 生成的脚本是否必须通过静态检查才落盘
+    lint_before_write: true
+    output_layout: package_per_module   # 每个功能模块一个目录
+
+runner:
+  retries: 1                     # 用例级失败重试
+  screenshot_on_failure: true
+  video_on_failure: false
+  parallel_devices: 1
+
+logging:
+  level: INFO
+  file: outputs/reports/vigil.log

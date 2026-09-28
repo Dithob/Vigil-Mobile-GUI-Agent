@@ -1,0 +1,55 @@
+# ============================================================
+# LLM 厂商预设表（OpenAI 兼容接口）
+# default.yaml 里 llm.provider 填下面任意一个 key 即可切换厂商。
+# 只用到 base_url + model，所以任何兼容 OpenAI 协议的服务都能接。
+# ============================================================
+
+providers:
+
+  # 默认推荐：性价比高、中文好、支持长上下文
+  deepseek:
+    base_url: https://api.deepseek.com/v1
+    models:
+      chat: deepseek-chat
+      reasoning: deepseek-reasoner
+    notes: 用例扩展用 chat；复杂用例补全可切 reasoning
+
+  # 腾讯混元（OpenAI 兼容端点）
+  hunyuan:
+    base_url: https://api.hunyuan.cloud.tencent.com/v1
+    models:
+      chat: hunyuan-turbos-latest
+      reasoning: hunyuan-t1-latest
+    notes: 需 SecretId/SecretKey 换取的 API Key
+
+  # 阿里通义千问
+  qwen:
+    base_url: https://dashscope.aliyuncs.com/compatible-mode/v1
+    models:
+      chat: qwen-plus
+      reasoning: qwen-max
+
+  # 智谱 GLM
+  zhipu:
+    base_url: https://open.bigmodel.cn/api/paas/v4
+    models:
+      chat: glm-4-plus
+
+  # 月之暗面
+  moonshot:
+    base_url: https://api.moonshot.cn/v1
+    models:
+      chat: moonshot-v1-32k
+
+  # 本地 vLLM / Ollama，零成本、数据不出域，适合跑大批量用例草稿
+  local_vllm:
+    base_url: http://127.0.0.1:8000/v1
+    models:
+      chat: Qwen2.5-14B-Instruct
+    notes: api_key 随便填占位字符串
+
+  openai:
+    base_url: https://api.openai.com/v1
+    models:
+      chat: gpt-4o-mini
+      reasoning: gpt-4o
