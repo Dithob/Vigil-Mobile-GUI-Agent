@@ -16,6 +16,7 @@ from __future__ import annotations
 from collections.abc import Callable, Iterable, Mapping
 from dataclasses import dataclass
 
+from vigil.device.adb import AdbDriver
 from vigil.device.base import DeviceError, Driver, DriverNotImplementedError, UnknownDriverError
 from vigil.device.dummy import DummyDriver
 
@@ -33,7 +34,6 @@ DriverFactory = Callable[..., Driver]
 
 # 已知但尚未实现的驱动 → 计划实现的阶段
 _PLANNED: dict[str, str] = {
-    "adb": "Phase 1",
     "appium-ios": "未排期",
     "mobile-mcp": "未排期",
     "smart-run": "未排期",
@@ -47,6 +47,7 @@ _KIND_ALIASES: dict[str, str] = {
 
 _REGISTRY: dict[str, DriverFactory] = {
     "dummy": DummyDriver,
+    "adb": AdbDriver,
 }
 
 

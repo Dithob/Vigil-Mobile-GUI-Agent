@@ -1,12 +1,60 @@
-"""定位层（Phase 1）：L0–L5 五级证据源与链式构造。
+"""定位层：L0–L5 五级证据源、链式构造、策略追踪与命中率自进化。
 
-计划内容：
-- ``types.py``：``BBox`` / ``Element`` / ``LocatorSource`` / ``LocatorResult``；
-- ``chain.py``：``or_xml`` / ``or_text`` / ``or_ocr`` / ``or_template`` / ``or_vlm``，
-  每次追加返回**不可变新对象**；
-- ``resolve.py``：逐源尝试，第一个命中即采用，记录命中位次与未命中链；
-- ``tracker.py``：全局策略追踪（层级 / 来源 / 链式位次 / 命中框 / 置信度）；
-- ``evolve.py``：跨执行持久化的命中率缓存（样本 ≥3 即按命中率重排）。
+```python
+from vigil.locator import Locator, activate
 
-铁律：**框架不做隐式降级**——L1 到 L3 的降级必须由用例自己用 ``or_*`` 串出来。
+tracker = activate()                     # 一次执行开始时激活
+locator = Locator().or_xml(rid="...:login").or_text(r"登录").require_visible()
+result = locator.resolve(screen)
+print(result.describe())                  # 命中 L1（第 1 个源：L1:xml:rid=...:login）
+```
+
+铁律：**框架不做隐式降级**。L1 到 L3 的降级必须由用例自己用 ``or_*`` 串出来，
+因为只有作者知道"找不到这个按钮时退到图标识别是否可接受"。
 """
+
+from __future__ import annotations
+
+from vigil.locator.chain import Locator
+from vigil.locator.evolve import DEFAULT_CACHE_PATH, EvolveCache, SourceStat
+from vigil.locator.resolve import chain_key_of, resolve_chain
+from vigil.locator.sources import SOURCE_RESOLVERS, resolve_source
+from vigil.locator.tracker import (
+    HitRecord,
+    MissRecord,
+    StrategyTracker,
+    activate,
+    current,
+    deactivate,
+)
+from vigil.locator.types import (
+    LEVEL_LABELS,
+    LEVEL_ORDER,
+    LocatorResult,
+    LocatorSource,
+    SourceKind,
+    level_of_kind,
+)
+
+__all__ = [
+    "DEFAULT_CACHE_PATH",
+    "LEVEL_LABELS",
+    "LEVEL_ORDER",
+    "SOURCE_RESOLVERS",
+    "EvolveCache",
+    "HitRecord",
+    "Locator",
+    "LocatorResult",
+    "LocatorSource",
+    "MissRecord",
+    "SourceKind",
+    "SourceStat",
+    "StrategyTracker",
+    "activate",
+    "chain_key_of",
+    "current",
+    "deactivate",
+    "level_of_kind",
+    "resolve_chain",
+    "resolve_source",
+]

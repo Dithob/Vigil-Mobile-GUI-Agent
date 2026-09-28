@@ -8,6 +8,7 @@
 
 from __future__ import annotations
 
+from vigil.device.adb import AdbDriver
 from vigil.device.base import (
     DRIVER_KINDS,
     PRESS_KEYS,
@@ -33,6 +34,7 @@ from vigil.device.png import make_png, png_size
 __all__ = [
     "DRIVER_KINDS",
     "PRESS_KEYS",
+    "AdbDriver",
     "CandidateFailure",
     "DeviceError",
     "Driver",

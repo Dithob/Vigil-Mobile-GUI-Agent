@@ -57,11 +57,20 @@ def test_create_dummy_driver() -> None:
 def test_create_planned_driver_raises_with_phase() -> None:
     """未实现的驱动必须显式报错并说明计划阶段，而不是静默回退到 dummy。"""
     with pytest.raises(DriverNotImplementedError) as excinfo:
-        create_driver("uiautomator2")
+        create_driver("appium-ios")
 
-    assert excinfo.value.kind == "adb"
-    assert excinfo.value.planned == "Phase 1"
-    assert "Phase 1" in str(excinfo.value)
+    assert excinfo.value.kind == "appium-ios"
+    assert excinfo.value.planned == "未排期"
+    assert "未排期" in str(excinfo.value)
+
+
+def test_config_driver_name_resolves_to_adb_driver() -> None:
+    """配置里写 uiautomator2，工厂要能造出 ADB 驱动。"""
+    from vigil.device import AdbDriver
+
+    driver = create_driver("uiautomator2")
+    assert isinstance(driver, AdbDriver)
+    assert driver.KIND == "adb"
 
 
 def test_create_unknown_driver_lists_known_kinds() -> None:

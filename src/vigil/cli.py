@@ -152,13 +152,16 @@ def doctor(
 
     configured_kind = normalize_kind(settings.device.driver.name)
     try:
-        create_driver(configured_kind)
+        driver = create_driver(configured_kind, serial=settings.device.serial, settle_delay=0)
     except DriverNotImplementedError as exc:
         console.print(f"  {configured_kind}：[yellow]{exc}[/yellow]")
     except UnknownDriverError as exc:
         console.print(f"  {configured_kind}：[red]{exc}[/red]")
     else:
-        console.print(f"  {configured_kind}：已注册")
+        console.print(
+            f"  {configured_kind}：已实现（{driver.__class__.__name__}）；"
+            f"doctor 不连真机，设备可用性请用 `adb devices` 单独确认"
+        )
 
     if settings.warnings:
         console.print("[bold]提示[/bold]")
