@@ -38,6 +38,10 @@ htmlcov/
 # --- 本地参考资料与示例素材（只留本地，不进版本控制） ---
 knowledge/example-domain*/
 
+# --- 本地参考资料：不进版本控制，仅本地保留 ---
+# 内容仍保留在本地可读。
+docs/uitestagent/
+
 # --- 冻结版本的 APK 归档（体积大且非源码；*.apk 已在下方忽略） ---
 assets/apk/
 
