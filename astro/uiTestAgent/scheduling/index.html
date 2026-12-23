@@ -1,0 +1,146 @@
+<!DOCTYPE html><html lang="zh-CN" data-base="/Vigil-Mobile-GUI-Agent/astro/uiTestAgent/"> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="给两台手机分配三条任务，检查共享账号、恢复和重试条件。"><link rel="canonical" href="https://dithob.github.io/Vigil-Mobile-GUI-Agent/astro/uiTestAgent/scheduling/"><link rel="icon" type="image/svg+xml" href="/Vigil-Mobile-GUI-Agent/astro/uiTestAgent/mark.svg"><title>第 10 章 · 一条脚本怎样被分到合适的设备？ | 让 UI 测试 Agent 的结果可信</title><script>
+    try {
+      const theme=localStorage.getItem('uita-theme');
+      document.documentElement.dataset.theme=theme||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light');
+      document.documentElement.style.setProperty('--size',(Number(localStorage.getItem('uita-size'))||18)+'px');
+    } catch {}
+  </script><link rel="stylesheet" href="/Vigil-Mobile-GUI-Agent/astro/uiTestAgent/assets/Layout.C0iEAKBo.css"></head> <body> <a href="#main" class="skip">跳到正文</a> <header class="top"> <div class="bar wide"> <a class="brand" href="/Vigil-Mobile-GUI-Agent/astro/uiTestAgent/"><img width="34" height="34" src="/Vigil-Mobile-GUI-Agent/astro/uiTestAgent/mark.svg" alt="">UI Test Agent</a> <a class="header-toc" href="/Vigil-Mobile-GUI-Agent/astro/uiTestAgent/#contents">全书目录</a> <div class="controls"> <a class="repo" href="https://github.com/Dithob/Vigil-Mobile-GUI-Agent" aria-label="访问 GitHub 项目仓库" title="GitHub 项目仓库">GitHub ↗</a> <button id="search" aria-label="搜索全书"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" aria-hidden="true" class="search"><path d="M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0Zm-2 5 6 6"></path></svg><span>搜索全书</span><kbd>Ctrl K</kbd></button> <button id="marks" aria-label="我的书签" title="我的书签"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" aria-hidden="true" class="mark"><path d="M5 4q0-1 1-1h12q1 0 1 1v17l-7-5-7 5Z"></path></svg></button> <button id="theme" aria-label="切换深浅主题" title="切换深浅主题"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" aria-hidden="true" class="sun"><path d="M17 12a5 5 0 1 1-10 0 5 5 0 1 1 10 0ZM12 2v2m0 16v2M2 12h2m16 0h2M5 5l1 1m12 12 1 1M5 19l1-1M18 6l1-1"></path></svg><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" aria-hidden="true" class="moon"><path d="M21 13A9 9 0 1 1 11 3a7 7 0 0 0 10 10Z"></path></svg></button> </div> </div> <div id="progress"></div> </header>  <main class="reading wide" id="main" data-chapter="scheduling" data-title="第 10 章　一条脚本怎样被分到合适的设备？"> <div class="mobile-tools"> <button data-panel="chapters"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" aria-hidden="true" class="book"><path d="M12 6Q8 3 2 5v14q6-2 10 1 4-3 10-1V5q-6-2-10 1v14"></path></svg>章节</button> <button data-panel="sections"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" aria-hidden="true" class="list"><path d="M7 6h14M7 12h14M7 18h14M3 6h.2M3 12h.2M3 18h.2"></path></svg>本章</button> <div class="typeset"><button data-size="-1" aria-label="减小字号">A−</button><button data-size="1" aria-label="增大字号">A+</button></div> </div> <button id="shade" aria-label="关闭目录" hidden></button> <aside class="panel" id="chapters"> <strong>全书目录</strong> <nav aria-label="章节导航"> <a href="/Vigil-Mobile-GUI-Agent/astro/uiTestAgent/preface/">序章 一条绿色用例留下的疑问</a> <h3>第一篇 · 先看一条用例怎样走完全程</h3> <a href="/Vigil-Mobile-GUI-Agent/astro/uiTestAgent/verdict/"><span>1</span>测试通过了，需求就满足了吗？</a><a href="/Vigil-Mobile-GUI-Agent/astro/uiTestAgent/architecture/"><span>2</span>八层架构里，生成一条用例会经过谁？</a><a href="/Vigil-Mobile-GUI-Agent/astro/uiTestAgent/journey/"><span>3</span>从一句需求到第一次完整执行</a><h3>第二篇 · Agent 如何决定下一步</h3> <a href="/Vigil-Mobile-GUI-Agent/astro/uiTestAgent/tools/"><span>4</span>谁在调工具，工具把什么还给模型？</a><a href="/Vigil-Mobile-GUI-Agent/astro/uiTestAgent/knowledge/"><span>5</span>写代码之前，先查哪些知识？</a><a href="/Vigil-Mobile-GUI-Agent/astro/uiTestAgent/constraints/"><span>6</span>当模型选错入口，谁能让它停下？</a><h3>第三篇 · 真机上的证据从哪里来</h3> <a href="/Vigil-Mobile-GUI-Agent/astro/uiTestAgent/perception/"><span>7</span>截图上有按钮，控件树里为什么没有？</a><a href="/Vigil-Mobile-GUI-Agent/astro/uiTestAgent/locator/"><span>8</span>两个「经济」，到底点了哪一个？</a><a href="/Vigil-Mobile-GUI-Agent/astro/uiTestAgent/assertions/"><span>9</span>如何让漏掉关键动作的用例一定失败？</a><h3>第四篇 · 同一份脚本进入批量回归</h3> <a href="/Vigil-Mobile-GUI-Agent/astro/uiTestAgent/scheduling/" aria-current="page"><span>10</span>一条脚本怎样被分到合适的设备？</a><a href="/Vigil-Mobile-GUI-Agent/astro/uiTestAgent/reports/"><span>11</span>报表中的这一条结果，来自哪次运行？</a><a href="/Vigil-Mobile-GUI-Agent/astro/uiTestAgent/triage/"><span>12</span>执行失败，先修脚本还是先找原因？</a><h3>第五篇 · 怎么判断系统真的变好了</h3> <a href="/Vigil-Mobile-GUI-Agent/astro/uiTestAgent/reuse/"><span>13</span>什么时候值得把一次修复变成公共方法？</a><a href="/Vigil-Mobile-GUI-Agent/astro/uiTestAgent/evaluation/"><span>14</span>怎样测量 Agent 的收益与误判？</a><a href="/Vigil-Mobile-GUI-Agent/astro/uiTestAgent/transfer/"><span>15</span>换一款 App，会保留哪些设计？</a> <a href="/Vigil-Mobile-GUI-Agent/astro/uiTestAgent/appendix/">附录 读图、查数与复盘</a> </nav> </aside> <div class="paper"> <div class="chapter-header"> <span>第 10 章 · 12 分钟</span> <button id="save" aria-pressed="false"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" aria-hidden="true" class="mark"><path d="M5 4q0-1 1-1h12q1 0 1 1v17l-7-5-7 5Z"></path></svg><span>添加书签</span></button> </div> <article><h1 id="一条脚本怎样被分到合适的设备">一条脚本怎样被分到合适的设备？</h1>
+<p>两台手机，两个空闲的执行线程，两条各自通过过的用例。第一条把公司地址从甲改到乙，第二条要求公司地址为甲，然后检查从当前位置回公司的路线。两条用例登录的恰好是同一账号。它们应该一起启动吗？</p>
+<p>把手机分开只隔离了屏幕。地址存在账号里，第一条保存成功的那一刻，第二条用例的前提就可能消失。这个教学例子给调度器增加了一个问题。除了“有没有空机器”，还得问“这条用例会改变谁正在读取的东西”。</p>
+<h2 id="契约内禀与外挂分离">契约：内禀与外挂分离</h2>
+<p><strong>内禀属性</strong>（id、页面、前置条件、负责人等）写在用例文件的元信息里，因为它们是这条用例之所以是这条用例的原因。</p>
+<p><strong>运营态属性</strong>（分级、标签、优先级、启用、隔离）由外挂清单覆盖，因为它们会随发布节奏频繁变动，且与用例内容无关。</p>
+<p>合并优先级从低到高：全局默认值 → 按域默认值 → 文件内元信息 → 清单单例外挂条目 → 任务覆盖项。</p>
+<p>外挂清单只写<strong>例外条目</strong>：与所在域默认值相同的用例不需要出现在清单里。这条约定让清单文件保持在可读规模，否则仅工程快照中的 1641 份用例脚本文件就会对应一份庞大的配置。</p>
+<h2 id="在白板上分配三条任务">在白板上分配三条任务</h2>
+<table>
+<thead>
+<tr>
+<th>用例</th>
+<th>所需状态</th>
+<th>结束时要交还什么</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A 修改地址</td>
+<td>账号 U，公司为甲</td>
+<td>将公司恢复到甲</td>
+</tr>
+<tr>
+<td>B 算路回公司</td>
+<td>账号 U，公司为甲，具备定位条件</td>
+<td>退出导航，清理模拟位置</td>
+</tr>
+<tr>
+<td>C 搜索地点</td>
+<td>独立账号 V，可搜索</td>
+<td>清空本次搜索条件</td>
+</tr>
+</tbody>
+</table>
+<p>假设设备一、二都支持定位。可以先让一号跑 A，二号跑 C。A 清理完毕且复查地址已恢复，再放行 B。另一种分配是给 B 一个独立的等价账号。如果测试要求验证同一账号的连续操作，换账号就改变了问题，这项优化不能用。</p>
+<p>一份最小教学清单可以这样写。为了突出约束，只列出与本次分配有关的字段。</p>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="yaml"><code><span class="line"><span style="color:#85E89D">groups</span><span style="color:#E1E4E8">:</span></span>
+<span class="line"><span style="color:#E1E4E8">  - </span><span style="color:#85E89D">name</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">shared_address</span></span>
+<span class="line"><span style="color:#85E89D">    account</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">U</span></span>
+<span class="line"><span style="color:#85E89D">    order</span><span style="color:#E1E4E8">: [</span><span style="color:#9ECBFF">A</span><span style="color:#E1E4E8">, </span><span style="color:#9ECBFF">B</span><span style="color:#E1E4E8">]</span></span>
+<span class="line"><span style="color:#85E89D">    before_B</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">verify_address_restored</span></span>
+<span class="line"><span style="color:#E1E4E8">  - </span><span style="color:#85E89D">name</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">separate_search</span></span>
+<span class="line"><span style="color:#85E89D">    account</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">V</span></span>
+<span class="line"><span style="color:#85E89D">    order</span><span style="color:#E1E4E8">: [</span><span style="color:#9ECBFF">C</span><span style="color:#E1E4E8">]</span></span></code></pre>
+<p>这是安排的表达方式。真实工程的清单和钩子名称还要按入口校验。尤其要弄清 order 到底表示展示顺序、任务入队顺序，还是必须等前一个任务成功后才能执行。三者对失败的处理完全不同。</p>
+<h2 id="从元信息到测试任务">从元信息到测试任务</h2>
+<p>下面按功能拆解清单的读取、维护和执行。其中反向构建是清单维护操作，已有清单的批跑可以直接读取。</p>
+<p><strong>扫描</strong>。用 AST 递归解析用例文件，<strong>不 import 模块</strong>。这个选择有具体理由：用例文件可能有导入副作用。AST 方案还带来一个额外好处——可以先建一张模块级字面量符号表，让元信息里引用模块级变量（如测试数据常量）也能求值。个别键无法静态求值时跳过该键，而不是丢弃整个元信息。域名取用例文件相对用例根的第一段目录名，下划线和点开头的目录跳过。</p>
+<p><strong>加载清单</strong>。合并多个清单文件产出统一模型（全局默认值、按域默认值、分组列表、用例外挂表、分组执行顺序）。含备份标记的文件被排除。</p>
+<p><strong>反向构建</strong>。从用例元信息重建按域分片的清单并补全全局骨架，<strong>执行前自动先打 zip 备份</strong>。两种模式：默认整体重写。合并模式只追加扫描到但清单中尚不存在的用例，不动已有条目。不变量是不修改任何用例文件、不删除元信息字段。</p>
+<p><strong>解析出运行计划</strong>。入口读任务配置产出运行计划。选择顺序：按分组匹配 → 按标签与分级与域过滤 → 显式追加 → 显式剔除，随后过滤掉未启用的用例。</p>
+<p><strong>聚类</strong>。把计划按分组聚成簇，簇 id 直接取分组名（可读），<strong>同一簇的用例在同一台设备上顺序执行</strong>。没有分组归属的游离用例落入默认簇，不带任何前置或收尾。簇之间按清单声明的顺序排列，未声明的追加到末尾。</p>
+<p><strong>校验</strong>。产出错误与警告两级问题：重复用例 id、元信息解析失败、清单引用了不存在的用例、分组顺序引用不存在的分组、顺序与依赖约束引用不存在的用例（顺序为警告，依赖前置缺失为错误）、任务引用不存在的分组或用例、清单版本与包内常量不一致。若环境装了 JSON Schema 库，额外做深度校验。未安装则静默跳过。</p>
+<p><strong>对接 pytest</strong>。把运行计划序列化成 JSON 写入环境变量指向的路径。把任务的执行与报告配置翻译成 pytest 参数。最关键的是<strong>动态生成测试类</strong>——每个簇一个类，类上挂组级前置与同簇同 worker 的分派标记，类内用参数化把每个用例展开成一项。执行体走”用例前置 → 加载模块调用 → 用例收尾”，收尾阶段吞异常（设备脏除外）。</p>
+<h2 id="为什么聚类要按分组">为什么聚类要按分组</h2>
+<p>聚类的产出是”哪些用例必须在同一台设备上顺序跑”。这不是性能优化，是<strong>正确性要求</strong>：一组用例如果共享同一个前置状态（比如某个数据注入），分到不同设备上就会互相干扰。</p>
+<p>分组名直接作为簇 id 是个好设计：出问题时日志里写的是业务可读的分组名，而不是一个自增 id。</p>
+<p>顺带一个后果：<strong>跨簇的用例之间没有顺序保证</strong>。如果两条用例之间有真实依赖，必须放进同一个分组，或者用依赖约束显式声明。</p>
+<h2 id="前置能力目录">前置能力目录</h2>
+<p>除了清单，编排层还有一套 setup / teardown 的原子能力，按层级组织：设备级（权限、模拟定位、网络模式、杀进程）、账号级（登录登出）、数据注入（收藏、行程、家公地点、路线收藏、算路）、应用状态（回首页、关弹窗）、自检断言。</p>
+<p>这些能力通过一张注册表把清单里的钩子名翻译成函数调用。注册表这个间接层的价值在于：<strong>清单是数据，不是代码</strong>。它让运营配置可以被校验（校验阶段会检查钩子名是否存在），也让人改配置时不必写 Python。</p>
+<h2 id="计划排好了设备却掉线了">计划排好了，设备却掉线了</h2>
+<p>项目里有两条值得分开读的执行路径。一条把运行计划交给 Python 测试运行器 pytest，另一条由多设备执行器维护队列和设备池。前者能说明哪些用例要一起跑，后者能描述工作线程在运行中如何取得设备。不能把两条路径各自的机制都算到每一次运行上。</p>
+<h2 id="锁在哪一层">锁在哪一层</h2>
+<p>这里先区分执行线程（worker）和它要使用的设备。</p>
+<p><strong>编排层里没有设备锁</strong>。它只做静态分配：按轮询计算一次映射，每个 worker 各拿各的设备。所以”两台 worker 抢同一台设备”这件事在编排层是不设防的。</p>
+<p>真正的抢占在两处：</p>
+<p><strong>多机执行器的设备池</strong>用可重入锁加条件变量保护。取设备的流程是：先校验连接 → <strong>临时释放锁</strong>执行设备校验 → 回锁 → 复查状态 → 置为占用。取不到就在超时窗口内等待。所有设备被永久剔除时直接返回失败。</p>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="python"><code><span class="line"><span style="color:#6A737D"># 伪代码 — 展示取设备时的锁释放与复查</span></span>
+<span class="line"><span style="color:#F97583">with</span><span style="color:#E1E4E8"> pool.lock:</span></span>
+<span class="line"><span style="color:#F97583">    while</span><span style="color:#79B8FF"> True</span><span style="color:#E1E4E8">:</span></span>
+<span class="line"><span style="color:#E1E4E8">        dev </span><span style="color:#F97583">=</span><span style="color:#E1E4E8"> pool.pick_idle()</span></span>
+<span class="line"><span style="color:#F97583">        if</span><span style="color:#E1E4E8"> dev </span><span style="color:#F97583">is</span><span style="color:#79B8FF"> None</span><span style="color:#E1E4E8">:</span></span>
+<span class="line"><span style="color:#F97583">            if</span><span style="color:#F97583"> not</span><span style="color:#E1E4E8"> pool.cond.wait(</span><span style="color:#FFAB70">timeout</span><span style="color:#F97583">=</span><span style="color:#E1E4E8">acquire_timeout):</span></span>
+<span class="line"><span style="color:#F97583">                return</span><span style="color:#79B8FF"> None</span></span>
+<span class="line"><span style="color:#F97583">            continue</span></span>
+<span class="line"><span style="color:#E1E4E8">        dev.state </span><span style="color:#F97583">=</span><span style="color:#9ECBFF"> "checking"</span></span>
+<span class="line"><span style="color:#E1E4E8">        pool.lock.release()          </span><span style="color:#6A737D"># 临时释放，让校验不阻塞他人</span></span>
+<span class="line"><span style="color:#F97583">        try</span><span style="color:#E1E4E8">:</span></span>
+<span class="line"><span style="color:#E1E4E8">            ok </span><span style="color:#F97583">=</span><span style="color:#E1E4E8"> verify_connection(dev)</span></span>
+<span class="line"><span style="color:#F97583">        finally</span><span style="color:#E1E4E8">:</span></span>
+<span class="line"><span style="color:#E1E4E8">            pool.lock.acquire()</span></span>
+<span class="line"><span style="color:#F97583">        if</span><span style="color:#E1E4E8"> ok </span><span style="color:#F97583">and</span><span style="color:#E1E4E8"> dev.state </span><span style="color:#F97583">==</span><span style="color:#9ECBFF"> "checking"</span><span style="color:#E1E4E8">:</span></span>
+<span class="line"><span style="color:#E1E4E8">            dev.state </span><span style="color:#F97583">=</span><span style="color:#9ECBFF"> "busy"</span><span style="color:#6A737D">       # 复查后才真正占用</span></span>
+<span class="line"><span style="color:#F97583">            return</span><span style="color:#E1E4E8"> dev</span></span></code></pre>
+<p>为什么要临时释放锁再回锁复查？因为设备校验（真机 adb 连接）是慢操作，如果不释放，所有 worker 会串行等待。而释放之后状态可能被别人改了，所以必须复查。<strong>这是一个标准的”释放锁做慢操作，回来复查”范式</strong>，在真机场景里尤其必要。</p>
+<p><strong>交互侧的设备会话</strong>用基于目录原子性的文件锁保护，每条占用记录带心跳，超过存活时间未心跳视为过期并在下次访问时自动清理。这是给”IDE 里手动调试”这条路径用的，需要另查与批跑之间是否共享占用状态。</p>
+<h2 id="回收与容错">回收与容错</h2>
+<p><strong>worker 取到设备后执行，完成即归还</strong>。失败的任务按”换一台设备重试”重新入队，重试次数由命令行参数控制。若无可用设备可换（单设备或所有设备都已在已试集合里），任务被登记为”放弃”并记入汇总——<strong>注意这不是失败，是一个独立的终态</strong>，因为它是环境限制而不是用例或产品的问题。</p>
+<p><strong>看门狗</strong>周期性重连设备，掉线恢复后重建对应 worker。</p>
+<p><strong>死锁检测</strong>：等待阶段若长时间没有新增完成且非处于上传阻塞期，就判定疑似死锁并强制停止所有 worker。窗口是<strong>半小时级</strong>，这个数字不是拍脑袋，而是因为它必须覆盖中途对象存储上传的耗时——如果窗口比上传还短，正常情况会被误判成死锁。</p>
+<p><strong>信号处理</strong>：终止信号被转换成键盘中断以复用收尾逻辑。管道断开信号被忽略，避免管道一断进程就被杀。段错误由 faulthandler 落栈。</p>
+<h3 id="回来复查的那一瞬间">回来复查的那一瞬间</h3>
+<p>设线程甲拿到了候选设备，在锁外进行连通性检查。此时维护任务把这台设备标成不可用。几秒后甲带着一次成功响应回来。如果只看响应，甲会把已经停用的设备重新交给任务。复查要对照最新状态以及本轮占用资格。条件不成立时放弃这次取得，重新选设备。</p>
+<p>示意代码省略了连接失败、取消与唤醒等待者的处理。自己实现时需要为这些出口安排清理。尤其是设备进入检查态以后发生异常，若没有任何路径将它归还或标记下线，剩下的线程就可能一直等待一台实际上无人使用的手机。</p>
+<h2 id="不要用重试消除第一次失败">不要用重试消除第一次失败</h2>
+<p>换设备以后通过，至少有三个解释。设备差异影响了操作，稍后网络恢复了，或者上一次执行已经写好了下一次需要的数据。修改地址正是第三种情况的好例子。保存请求成功但响应超时，新的执行开始时目标已经是乙。如果它只读最终字段，重试就会把故障包装成成功。</p>
+<p>给同一个任务的每次尝试保留独立编号。重试前确认初始状态，重试后并排展示两次结果。如果把样本换成只读搜索，风险和准备步骤会减小。如果换成领取奖励，就必须先判断奖励是否已经发放。重试策略取决于动作的后果。</p>
+<h2 id="多一台手机能省多少时间">多一台手机能省多少时间</h2>
+<p>给白板上的三张任务卡写上时长。A 从准备到恢复要六分钟，B 连同定位和收尾要五分钟，C 要七分钟。暂时假定一切顺利，切换设备没有额外开销。再加一条明确的教学约束，要求按 A、B 的顺序检查同一个账号，B 开始前必须确认 A 已恢复数据。</p>
+<p>单机依次运行要十八分钟。两台机器平分工作量，算出来是九分钟。团队若照九分钟倒推夜间任务的最晚启动时间，第二天早上就会少看两分钟的结果。把每台机器的占用画出来，很快就能看到问题。</p>
+<table>
+<thead>
+<tr>
+<th>时间段</th>
+<th>一号机</th>
+<th>二号机</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0 到 6 分钟</td>
+<td>A，含恢复</td>
+<td>C</td>
+</tr>
+<tr>
+<td>6 到 7 分钟</td>
+<td>B</td>
+<td>C，收尾</td>
+</tr>
+<tr>
+<td>7 到 11 分钟</td>
+<td>B</td>
+<td>空闲</td>
+</tr>
+</tbody>
+</table>
+<p>A 和 B 必须串起来，合计十一分钟。即使现场再摆十台手机，B 也得等到第六分钟才能开始。这条决定最早结束时间的依赖路径通常称为关键路径。用总工作量除以设备数得到一个下界，再把它和最长依赖路径的时长放在一起看。两者中较大的那个才是更有用的下界，设备能力和账号限制还可能把实际时间推得更远。</p>
+<p>二号机空闲四分钟，能做什么？如果它预先下载应用、缓存离线资源，且不会登录 U 或干扰 B 的定位，就有机会缩短下一轮的准备时间。若它为了提高利用率把 U 又登录了一遍，触发另一台设备退出，省下的时间很可能要用一次整组重跑来偿还。</p>
+<h3 id="真正能把下界降到七分钟的改动">真正能把下界降到七分钟的改动</h3>
+<p>先回去问提出需求的人。假如他只关心“修改地址”和“按地址算路”两项功能各自成立，两者碰巧共用了同一条准备数据，那么可以再造一个与 U 所需状态等价的账号。第三台手机到位后，三条任务同时开始，最晚结束的是耗时七分钟的 C。这里同时改了资源和依赖条件，把这四分钟全记成购买手机的收益会误导下一次采购。</p>
+<p>若需求恰好是“修改、恢复后，地图应按恢复后的地址算路”，就得保留同一份数据。可以把 A 的六分钟继续分解。创建数据要多久，等待页面出现要多久，恢复后确认要多久？假如将与账号无关的安装提前一分钟，且它原本占用了关键路径上的一分钟，整组才能提前一分钟完成。只优化 C 的搜索速度，对这一轮的结束时刻没有影响。</p>
+<p>最后再把故障放回来。第六分钟 A 发出了恢复请求，客户端却断开了连接。此时最值得安排的是一次独立的只读核对。若读回仍为乙，应保留异常，先恢复再继续。若读回为甲，且满足约定的可见性条件，就记录核对依据，重新判断 B 的前提。原来写在白板上的六分钟是预算。真正让下一项任务开始的，是那条能够证明状态已经交还的记录。</p>
+<h2 id="验证你的分配方案">验证你的分配方案</h2>
+<ol>
+<li>A 执行成功，清理失败，二号设备此刻空闲。B 能立即改到二号跑吗？</li>
+<li>如果把要求换成“每种机型都运行一次”，某台失败后在另一台通过能补足覆盖吗？</li>
+</ol>
+<p><strong>自检。</strong> 账号 U 的状态不会因为更换设备而恢复。先恢复并检查，或按需求使用等价数据。机型覆盖的分母是指定机型集合，另一台的成功无法填写缺失的那一格。接下来要看这些不同的尝试在报表里怎样被合并。</p></article> <nav class="pager" aria-label="前后章节"> <a href="/Vigil-Mobile-GUI-Agent/astro/uiTestAgent/assertions/"><small>← 第 9 章</small>如何让漏掉关键动作的用例一定失败？</a> <a class="next" href="/Vigil-Mobile-GUI-Agent/astro/uiTestAgent/reports/"><small>第 11 章 →</small>报表中的这一条结果，来自哪次运行？</a> </nav> </div> <aside class="panel" id="sections"> <div class="tools"><strong>本章目录</strong><div class="typeset"><button data-size="-1" aria-label="减小字号">A−</button><button data-size="1" aria-label="增大字号">A+</button></div></div> <nav aria-label="小节导航"><a href="#契约内禀与外挂分离">契约：内禀与外挂分离</a><a href="#在白板上分配三条任务">在白板上分配三条任务</a><a href="#从元信息到测试任务">从元信息到测试任务</a><a href="#为什么聚类要按分组">为什么聚类要按分组</a><a href="#前置能力目录">前置能力目录</a><a href="#计划排好了设备却掉线了">计划排好了，设备却掉线了</a><a href="#锁在哪一层">锁在哪一层</a><a href="#回收与容错">回收与容错</a><a href="#不要用重试消除第一次失败">不要用重试消除第一次失败</a><a href="#多一台手机能省多少时间">多一台手机能省多少时间</a><a href="#验证你的分配方案">验证你的分配方案</a></nav> <a class="up" href="#main">↑　回到章首</a> </aside> </main> <dialog id="zoom"><button data-close aria-label="关闭大图"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" aria-hidden="true" class="close"><path d="M6 6l12 12M6 18 18 6"></path></svg></button><img alt=""></dialog>  <footer class="end wrap"><span>让 UI 测试 Agent 的结果可信 · v0.1</span><a href="#main">回到顶部 ↑</a></footer> <dialog id="finder" aria-labelledby="find-title"> <div class="dialog-head"><strong id="find-title">搜索全书</strong><button data-close aria-label="关闭"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" aria-hidden="true" class="close"><path d="M6 6l12 12M6 18 18 6"></path></svg></button></div> <input id="query" type="search" autocomplete="off" aria-label="检索章节和正文" placeholder="搜索章节和正文，例如「假通过」"> <div id="results" aria-live="polite"></div> </dialog> <script type="module" src="/Vigil-Mobile-GUI-Agent/astro/uiTestAgent/assets/Layout.astro_astro_type_script_index_0_lang.B3l5Hm92.js"></script> </body> </html>

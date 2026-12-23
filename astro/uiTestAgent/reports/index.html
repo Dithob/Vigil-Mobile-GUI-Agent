@@ -1,0 +1,231 @@
+<!DOCTYPE html><html lang="zh-CN" data-base="/Vigil-Mobile-GUI-Agent/astro/uiTestAgent/"> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="复算 R7 的三种通过率，追踪截图和结果属于哪次尝试。"><link rel="canonical" href="https://dithob.github.io/Vigil-Mobile-GUI-Agent/astro/uiTestAgent/reports/"><link rel="icon" type="image/svg+xml" href="/Vigil-Mobile-GUI-Agent/astro/uiTestAgent/mark.svg"><title>第 11 章 · 报表中的这一条结果，来自哪次运行？ | 让 UI 测试 Agent 的结果可信</title><script>
+    try {
+      const theme=localStorage.getItem('uita-theme');
+      document.documentElement.dataset.theme=theme||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light');
+      document.documentElement.style.setProperty('--size',(Number(localStorage.getItem('uita-size'))||18)+'px');
+    } catch {}
+  </script><link rel="stylesheet" href="/Vigil-Mobile-GUI-Agent/astro/uiTestAgent/assets/Layout.C0iEAKBo.css"></head> <body> <a href="#main" class="skip">跳到正文</a> <header class="top"> <div class="bar wide"> <a class="brand" href="/Vigil-Mobile-GUI-Agent/astro/uiTestAgent/"><img width="34" height="34" src="/Vigil-Mobile-GUI-Agent/astro/uiTestAgent/mark.svg" alt="">UI Test Agent</a> <a class="header-toc" href="/Vigil-Mobile-GUI-Agent/astro/uiTestAgent/#contents">全书目录</a> <div class="controls"> <a class="repo" href="https://github.com/Dithob/Vigil-Mobile-GUI-Agent" aria-label="访问 GitHub 项目仓库" title="GitHub 项目仓库">GitHub ↗</a> <button id="search" aria-label="搜索全书"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" aria-hidden="true" class="search"><path d="M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0Zm-2 5 6 6"></path></svg><span>搜索全书</span><kbd>Ctrl K</kbd></button> <button id="marks" aria-label="我的书签" title="我的书签"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" aria-hidden="true" class="mark"><path d="M5 4q0-1 1-1h12q1 0 1 1v17l-7-5-7 5Z"></path></svg></button> <button id="theme" aria-label="切换深浅主题" title="切换深浅主题"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" aria-hidden="true" class="sun"><path d="M17 12a5 5 0 1 1-10 0 5 5 0 1 1 10 0ZM12 2v2m0 16v2M2 12h2m16 0h2M5 5l1 1m12 12 1 1M5 19l1-1M18 6l1-1"></path></svg><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" aria-hidden="true" class="moon"><path d="M21 13A9 9 0 1 1 11 3a7 7 0 0 0 10 10Z"></path></svg></button> </div> </div> <div id="progress"></div> </header>  <main class="reading wide" id="main" data-chapter="reports" data-title="第 11 章　报表中的这一条结果，来自哪次运行？"> <div class="mobile-tools"> <button data-panel="chapters"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" aria-hidden="true" class="book"><path d="M12 6Q8 3 2 5v14q6-2 10 1 4-3 10-1V5q-6-2-10 1v14"></path></svg>章节</button> <button data-panel="sections"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" aria-hidden="true" class="list"><path d="M7 6h14M7 12h14M7 18h14M3 6h.2M3 12h.2M3 18h.2"></path></svg>本章</button> <div class="typeset"><button data-size="-1" aria-label="减小字号">A−</button><button data-size="1" aria-label="增大字号">A+</button></div> </div> <button id="shade" aria-label="关闭目录" hidden></button> <aside class="panel" id="chapters"> <strong>全书目录</strong> <nav aria-label="章节导航"> <a href="/Vigil-Mobile-GUI-Agent/astro/uiTestAgent/preface/">序章 一条绿色用例留下的疑问</a> <h3>第一篇 · 先看一条用例怎样走完全程</h3> <a href="/Vigil-Mobile-GUI-Agent/astro/uiTestAgent/verdict/"><span>1</span>测试通过了，需求就满足了吗？</a><a href="/Vigil-Mobile-GUI-Agent/astro/uiTestAgent/architecture/"><span>2</span>八层架构里，生成一条用例会经过谁？</a><a href="/Vigil-Mobile-GUI-Agent/astro/uiTestAgent/journey/"><span>3</span>从一句需求到第一次完整执行</a><h3>第二篇 · Agent 如何决定下一步</h3> <a href="/Vigil-Mobile-GUI-Agent/astro/uiTestAgent/tools/"><span>4</span>谁在调工具，工具把什么还给模型？</a><a href="/Vigil-Mobile-GUI-Agent/astro/uiTestAgent/knowledge/"><span>5</span>写代码之前，先查哪些知识？</a><a href="/Vigil-Mobile-GUI-Agent/astro/uiTestAgent/constraints/"><span>6</span>当模型选错入口，谁能让它停下？</a><h3>第三篇 · 真机上的证据从哪里来</h3> <a href="/Vigil-Mobile-GUI-Agent/astro/uiTestAgent/perception/"><span>7</span>截图上有按钮，控件树里为什么没有？</a><a href="/Vigil-Mobile-GUI-Agent/astro/uiTestAgent/locator/"><span>8</span>两个「经济」，到底点了哪一个？</a><a href="/Vigil-Mobile-GUI-Agent/astro/uiTestAgent/assertions/"><span>9</span>如何让漏掉关键动作的用例一定失败？</a><h3>第四篇 · 同一份脚本进入批量回归</h3> <a href="/Vigil-Mobile-GUI-Agent/astro/uiTestAgent/scheduling/"><span>10</span>一条脚本怎样被分到合适的设备？</a><a href="/Vigil-Mobile-GUI-Agent/astro/uiTestAgent/reports/" aria-current="page"><span>11</span>报表中的这一条结果，来自哪次运行？</a><a href="/Vigil-Mobile-GUI-Agent/astro/uiTestAgent/triage/"><span>12</span>执行失败，先修脚本还是先找原因？</a><h3>第五篇 · 怎么判断系统真的变好了</h3> <a href="/Vigil-Mobile-GUI-Agent/astro/uiTestAgent/reuse/"><span>13</span>什么时候值得把一次修复变成公共方法？</a><a href="/Vigil-Mobile-GUI-Agent/astro/uiTestAgent/evaluation/"><span>14</span>怎样测量 Agent 的收益与误判？</a><a href="/Vigil-Mobile-GUI-Agent/astro/uiTestAgent/transfer/"><span>15</span>换一款 App，会保留哪些设计？</a> <a href="/Vigil-Mobile-GUI-Agent/astro/uiTestAgent/appendix/">附录 读图、查数与复盘</a> </nav> </aside> <div class="paper"> <div class="chapter-header"> <span>第 11 章 · 10 分钟</span> <button id="save" aria-pressed="false"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" aria-hidden="true" class="mark"><path d="M5 4q0-1 1-1h12q1 0 1 1v17l-7-5-7 5Z"></path></svg><span>添加书签</span></button> </div> <article><h1 id="报表中的这一条结果来自哪次运行">报表中的这一条结果，来自哪次运行？</h1>
+<p>演示环境里有一张很平静的报表。三条用例，三条通过。有人拿来一份失败截图，上面明明有这次批次的编号。你准备先改报表，还是先查截图？</p>
+<p>把两份材料并排放着。报表可能取每条用例的最终结果，截图来自第一次执行。只要后面还有过重试，两者就可能同时正确。要消除歧义，先找最小的记录单位。</p>
+<h2 id="先把一次尝试找回来">先把一次尝试找回来</h2>
+<p>这是第 10 章三条教学任务的一本小账。R7 表示同一批次，A1、A2 表示对 A 的两次尝试。实际系统的编号方式可能不同。</p>
+<table>
+<thead>
+<tr>
+<th>批次与尝试</th>
+<th>设备</th>
+<th>结果</th>
+<th>关键证据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>R7 · A1</td>
+<td>一号</td>
+<td>失败</td>
+<td>保存后等待超时</td>
+</tr>
+<tr>
+<td>R7 · C1</td>
+<td>二号</td>
+<td>通过</td>
+<td>搜索建议出现</td>
+</tr>
+<tr>
+<td>R7 · A2</td>
+<td>二号</td>
+<td>通过</td>
+<td>已恢复前提，重新点选</td>
+</tr>
+<tr>
+<td>R7 · B1</td>
+<td>一号</td>
+<td>通过</td>
+<td>清理后算路正常</td>
+</tr>
+</tbody>
+</table>
+<p>按最终用例数，三条里通过三条。按全部尝试，四次中通过三次。按每条的首轮结果，三条里通过两条。如果只给一个“通过率”，100%、75%、约 66.7% 都有人能算出来。它们回答的是交付情况、运行成本和初次稳定性三个不同的问题。</p>
+<p>现在把 A2 这一行的“已恢复前提”抹掉。三个比例都没变，业务可信度却下降了。统计计算可以完全正确，输入记录的证明力仍然不足。复核时，沿批次、用例、尝试、设备和步骤顺序找回去，再用版本与时间戳校验是不是同一轮。</p>
+<h2 id="服务不执行用例">服务不执行用例</h2>
+<p>平台是一个单进程 FastAPI 服务加数据库加前端。它的职责边界很清晰：<strong>它不执行用例</strong>。</p>
+<p>执行由子进程拉起的多机执行器完成，服务只负责四件事：</p>
+<p><strong>抢占</strong>。用一条条件更新把批次状态从等待改为运行，第二个触发者更新行数为 0，什么也不做。</p>
+<p><strong>拉起</strong>。构建命令行参数（ID 类参数走严格白名单正则，批次名防路径穿越），拉起子进程。取消时带优雅退出宽限期，这个宽限期的长度要覆盖归还云真机设备的耗时。</p>
+<p><strong>监控</strong>。进程内起看门狗与进度轮询。</p>
+<p><strong>记录与展示</strong>。结果入库、产物索引、报告、通知、前端展示。</p>
+<p>这条边界的好处是<strong>故障域隔离</strong>：执行器崩溃不会带崩服务，服务重启时执行器也可能仍在运行（参见后面的恢复逻辑）。代价是服务与执行器之间只能靠数据库与文件通信，状态同步有延迟。</p>
+<h2 id="两次点击开始会发生什么">两次点击“开始”会发生什么</h2>
+<p>两位同事同时看见批次处于等待中。一个人在网页上点了启动，另一个人正好从任务入口触发同一批次。若先读状态、再各自启动、最后写回运行中，他们可能拉起两份执行器。两边的判断在读取时都成立。</p>
+<p>工程快照给出的思路是把资格判断和状态变更交给同一条数据库条件更新。下例为简化的 SQL 示意。</p>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="sql"><code><span class="line"><span style="color:#F97583">UPDATE</span><span style="color:#F97583"> batches</span></span>
+<span class="line"><span style="color:#F97583">   SET</span><span style="color:#F97583"> status</span><span style="color:#F97583"> =</span><span style="color:#9ECBFF"> 'running'</span></span>
+<span class="line"><span style="color:#F97583"> WHERE</span><span style="color:#E1E4E8"> id </span><span style="color:#F97583">=</span><span style="color:#E1E4E8"> :batch_id</span></span>
+<span class="line"><span style="color:#F97583">   AND</span><span style="color:#F97583"> status</span><span style="color:#F97583"> =</span><span style="color:#9ECBFF"> 'pending'</span></span></code></pre>
+<p>只有变更一行的请求得到本次启动资格。另一个请求没有改变记录，应读取最新状态并说明已有任务。重复提交同一个开始意图不会因此重复启动，这里体现了幂等性。</p>
+<p>但在更新成功以后、拉起执行器之前，服务仍可能退出。这会留下一条显示运行中、实际没有进程的记录。数据库只处理了争抢资格，进程能不能活下来得由另一套恢复逻辑检查。</p>
+<h2 id="断点恢复">断点恢复</h2>
+<p>服务启动时挂一个守护线程做恢复，逻辑分三类：</p>
+<p><strong>运行中且执行器仍存活</strong>：起看门狗补触发收尾通知。</p>
+<p><strong>运行中但执行器已死</strong>：标记中断，清理运行中的空壳与进度，<strong>自动创建续跑批次</strong>（续跑代数上限 2）。这个上限防的是”反复续跑死循环”。</p>
+<p><strong>等待中超 5 分钟</strong>：重拉。<strong>已完成但分析卡住超 10 分钟</strong>：重置并重触发。</p>
+<p>恢复机制的作用是找到仍可继续处理的任务，单次运行的现场仍然可能随进程退出而丢失。</p>
+<p>有一个已知的反直觉点：关闭恢复的环境变量<strong>只要非空就生效</strong>，设为 <code>0</code> 同样会跳过恢复。这是”读环境变量当布尔”的经典陷阱。</p>
+<h2 id="数据层">数据层</h2>
+<p>在快照中，按 30 个注册项整理出七组职责。表之间的一致性主要由应用维护。</p>
+<table>
+<thead>
+<tr>
+<th>组</th>
+<th>代表表</th>
+<th>生命周期特点</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>批次与执行</td>
+<td>批次、批次用例、结果、轮次、进度、编排</td>
+<td>删批次是物理删除并逐表清理</td>
+</tr>
+<tr>
+<td>用例资产</td>
+<td>用例、标签规则、用例集、编排规则、版本需求</td>
+<td>用例按 id 加平台 upsert</td>
+</tr>
+<tr>
+<td>失败与归因</td>
+<td>归因、变更日志</td>
+<td>软删除。跨批次同步新建或更新</td>
+</tr>
+<tr>
+<td>日志与产物</td>
+<td>日志目录、异常日志、截图索引、筛选任务</td>
+<td>部分软删除</td>
+</tr>
+<tr>
+<td>缺陷与平台</td>
+<td>用例缺陷关联、缺陷快照、验证记录</td>
+<td>按批次区分快照</td>
+</tr>
+<tr>
+<td>统计与快照</td>
+<td>日统计、问题统计、三类快照</td>
+<td>重建时会删除窗口外数据</td>
+</tr>
+<tr>
+<td>通知与回调</td>
+<td>通知日志、回调记录</td>
+<td>靠唯一键去重与抢占</td>
+</tr>
+</tbody>
+</table>
+<p><strong>软删除与硬删除混用</strong>是一个需要知道的事实：结果、轮次、归因、日志目录、截图索引是软删除，而删批次走的是物理删除并逐表清理。混用带来一个后果——<strong>统计口径取决于你查的是哪张表</strong>，写报表时必须明确。</p>
+<p>归因分类还存在<strong>新旧两套取值</strong>：新分类与旧分类并存，旧数据不迁移，只在读取时按四个桶兼容识别。任何按分类名精确匹配的逻辑都可能漏掉历史数据。</p>
+<h2 id="两份编号都叫-a1怎样找回原图">两份编号都叫 A1，怎样找回原图</h2>
+<p>明天同一套任务还会再跑一次。新批次叫 R8，修改地址仍然排在第一条。两名值班同事各自从报表中导出一张图，文件名碰巧都是 A1。一个说这台设备一直有问题，另一个说昨天就已经修好了。</p>
+<p>在纸上给两份图各写一张索引卡。下面是建议保留的最小信息，名字和时间来自教学设定。</p>
+<table>
+<thead>
+<tr>
+<th>记录项</th>
+<th>昨天的图</th>
+<th>今天的图</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>批次、用例、尝试</td>
+<td>R7、A、1</td>
+<td>R8、A、1</td>
+</tr>
+<tr>
+<td>设备、步骤</td>
+<td>一号、保存后等待</td>
+<td>一号、点选前</td>
+</tr>
+<tr>
+<td>采集时间</td>
+<td>21:05:10</td>
+<td>21:03:40</td>
+</tr>
+<tr>
+<td>图中可核对的字段</td>
+<td>保存反馈</td>
+<td>两行候选</td>
+</tr>
+</tbody>
+</table>
+<p>两份图都能证明一号设备曾经参与执行，却无法用来比较保存反馈有没有改善。应先从今天的尝试里找到保存后相应的步骤。若脚本改版把第七步拆成两步，直接比较相同步号也会错位。先按业务动作对齐，确认是同一次保存后的第一次读取，再比较等待和页面内容。</p>
+<p>有时今天的记录根本走不到保存。此时把“没有再观察到保存超时”登记成修复，会奖励一个更早失败的版本。值班记录应写清今天停在点选前，保存步骤没有得到复验。后续需要一条确实走到保存的样本。</p>
+<p>把这条习惯带回报表设计，详情页上可以同时显示两个入口。一个通向本次尝试按时间排列的全部证据，另一个通向最近一次到达相同业务检查点的尝试。前者回答今天发生了什么，后者帮助比较同一个动作发生了什么变化。最近一次通过有时太远，最近一次执行又可能根本没走到这里。</p>
+<h2 id="从回调看第二种重复">从回调看第二种重复</h2>
+<p>假设执行器已经结束，平台把结果发送给下游。对方收下了通知，响应却在回来途中丢失。发送方的记录是超时，接收方的事实是已处理。此时简单地把通知重发一次，可能让同一份结果在下游出现两遍。</p>
+<p>可以把“哪份结果”和“第几次投递”分别记录。投递失败时重复使用前一个结果标识，内容发生实际修订时引入新的版本。接收端再按相同标识与版本做重复检查。这是一种设计练习。项目中有回传抢占、尝试次数和内容摘要相关的处理，不能仅凭发送端的代码保证下游只产生一次效果。</p>
+<h3 id="如何确认丢失的是证据还是关联">如何确认丢失的是证据还是关联</h3>
+<p>假设报告里打开 A1，只能看到 A2 的截图。先查 A1 的执行清单里有无截图条目，再检查本地文件、上传结果和平台索引。如果文件存在但索引没区分尝试，两份材料可能被同一个键覆盖。如果清单本身没有记录，先查失败路径是否走到了保存与收尾。</p>
+<p>从使用者角度看，这两种故障都显示成“图打不开”。前一种要修关联，后一种要修采集。把原始文件重新上传十次，解决不了采集阶段从未生成文件的问题。</p>
+<h2 id="多存两张图通过率怎么就降了">多存两张图，通过率怎么就降了</h2>
+<p>继续用 R7。给每次通过的尝试各存一张结束截图。A1 失败，额外保留了等待开始、等待结束和超时弹窗三张截图，合计六张。报表开发者为了让同事点开明细就能看图，先把尝试表和附件表关联起来，再按结果统计行数。</p>
+<table>
+<thead>
+<tr>
+<th>尝试</th>
+<th>结果</th>
+<th>关联后行数</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A1</td>
+<td>失败</td>
+<td>3</td>
+</tr>
+<tr>
+<td>A2</td>
+<td>通过</td>
+<td>1</td>
+</tr>
+<tr>
+<td>B1</td>
+<td>通过</td>
+<td>1</td>
+</tr>
+<tr>
+<td>C1</td>
+<td>通过</td>
+<td>1</td>
+</tr>
+</tbody>
+</table>
+<p>这时通过率变成了三除以六。再去掉 A1 的两张过程图，四行里面有三行通过，数字又回到了百分之七十五。执行器从头到尾没动过。只要失败时倾向于多截图，这种写法就会让证据留得越充分的团队看上去越不稳定。</p>
+<p>更糟的方向也存在。假设第一次失败发生在截图目录创建之前，A1 一张图都没留下。若查询只保留两张表里都能找到的记录，A1 会从分母里消失。页面会显示三次尝试全部通过。最缺少证据的失败，恰好成了最不容易发现的那一次。</p>
+<p>下面是可独立运行的 Python 教学示例。把同一批次的尝试名缩短成 A1 等字符串。实际查询需要按系统里能唯一确定一次尝试的完整标识来关联。</p>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="python"><code><span class="line"><span style="color:#F97583">from</span><span style="color:#E1E4E8"> collections </span><span style="color:#F97583">import</span><span style="color:#E1E4E8"> Counter</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#E1E4E8">passed </span><span style="color:#F97583">=</span><span style="color:#79B8FF"> dict</span><span style="color:#E1E4E8">(</span><span style="color:#FFAB70">A1</span><span style="color:#F97583">=</span><span style="color:#79B8FF">False</span><span style="color:#E1E4E8">, </span><span style="color:#FFAB70">A2</span><span style="color:#F97583">=</span><span style="color:#79B8FF">True</span><span style="color:#E1E4E8">, </span><span style="color:#FFAB70">B1</span><span style="color:#F97583">=</span><span style="color:#79B8FF">True</span><span style="color:#E1E4E8">, </span><span style="color:#FFAB70">C1</span><span style="color:#F97583">=</span><span style="color:#79B8FF">True</span><span style="color:#E1E4E8">)</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#F97583">def</span><span style="color:#B392F0"> summary</span><span style="color:#E1E4E8">(files):</span></span>
+<span class="line"><span style="color:#E1E4E8">    counts </span><span style="color:#F97583">=</span><span style="color:#E1E4E8"> Counter(files)</span></span>
+<span class="line"><span style="color:#E1E4E8">    rows </span><span style="color:#F97583">=</span><span style="color:#E1E4E8"> [(key, ok, counts[key])</span></span>
+<span class="line"><span style="color:#F97583">            for</span><span style="color:#E1E4E8"> key, ok </span><span style="color:#F97583">in</span><span style="color:#E1E4E8"> passed.items()]</span></span>
+<span class="line"><span style="color:#E1E4E8">    successes </span><span style="color:#F97583">=</span><span style="color:#79B8FF"> sum</span><span style="color:#E1E4E8">(ok </span><span style="color:#F97583">for</span><span style="color:#E1E4E8"> _, ok, _ </span><span style="color:#F97583">in</span><span style="color:#E1E4E8"> rows)</span></span>
+<span class="line"><span style="color:#E1E4E8">    missing </span><span style="color:#F97583">=</span><span style="color:#E1E4E8"> [k </span><span style="color:#F97583">for</span><span style="color:#E1E4E8"> k, _, n </span><span style="color:#F97583">in</span><span style="color:#E1E4E8"> rows </span><span style="color:#F97583">if</span><span style="color:#F97583"> not</span><span style="color:#E1E4E8"> n]</span></span>
+<span class="line"><span style="color:#F97583">    return</span><span style="color:#E1E4E8"> successes, </span><span style="color:#79B8FF">len</span><span style="color:#E1E4E8">(rows), missing</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#E1E4E8">normal </span><span style="color:#F97583">=</span><span style="color:#E1E4E8"> [</span><span style="color:#9ECBFF">"A1"</span><span style="color:#E1E4E8">] </span><span style="color:#F97583">*</span><span style="color:#79B8FF"> 3</span><span style="color:#F97583"> +</span><span style="color:#E1E4E8"> [</span><span style="color:#9ECBFF">"A2"</span><span style="color:#E1E4E8">, </span><span style="color:#9ECBFF">"B1"</span><span style="color:#E1E4E8">, </span><span style="color:#9ECBFF">"C1"</span><span style="color:#E1E4E8">]</span></span>
+<span class="line"><span style="color:#F97583">assert</span><span style="color:#E1E4E8"> summary(normal) </span><span style="color:#F97583">==</span><span style="color:#E1E4E8"> (</span><span style="color:#79B8FF">3</span><span style="color:#E1E4E8">, </span><span style="color:#79B8FF">4</span><span style="color:#E1E4E8">, [])</span></span>
+<span class="line"><span style="color:#F97583">assert</span><span style="color:#E1E4E8"> summary(normal[</span><span style="color:#79B8FF">3</span><span style="color:#E1E4E8">:]) </span><span style="color:#F97583">==</span><span style="color:#E1E4E8"> (</span><span style="color:#79B8FF">3</span><span style="color:#E1E4E8">, </span><span style="color:#79B8FF">4</span><span style="color:#E1E4E8">, [</span><span style="color:#9ECBFF">"A1"</span><span style="color:#E1E4E8">])</span></span></code></pre>
+<p>先把附件汇总到每次尝试，再从完整尝试清单出发补上数量，零张也保留。即使有重复上传的文件，受影响的是附件数量。若对外还要报告“证据齐全”，则得按步骤与证据类型逐项核对。三张一模一样的结束截图填不满三个不同的观察位置。</p>
+<h3 id="昨天的报表允许改变吗">昨天的报表允许改变吗</h3>
+<p>设想 A1 在午夜前失败，A2 在午夜后通过。早上打开批次详情，工程师希望看到最新状态和两次经过。复核昨晚发布决定的人却需要知道，做决定的那一分钟能看到什么。把今天的最终结果覆盖到昨天的报表上，就会制造出一种错觉，仿佛昨晚已经有了一份通过的证据。</p>
+<p>我会把统计窗口的截止时刻写在标题下面。复盘发布决定时保留当时已经收到的记录，包括正在等待回传的任务。追查迟到的结果时同时看发生时间和入库时间，并给修订版单独标明更新时刻。按发生日回补历史和重建当时可知的信息，各有用处。两张表都要能沿着尝试编号回到同一份原始记录。</p>
+<h2 id="一份可以交给值班同事的摘要">一份可以交给值班同事的摘要</h2>
+<blockquote>
+<p>教学批次 R7 最终三条通过。A 首轮在一号机保存后超时，已保留当次画面。恢复账号前提后，在二号机重试通过。首次失败的具体原因仍待核对。B 已在清理后完成。下一步检查一号机保存回执和首次读取时点。</p>
+</blockquote>
+<p>这几行里有结果、有例外、有证据位置和下一步。更重要的是，读者看得出重试成功没有替我们解释初次失败。</p>
+<ol>
+<li>服务刚重启，网页显示运行中，可以立刻再启动一次吗？</li>
+<li>删除了某次失败的展示记录后，首轮通过率提高。你会接受这个改善吗？</li>
+</ol>
+<p><strong>自检。</strong> 先查执行进程、心跳和续跑关系，避免新旧任务并行。统计改善要看是否换了样本、删除标志和查询口径。原始失败仍应保留在适用的历史窗口。下一章拿第一次失败本身做调查。</p></article> <nav class="pager" aria-label="前后章节"> <a href="/Vigil-Mobile-GUI-Agent/astro/uiTestAgent/scheduling/"><small>← 第 10 章</small>一条脚本怎样被分到合适的设备？</a> <a class="next" href="/Vigil-Mobile-GUI-Agent/astro/uiTestAgent/triage/"><small>第 12 章 →</small>执行失败，先修脚本还是先找原因？</a> </nav> </div> <aside class="panel" id="sections"> <div class="tools"><strong>本章目录</strong><div class="typeset"><button data-size="-1" aria-label="减小字号">A−</button><button data-size="1" aria-label="增大字号">A+</button></div></div> <nav aria-label="小节导航"><a href="#先把一次尝试找回来">先把一次尝试找回来</a><a href="#服务不执行用例">服务不执行用例</a><a href="#两次点击开始会发生什么">两次点击“开始”会发生什么</a><a href="#断点恢复">断点恢复</a><a href="#数据层">数据层</a><a href="#两份编号都叫-a1怎样找回原图">两份编号都叫 A1，怎样找回原图</a><a href="#从回调看第二种重复">从回调看第二种重复</a><a href="#多存两张图通过率怎么就降了">多存两张图，通过率怎么就降了</a><a href="#一份可以交给值班同事的摘要">一份可以交给值班同事的摘要</a></nav> <a class="up" href="#main">↑　回到章首</a> </aside> </main> <dialog id="zoom"><button data-close aria-label="关闭大图"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" aria-hidden="true" class="close"><path d="M6 6l12 12M6 18 18 6"></path></svg></button><img alt=""></dialog>  <footer class="end wrap"><span>让 UI 测试 Agent 的结果可信 · v0.1</span><a href="#main">回到顶部 ↑</a></footer> <dialog id="finder" aria-labelledby="find-title"> <div class="dialog-head"><strong id="find-title">搜索全书</strong><button data-close aria-label="关闭"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" aria-hidden="true" class="close"><path d="M6 6l12 12M6 18 18 6"></path></svg></button></div> <input id="query" type="search" autocomplete="off" aria-label="检索章节和正文" placeholder="搜索章节和正文，例如「假通过」"> <div id="results" aria-live="polite"></div> </dialog> <script type="module" src="/Vigil-Mobile-GUI-Agent/astro/uiTestAgent/assets/Layout.astro_astro_type_script_index_0_lang.B3l5Hm92.js"></script> </body> </html>
