@@ -1,0 +1,124 @@
+<!DOCTYPE html><html lang="zh-CN" data-base="/Vigil-Mobile-GUI-Agent/astro/"> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="分别检查文字候选的筛选和点击落点，复算一次横向越界。"><link rel="canonical" href="https://dithob.github.io/Vigil-Mobile-GUI-Agent/astro/locator/"><link rel="icon" type="image/svg+xml" href="/Vigil-Mobile-GUI-Agent/astro/mark.svg"><title>第 8 章 · 两个「经济」，到底点了哪一个？ | 让 UI 测试 Agent 的结果可信</title><script>
+    try {
+      const theme=localStorage.getItem('uita-theme');
+      document.documentElement.dataset.theme=theme||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light');
+      document.documentElement.style.setProperty('--size',(Number(localStorage.getItem('uita-size'))||18)+'px');
+    } catch {}
+  </script><link rel="stylesheet" href="/Vigil-Mobile-GUI-Agent/astro/assets/Layout.C0iEAKBo.css"></head> <body> <a href="#main" class="skip">跳到正文</a> <header class="top"> <div class="bar wide"> <a class="brand" href="/Vigil-Mobile-GUI-Agent/astro/"><img width="34" height="34" src="/Vigil-Mobile-GUI-Agent/astro/mark.svg" alt="">UI Test Agent</a> <a class="header-toc" href="/Vigil-Mobile-GUI-Agent/astro/#contents">全书目录</a> <div class="controls"> <a class="repo" href="https://github.com/Dithob/Vigil-Mobile-GUI-Agent" aria-label="访问 GitHub 项目仓库" title="GitHub 项目仓库">GitHub ↗</a> <button id="search" aria-label="搜索全书"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" aria-hidden="true" class="search"><path d="M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0Zm-2 5 6 6"></path></svg><span>搜索全书</span><kbd>Ctrl K</kbd></button> <button id="marks" aria-label="我的书签" title="我的书签"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" aria-hidden="true" class="mark"><path d="M5 4q0-1 1-1h12q1 0 1 1v17l-7-5-7 5Z"></path></svg></button> <button id="theme" aria-label="切换深浅主题" title="切换深浅主题"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" aria-hidden="true" class="sun"><path d="M17 12a5 5 0 1 1-10 0 5 5 0 1 1 10 0ZM12 2v2m0 16v2M2 12h2m16 0h2M5 5l1 1m12 12 1 1M5 19l1-1M18 6l1-1"></path></svg><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" aria-hidden="true" class="moon"><path d="M21 13A9 9 0 1 1 11 3a7 7 0 0 0 10 10Z"></path></svg></button> </div> </div> <div id="progress"></div> </header>  <main class="reading wide" id="main" data-chapter="locator" data-title="第 8 章　两个「经济」，到底点了哪一个？"> <div class="mobile-tools"> <button data-panel="chapters"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" aria-hidden="true" class="book"><path d="M12 6Q8 3 2 5v14q6-2 10 1 4-3 10-1V5q-6-2-10 1v14"></path></svg>章节</button> <button data-panel="sections"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" aria-hidden="true" class="list"><path d="M7 6h14M7 12h14M7 18h14M3 6h.2M3 12h.2M3 18h.2"></path></svg>本章</button> <div class="typeset"><button data-size="-1" aria-label="减小字号">A−</button><button data-size="1" aria-label="增大字号">A+</button></div> </div> <button id="shade" aria-label="关闭目录" hidden></button> <aside class="panel" id="chapters"> <strong>全书目录</strong> <nav aria-label="章节导航"> <a href="/Vigil-Mobile-GUI-Agent/astro/preface/">序章 一条绿色用例留下的疑问</a> <h3>第一篇 · 先看一条用例怎样走完全程</h3> <a href="/Vigil-Mobile-GUI-Agent/astro/verdict/"><span>1</span>测试通过了，需求就满足了吗？</a><a href="/Vigil-Mobile-GUI-Agent/astro/architecture/"><span>2</span>八层架构里，生成一条用例会经过谁？</a><a href="/Vigil-Mobile-GUI-Agent/astro/journey/"><span>3</span>从一句需求到第一次完整执行</a><h3>第二篇 · Agent 如何决定下一步</h3> <a href="/Vigil-Mobile-GUI-Agent/astro/tools/"><span>4</span>谁在调工具，工具把什么还给模型？</a><a href="/Vigil-Mobile-GUI-Agent/astro/knowledge/"><span>5</span>写代码之前，先查哪些知识？</a><a href="/Vigil-Mobile-GUI-Agent/astro/constraints/"><span>6</span>当模型选错入口，谁能让它停下？</a><h3>第三篇 · 真机上的证据从哪里来</h3> <a href="/Vigil-Mobile-GUI-Agent/astro/perception/"><span>7</span>截图上有按钮，控件树里为什么没有？</a><a href="/Vigil-Mobile-GUI-Agent/astro/locator/" aria-current="page"><span>8</span>两个「经济」，到底点了哪一个？</a><a href="/Vigil-Mobile-GUI-Agent/astro/assertions/"><span>9</span>如何让漏掉关键动作的用例一定失败？</a><h3>第四篇 · 同一份脚本进入批量回归</h3> <a href="/Vigil-Mobile-GUI-Agent/astro/scheduling/"><span>10</span>一条脚本怎样被分到合适的设备？</a><a href="/Vigil-Mobile-GUI-Agent/astro/reports/"><span>11</span>报表中的这一条结果，来自哪次运行？</a><a href="/Vigil-Mobile-GUI-Agent/astro/triage/"><span>12</span>执行失败，先修脚本还是先找原因？</a><h3>第五篇 · 怎么判断系统真的变好了</h3> <a href="/Vigil-Mobile-GUI-Agent/astro/reuse/"><span>13</span>什么时候值得把一次修复变成公共方法？</a><a href="/Vigil-Mobile-GUI-Agent/astro/evaluation/"><span>14</span>怎样测量 Agent 的收益与误判？</a><a href="/Vigil-Mobile-GUI-Agent/astro/transfer/"><span>15</span>换一款 App，会保留哪些设计？</a> <a href="/Vigil-Mobile-GUI-Agent/astro/appendix/">附录 读图、查数与复盘</a> </nav> </aside> <div class="paper"> <div class="chapter-header"> <span>第 8 章 · 8 分钟</span> <button id="save" aria-pressed="false"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" aria-hidden="true" class="mark"><path d="M5 4q0-1 1-1h12q1 0 1 1v17l-7-5-7 5Z"></path></svg><span>添加书签</span></button> </div> <article><h1 id="两个经济到底点了哪一个">两个「经济」，到底点了哪一个？</h1>
+<p>把手指放到屏幕左边的“经济”上，这个动作似乎用不到算法。可当一张图上有两个“经济”，一个是左栏标签，一个是右栏标题，识别出两个完全正确的字符串，照样可能点错。</p>
+<p><strong>个人复盘。</strong> 打车询价页上，我想点左侧“经济”，脚本却选中了“快速”。我先后改过横向范围和行高估算。最有用的改变，是把所有候选文字框都列出来，连当时以为绝不会入选的右侧标题也列出来。</p>
+<h2 id="在动参数之前算两笔账">在动参数之前算两笔账</h2>
+<p>原来的搜索区域把左侧定义到屏宽的 0.35。右侧同名标题的左边界曾经出现在 x 等于 173 的位置。假设宽度取 1080，用于演示，原上界就是 378。即使 173 已经落在右栏，按左边界筛选它仍然有资格入选。改成 0.13 后，上界约为 140。在这个演算里，右栏候选才会被排除。</p>
+<p>另一个问题在纵向。旧算法估算了行高，再从文字位置向下移动。复盘记录中有一次得到 y 等于 932，恰好在“快速”的 897 至 940 区间内。即使交给算法的是正确文字，后续偏移仍然会让它点错。两个错误可以分别发生。只收紧横向边界，无法修复纵向偏移。</p>
+<p><img  src="/Vigil-Mobile-GUI-Agent/astro/assets/economy.Bdf3HRYZ_Z1A3yhA.webp" alt loading="lazy" decoding="async" width="1520" height="930"></p>
+<p><strong>图 8-1　候选过滤与落点计算要分别检查。</strong> 这是按复盘重绘的示意图。上半部分比较左右重名，下半部分解释纵向误点。图不按实际像素比例绘制，示例屏宽与不同调试记录不能拼成同一帧。</p>
+<p>最终我缩小了该页面的左栏范围，去掉行高估算，直接使用命中文字框的中心。这次修复有一次通过记录。值得带到下一个项目的，是先把候选列全、再分开验证筛选和计算。0.13 只对那份页面布局有意义。</p>
+<h2 id="五级证据源">五级证据源</h2>
+<table>
+<thead>
+<tr>
+<th>层</th>
+<th>含义</th>
+<th>适用与风险</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>L0</td>
+<td>非定位动作（输入、按键、滑动、schema）</td>
+<td>不参与定位，用于追踪分类</td>
+</tr>
+<tr>
+<td>L1</td>
+<td>控件树结构属性匹配</td>
+<td>结构稳定时优先，部分自绘内容不可见</td>
+</tr>
+<tr>
+<td>L2</td>
+<td>OCR 文本正则</td>
+<td>覆盖自绘页面。受字体与换行影响</td>
+</tr>
+<tr>
+<td>L3</td>
+<td>视觉定位：模板匹配与语义定位并列</td>
+<td>兜底强。慢，且受样式变更影响</td>
+</tr>
+<tr>
+<td>L4</td>
+<td>直接传入已物化的元素或点击目标</td>
+<td>上游已算好时跳过搜索</td>
+</tr>
+<tr>
+<td>L5</td>
+<td>裸像素坐标</td>
+<td>最后兜底。布局变化后容易失效</td>
+</tr>
+</tbody>
+</table>
+<p>L3 里模板匹配与视觉语义定位是<strong>并列</strong>而非串联关系：前者快但要求资产，后者慢但不需要资产。选谁由用例作者在策略摘要里声明。</p>
+<p>链式构造通过 <code>or_xml</code> / <code>or_text</code> / <code>or_ocr</code> / <code>or_template</code> / <code>or_vlm</code> 追加证据源，每次返回新的不可变对象：</p>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="python"><code><span class="line"><span style="color:#6A737D"># 伪代码 — 展示链式证据的形态</span></span>
+<span class="line"><span style="color:#E1E4E8">target </span><span style="color:#F97583">=</span><span style="color:#E1E4E8"> (</span></span>
+<span class="line"><span style="color:#E1E4E8">    find.xml(</span><span style="color:#FFAB70">desc</span><span style="color:#F97583">=</span><span style="color:#F97583">r</span><span style="color:#9ECBFF">"</span><span style="color:#79B8FF">^</span><span style="color:#DBEDFF">熟路模式</span><span style="color:#79B8FF">$</span><span style="color:#9ECBFF">"</span><span style="color:#E1E4E8">)</span></span>
+<span class="line"><span style="color:#E1E4E8">    .or_xml(</span><span style="color:#FFAB70">text</span><span style="color:#F97583">=</span><span style="color:#F97583">r</span><span style="color:#9ECBFF">"</span><span style="color:#79B8FF">^</span><span style="color:#DBEDFF">熟路模式</span><span style="color:#79B8FF">$</span><span style="color:#9ECBFF">"</span><span style="color:#E1E4E8">)</span></span>
+<span class="line"><span style="color:#E1E4E8">    .or_text(</span><span style="color:#F97583">r</span><span style="color:#9ECBFF">"</span><span style="color:#DBEDFF">熟路模式</span><span style="color:#9ECBFF">"</span><span style="color:#E1E4E8">)</span></span>
+<span class="line"><span style="color:#E1E4E8">    .in_region_normalized_1000(</span><span style="color:#79B8FF">0</span><span style="color:#E1E4E8">, </span><span style="color:#79B8FF">400</span><span style="color:#E1E4E8">, </span><span style="color:#79B8FF">1000</span><span style="color:#E1E4E8">, </span><span style="color:#79B8FF">920</span><span style="color:#E1E4E8">)</span></span>
+<span class="line"><span style="color:#E1E4E8">)</span></span>
+<span class="line"><span style="color:#E1E4E8">element </span><span style="color:#F97583">=</span><span style="color:#E1E4E8"> target.resolve(screen)</span></span></code></pre>
+<p>解析按顺序逐源尝试，<strong>第一个命中即被采用</strong>，全部落空返回空（多选模式返回所有命中）。</p>
+<h2 id="关键设计判断不做隐式降级">关键设计判断：不做隐式降级</h2>
+<p>框架<strong>不会</strong>在 L1 落空时自动尝试 L2，也不会在 L2 落空时自动尝试 L3。降级链必须由用例作者用 <code>or_*</code> 显式串出来。</p>
+<p>用例作者先列出哪些替代来源可以接受，执行时再保留实际尝试和命中情况。选择范围和尝试顺序是两件事。即使开启后文的自适应排序，也只能在已声明的来源中调整。</p>
+<h2 id="区域限定与排序">区域限定与排序</h2>
+<p>区域限定推荐用 1000x1000 归一化写法（<code>in_region_normalized_1000</code>），解析时按当前屏幕宽高换算。相同的相对范围可以换算到不同分辨率。</p>
+<p>过滤条件是<strong>交叠比大于 0，即任意交叠就保留</strong>，不要求包含。这比直觉宽松：想用区域把候选严格限制在框内是做不到的。这是一个已知的、被刻意保留的行为（严格包含会误杀跨边界的元素）。</p>
+<p>排序逐源不同：</p>
+<ul>
+<li>控件树候选：先按可见性过滤，再按包围盒面积降序，单命中取最大者</li>
+<li>模板命中：按匹配分数降序</li>
+<li>OCR 行：直接取列表第一个（顺序由后端按 y1、x1 排好），没有额外打分</li>
+</ul>
+<h2 id="自适应排序">自适应排序</h2>
+<p>自进化是一个<strong>跨执行持久化</strong>的命中率缓存：每次解析记录各源的命中与落空，任一源样本数达到 3 就按命中率降序重排推荐顺序，下次解析前应用重排。</p>
+<p>默认不需要用例显式调用：只要证据源不少于 2 个且开关为真就自动生效。缓存文件在用例初始化时加载、在证据收尾时保存。</p>
+<p>这里的取舍值得注意：<strong>学习发生在”源的顺序”层面，而不是”查询内容”层面</strong>。它不会改写你的正则，只会把历史上更常命中的源提前。因此仍需检查不同来源命中的业务对象是否一致。</p>
+<h2 id="定位追踪">定位追踪</h2>
+<p>追踪器是全局单例，在上下文构造时激活。它记录每次命中的序号、动作类型、策略层级、来源、链式位次、命中框与中心坐标、置信度、命中文本，以及<strong>向上回溯到的第一个非框架调用行号</strong>。</p>
+<p>全落空时写一条未命中记录，把尝试过的证据源拼成链条展示。这一条是排查的核心线索：看到”L1/L2 试过才走到 L3”，你就知道这个元素在结构层与文本层都不存在，改视觉阈值没用。</p>
+<p>追踪会输出 TXT 汇总（序号、步骤名、动作、策略、来源、链位次、分数、中心坐标、行号与查询参数）与 JSON，与证据包一起落盘。</p>
+<h2 id="候选命中率也可能奖励错误行为">候选命中率也可能奖励错误行为</h2>
+<p>假设策略 A 每次都能找到输入框里的乙，策略 B 只有列表渲染完才会找到建议行。若只按命中次数给它们排序，A 会显得格外可靠。它恰好漏掉了我们真正需要验证的条件。</p>
+<p>在把多个来源加入同一条定位链之前，先检查它们有没有描述同一个业务对象。控件树里的建议行与同一行内的 OCR 文字，可以是两个相互替代的入口。输入框里的文字只能用于确认输入成功。让两类对象参与同一轮竞选，错误的候选越稳定，风险反而越大。</p>
+<h3 id="用负样本审查一次定位">用负样本审查一次定位</h3>
+<p>我会给左栏标签准备三张教学截图。第一张保留双标题。第二张删去左栏，只留右标题。第三张保留左栏，增加顶部广告，让标签向下移一行。预期依次是“命中左边”“拒绝给出目标”“随文字框移动”。如果第二张仍然命中，就优先查候选范围。如果只有第三张失败，再查坐标变换和是否缓存了上一帧的边界。</p>
+<p>最后还得在真实界面上执行一次。静态图只能检验定位逻辑。用户点了标签之后，选中态、列表内容或过滤条件总有一项应该按需求发生变化。设计测试时提前约定哪一项最可靠，就能防止程序把“我发出了点击”当作“用户选中了经济”。</p>
+<h2 id="写出在左栏里的准确含义">写出“在左栏里”的准确含义</h2>
+<p>给两个人同一句需求，“只保留左栏里的文字框”。一人写了“和左栏有交集”，另一人写了“中心点在左栏里”。两份程序能通过同一组测试，直到某条提示从右边伸进来六个像素。</p>
+<p>这次我们自己造一幅画面。左栏横向从 0 到 140，纵向从 700 到 960。每个框按左、上、右、下给出边界，宽高用两端之差计算。这里故意把几个框的文字都写成“经济”，让文字匹配完全失去区分能力。下面是一段可独立运行的 Python 教学示例。</p>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="python"><code><span class="line"><span style="color:#E1E4E8">area </span><span style="color:#F97583">=</span><span style="color:#E1E4E8"> (</span><span style="color:#79B8FF">0</span><span style="color:#E1E4E8">, </span><span style="color:#79B8FF">700</span><span style="color:#E1E4E8">, </span><span style="color:#79B8FF">140</span><span style="color:#E1E4E8">, </span><span style="color:#79B8FF">960</span><span style="color:#E1E4E8">)</span></span>
+<span class="line"><span style="color:#E1E4E8">boxes </span><span style="color:#F97583">=</span><span style="color:#E1E4E8"> [</span></span>
+<span class="line"><span style="color:#E1E4E8">    (</span><span style="color:#79B8FF">40</span><span style="color:#E1E4E8">, </span><span style="color:#79B8FF">780</span><span style="color:#E1E4E8">, </span><span style="color:#79B8FF">120</span><span style="color:#E1E4E8">, </span><span style="color:#79B8FF">840</span><span style="color:#E1E4E8">),   </span><span style="color:#6A737D"># 甲，左栏目标</span></span>
+<span class="line"><span style="color:#E1E4E8">    (</span><span style="color:#79B8FF">173</span><span style="color:#E1E4E8">, </span><span style="color:#79B8FF">785</span><span style="color:#E1E4E8">, </span><span style="color:#79B8FF">260</span><span style="color:#E1E4E8">, </span><span style="color:#79B8FF">840</span><span style="color:#E1E4E8">),  </span><span style="color:#6A737D"># 乙，右侧标题</span></span>
+<span class="line"><span style="color:#E1E4E8">    (</span><span style="color:#79B8FF">134</span><span style="color:#E1E4E8">, </span><span style="color:#79B8FF">710</span><span style="color:#E1E4E8">, </span><span style="color:#79B8FF">220</span><span style="color:#E1E4E8">, </span><span style="color:#79B8FF">760</span><span style="color:#E1E4E8">),  </span><span style="color:#6A737D"># 丙，浮动提示</span></span>
+<span class="line"><span style="color:#E1E4E8">    (</span><span style="color:#79B8FF">45</span><span style="color:#E1E4E8">, </span><span style="color:#79B8FF">620</span><span style="color:#E1E4E8">, </span><span style="color:#79B8FF">125</span><span style="color:#E1E4E8">, </span><span style="color:#79B8FF">680</span><span style="color:#E1E4E8">),   </span><span style="color:#6A737D"># 丁，顶部入口</span></span>
+<span class="line"><span style="color:#E1E4E8">]</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#F97583">def</span><span style="color:#B392F0"> overlap</span><span style="color:#E1E4E8">(a, b):</span></span>
+<span class="line"><span style="color:#E1E4E8">    w </span><span style="color:#F97583">=</span><span style="color:#79B8FF"> min</span><span style="color:#E1E4E8">(a[</span><span style="color:#79B8FF">2</span><span style="color:#E1E4E8">], b[</span><span style="color:#79B8FF">2</span><span style="color:#E1E4E8">]) </span><span style="color:#F97583">-</span><span style="color:#79B8FF"> max</span><span style="color:#E1E4E8">(a[</span><span style="color:#79B8FF">0</span><span style="color:#E1E4E8">], b[</span><span style="color:#79B8FF">0</span><span style="color:#E1E4E8">])</span></span>
+<span class="line"><span style="color:#E1E4E8">    h </span><span style="color:#F97583">=</span><span style="color:#79B8FF"> min</span><span style="color:#E1E4E8">(a[</span><span style="color:#79B8FF">3</span><span style="color:#E1E4E8">], b[</span><span style="color:#79B8FF">3</span><span style="color:#E1E4E8">]) </span><span style="color:#F97583">-</span><span style="color:#79B8FF"> max</span><span style="color:#E1E4E8">(a[</span><span style="color:#79B8FF">1</span><span style="color:#E1E4E8">], b[</span><span style="color:#79B8FF">1</span><span style="color:#E1E4E8">])</span></span>
+<span class="line"><span style="color:#F97583">    return</span><span style="color:#79B8FF"> max</span><span style="color:#E1E4E8">(</span><span style="color:#79B8FF">0</span><span style="color:#E1E4E8">, w) </span><span style="color:#F97583">*</span><span style="color:#79B8FF"> max</span><span style="color:#E1E4E8">(</span><span style="color:#79B8FF">0</span><span style="color:#E1E4E8">, h)</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#E1E4E8">areas </span><span style="color:#F97583">=</span><span style="color:#E1E4E8"> [overlap(area, b) </span><span style="color:#F97583">for</span><span style="color:#E1E4E8"> b </span><span style="color:#F97583">in</span><span style="color:#E1E4E8"> boxes]</span></span>
+<span class="line"><span style="color:#F97583">assert</span><span style="color:#E1E4E8"> areas </span><span style="color:#F97583">==</span><span style="color:#E1E4E8"> [</span><span style="color:#79B8FF">4800</span><span style="color:#E1E4E8">, </span><span style="color:#79B8FF">0</span><span style="color:#E1E4E8">, </span><span style="color:#79B8FF">300</span><span style="color:#E1E4E8">, </span><span style="color:#79B8FF">0</span><span style="color:#E1E4E8">]</span></span></code></pre>
+<p>先算丙。它与左栏重叠的宽度为 140 减 134，高度为 50。只要求有交集，就会留下三百平方像素的交叠。若随后按从上到下选第一项，丙比真正的目标高七十个像素，排在了最前面。把这次误点归因于排序，有一定道理。更早的问题在于我们同意让一条浮动提示参加排序。</p>
+<p>改成用中心点试试。甲的中心是 (80, 810)，丙的横坐标是 177，这次只剩甲。接着把甲的右边界从 120 改到 160，模拟文字放大。甲还有一部分留在左栏，中心横坐标变为 100。要求完整包含的策略会拒绝它，中心点策略保留它。现在有三条规则，任何一条都可以写成一句非常自然的中文。</p>
+<h3 id="再给程序一对它分不出来的输入">再给程序一对它分不出来的输入</h3>
+<p>复制甲的框，在上一层覆盖一张透明的引导蒙层。两次运行向定位函数提交的四个矩形完全相同，只有第二次的点击会被蒙层接收。花再多时间调整重叠比例，也无法让只看矩形的函数区分这两幅画面。</p>
+<p>这是定位排查中很有用的一步。先构造两个业务含义不同、手里已有的输入却完全一致的场景。如果能构造出来，就去找少了哪份观察。这里可以读取当前窗口、检查引导层的关闭控件，或者在点击后验证左栏实际选中项。若动作会产生不可撤销的后果，优先在点击前排除遮挡，无法确认就停下。</p>
+<p>我会把这几个框作为定位器的离线回归样本，再单独保留一条真机上的遮挡用例。将来有人修改框的计算方式，可以很快发现丙又混了进来。系统升级改变了事件分发时，后一条才有机会发现问题。两份样本各自保住了一种会被另一份漏掉的错误。</p>
+<h2 id="纸笔排查">纸笔排查</h2>
+<ol>
+<li>页面上的“经济”从两个变成三个，第三个在浮层里。只缩小左栏够吗？</li>
+<li>一个页面左右布局保持不变，字号放大后标签换行。旧的点击中心还安全吗？</li>
+</ol>
+<p><strong>自检。</strong> 先核对最上层窗口和元素是否可交互。换行时应重新定位整个目标容器，核对文字框与可点击面积，再看选中状态。下一章会问一个更棘手的问题。即使每次点击都正确，最后那条断言检查的到底是谁？</p></article> <nav class="pager" aria-label="前后章节"> <a href="/Vigil-Mobile-GUI-Agent/astro/perception/"><small>← 第 7 章</small>截图上有按钮，控件树里为什么没有？</a> <a class="next" href="/Vigil-Mobile-GUI-Agent/astro/assertions/"><small>第 9 章 →</small>如何让漏掉关键动作的用例一定失败？</a> </nav> </div> <aside class="panel" id="sections"> <div class="tools"><strong>本章目录</strong><div class="typeset"><button data-size="-1" aria-label="减小字号">A−</button><button data-size="1" aria-label="增大字号">A+</button></div></div> <nav aria-label="小节导航"><a href="#在动参数之前算两笔账">在动参数之前算两笔账</a><a href="#五级证据源">五级证据源</a><a href="#关键设计判断不做隐式降级">关键设计判断：不做隐式降级</a><a href="#区域限定与排序">区域限定与排序</a><a href="#自适应排序">自适应排序</a><a href="#定位追踪">定位追踪</a><a href="#候选命中率也可能奖励错误行为">候选命中率也可能奖励错误行为</a><a href="#写出在左栏里的准确含义">写出“在左栏里”的准确含义</a><a href="#纸笔排查">纸笔排查</a></nav> <a class="up" href="#main">↑　回到章首</a> </aside> </main> <dialog id="zoom"><button data-close aria-label="关闭大图"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" aria-hidden="true" class="close"><path d="M6 6l12 12M6 18 18 6"></path></svg></button><img alt=""></dialog>  <footer class="end wrap"><span>让 UI 测试 Agent 的结果可信 · v0.1</span><a href="#main">回到顶部 ↑</a></footer> <dialog id="finder" aria-labelledby="find-title"> <div class="dialog-head"><strong id="find-title">搜索全书</strong><button data-close aria-label="关闭"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" aria-hidden="true" class="close"><path d="M6 6l12 12M6 18 18 6"></path></svg></button></div> <input id="query" type="search" autocomplete="off" aria-label="检索章节和正文" placeholder="搜索章节和正文，例如「假通过」"> <div id="results" aria-live="polite"></div> </dialog> <script type="module" src="/Vigil-Mobile-GUI-Agent/astro/assets/Layout.astro_astro_type_script_index_0_lang.B3l5Hm92.js"></script> </body> </html>

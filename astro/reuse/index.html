@@ -1,0 +1,121 @@
+<!DOCTYPE html><html lang="zh-CN" data-base="/Vigil-Mobile-GUI-Agent/astro/"> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="从代驾基类回到候选选择，给复用划出安全边界。"><link rel="canonical" href="https://dithob.github.io/Vigil-Mobile-GUI-Agent/astro/reuse/"><link rel="icon" type="image/svg+xml" href="/Vigil-Mobile-GUI-Agent/astro/mark.svg"><title>第 13 章 · 什么时候值得把一次修复变成公共方法？ | 让 UI 测试 Agent 的结果可信</title><script>
+    try {
+      const theme=localStorage.getItem('uita-theme');
+      document.documentElement.dataset.theme=theme||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light');
+      document.documentElement.style.setProperty('--size',(Number(localStorage.getItem('uita-size'))||18)+'px');
+    } catch {}
+  </script><link rel="stylesheet" href="/Vigil-Mobile-GUI-Agent/astro/assets/Layout.C0iEAKBo.css"></head> <body> <a href="#main" class="skip">跳到正文</a> <header class="top"> <div class="bar wide"> <a class="brand" href="/Vigil-Mobile-GUI-Agent/astro/"><img width="34" height="34" src="/Vigil-Mobile-GUI-Agent/astro/mark.svg" alt="">UI Test Agent</a> <a class="header-toc" href="/Vigil-Mobile-GUI-Agent/astro/#contents">全书目录</a> <div class="controls"> <a class="repo" href="https://github.com/Dithob/Vigil-Mobile-GUI-Agent" aria-label="访问 GitHub 项目仓库" title="GitHub 项目仓库">GitHub ↗</a> <button id="search" aria-label="搜索全书"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" aria-hidden="true" class="search"><path d="M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0Zm-2 5 6 6"></path></svg><span>搜索全书</span><kbd>Ctrl K</kbd></button> <button id="marks" aria-label="我的书签" title="我的书签"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" aria-hidden="true" class="mark"><path d="M5 4q0-1 1-1h12q1 0 1 1v17l-7-5-7 5Z"></path></svg></button> <button id="theme" aria-label="切换深浅主题" title="切换深浅主题"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" aria-hidden="true" class="sun"><path d="M17 12a5 5 0 1 1-10 0 5 5 0 1 1 10 0ZM12 2v2m0 16v2M2 12h2m16 0h2M5 5l1 1m12 12 1 1M5 19l1-1M18 6l1-1"></path></svg><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" aria-hidden="true" class="moon"><path d="M21 13A9 9 0 1 1 11 3a7 7 0 0 0 10 10Z"></path></svg></button> </div> </div> <div id="progress"></div> </header>  <main class="reading wide" id="main" data-chapter="reuse" data-title="第 13 章　什么时候值得把一次修复变成公共方法？"> <div class="mobile-tools"> <button data-panel="chapters"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" aria-hidden="true" class="book"><path d="M12 6Q8 3 2 5v14q6-2 10 1 4-3 10-1V5q-6-2-10 1v14"></path></svg>章节</button> <button data-panel="sections"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" aria-hidden="true" class="list"><path d="M7 6h14M7 12h14M7 18h14M3 6h.2M3 12h.2M3 18h.2"></path></svg>本章</button> <div class="typeset"><button data-size="-1" aria-label="减小字号">A−</button><button data-size="1" aria-label="增大字号">A+</button></div> </div> <button id="shade" aria-label="关闭目录" hidden></button> <aside class="panel" id="chapters"> <strong>全书目录</strong> <nav aria-label="章节导航"> <a href="/Vigil-Mobile-GUI-Agent/astro/preface/">序章 一条绿色用例留下的疑问</a> <h3>第一篇 · 先看一条用例怎样走完全程</h3> <a href="/Vigil-Mobile-GUI-Agent/astro/verdict/"><span>1</span>测试通过了，需求就满足了吗？</a><a href="/Vigil-Mobile-GUI-Agent/astro/architecture/"><span>2</span>八层架构里，生成一条用例会经过谁？</a><a href="/Vigil-Mobile-GUI-Agent/astro/journey/"><span>3</span>从一句需求到第一次完整执行</a><h3>第二篇 · Agent 如何决定下一步</h3> <a href="/Vigil-Mobile-GUI-Agent/astro/tools/"><span>4</span>谁在调工具，工具把什么还给模型？</a><a href="/Vigil-Mobile-GUI-Agent/astro/knowledge/"><span>5</span>写代码之前，先查哪些知识？</a><a href="/Vigil-Mobile-GUI-Agent/astro/constraints/"><span>6</span>当模型选错入口，谁能让它停下？</a><h3>第三篇 · 真机上的证据从哪里来</h3> <a href="/Vigil-Mobile-GUI-Agent/astro/perception/"><span>7</span>截图上有按钮，控件树里为什么没有？</a><a href="/Vigil-Mobile-GUI-Agent/astro/locator/"><span>8</span>两个「经济」，到底点了哪一个？</a><a href="/Vigil-Mobile-GUI-Agent/astro/assertions/"><span>9</span>如何让漏掉关键动作的用例一定失败？</a><h3>第四篇 · 同一份脚本进入批量回归</h3> <a href="/Vigil-Mobile-GUI-Agent/astro/scheduling/"><span>10</span>一条脚本怎样被分到合适的设备？</a><a href="/Vigil-Mobile-GUI-Agent/astro/reports/"><span>11</span>报表中的这一条结果，来自哪次运行？</a><a href="/Vigil-Mobile-GUI-Agent/astro/triage/"><span>12</span>执行失败，先修脚本还是先找原因？</a><h3>第五篇 · 怎么判断系统真的变好了</h3> <a href="/Vigil-Mobile-GUI-Agent/astro/reuse/" aria-current="page"><span>13</span>什么时候值得把一次修复变成公共方法？</a><a href="/Vigil-Mobile-GUI-Agent/astro/evaluation/"><span>14</span>怎样测量 Agent 的收益与误判？</a><a href="/Vigil-Mobile-GUI-Agent/astro/transfer/"><span>15</span>换一款 App，会保留哪些设计？</a> <a href="/Vigil-Mobile-GUI-Agent/astro/appendix/">附录 读图、查数与复盘</a> </nav> </aside> <div class="paper"> <div class="chapter-header"> <span>第 13 章 · 9 分钟</span> <button id="save" aria-pressed="false"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" aria-hidden="true" class="mark"><path d="M5 4q0-1 1-1h12q1 0 1 1v17l-7-5-7 5Z"></path></svg><span>添加书签</span></button> </div> <article><h1 id="什么时候值得把一次修复变成公共方法">什么时候值得把一次修复变成公共方法？</h1>
+<p>看到两段几乎相同的代码，我会先把它们的失败分支并排放好。成功时都叫“搜索并选择”，失败时一个允许找不到，另一个必须终止。把这两段代码合在一起，只要不小心选错默认值，就会让一批原本严格的测试失去检查。</p>
+<h2 id="八条代驾用例里哪些东西一起变">八条代驾用例里，哪些东西一起变</h2>
+<p><strong>个人复盘。</strong> 在一次代驾用例整理中，当时的八条脚本各自维护进入页面、查找元素、获取屏幕尺寸和处理弹窗的代码。相同的入口改动需要在不同文件里重复修改。问题发生以后，又很难知道哪一份已经修正、哪一份还在使用旧逻辑。</p>
+<p>我把稳定的页面动作收进域内的 DaijiaBaseCase，把各条用例要传的业务数据组织到 DaijiaStep 中，查找时显式安排多个来源，屏幕相关计算使用实测尺寸。这一轮八条用例都采用了基类。两份记录中，单文件行数分别从 1248 变为 420、从 882 变为 260。</p>
+<p>行数值得放在这里，是因为它让我们知道某些调用方确实变短了。若要进一步问总维护成本，就要把移入公共库的代码算回来，还要统计修改和回归时间。一次基类改动可能帮八条用例省掉重复劳动，也可能使八条同时受影响。</p>
+<h2 id="公共动作要把什么还给调用方">公共动作要把什么还给调用方</h2>
+<p>把地址用例带回来。我们想让“选中一条建议”可以被打车和地址管理两个场景共用。前者可能在选中后回到叫车页，后者需要保存公司地址。如果方法内部硬编码“看到叫车按钮即成功”，第二个调用方必然不适用。</p>
+<p>可以先把返回值设计出来。下面的教学接口有意把失败拆成多个可观察的结果。</p>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="text"><code><span class="line"><span>输入    主名、可选副标题、候选容器</span></span>
+<span class="line"><span>前提    已经进入搜索页，候选加载结束</span></span>
+<span class="line"><span>返回    唯一选中 / 无候选 / 多义 / 页面失效</span></span>
+<span class="line"><span>证据    本次候选框、选中身份、后续页面摘要</span></span>
+<span class="line"><span>边界    不替调用方判断是否保存成功</span></span></code></pre>
+<p>多义时不要默认点第一项，这个约定比函数叫什么更重要。若业务恰好要求第一项，应由调用者明确表达。把业务验收留在调用端也有成本。有些验证会出现两次。但读用例的人可以直接看到问的是什么，修改公共方法也更难顺手放宽整个业务域的验收标准。</p>
+<h2 id="公共方法沉淀">公共方法沉淀</h2>
+<p>三层公共库各有明确准入门槛：</p>
+<table>
+<thead>
+<tr>
+<th>层</th>
+<th>覆盖范围</th>
+<th>门槛</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>全局</td>
+<td>跨 domain 复用</td>
+<td>不少于 3 个 domain 独立复现，且函数体不含任何 domain 或 case 私有词</td>
+</tr>
+<tr>
+<td>导航</td>
+<td>横切所有导航模块</td>
+<td>面向导航态的能力（路线配置、进入与残留清理、屏幕旋转、采集会话等）</td>
+</tr>
+<tr>
+<td>域级</td>
+<td>仅本 domain</td>
+<td>同域不少于 2 个 case 出现且实现一致，函数体不含 case 私有 schema、正则或坐标</td>
+</tr>
+</tbody>
+</table>
+<p>门槛里”函数体不含私有词”这一条很关键：<strong>它保证沉淀出来的方法是真正通用的</strong>，而不只是碰巧被复制了三次的某条用例的片段。候选状态记在候选记录文件里，由扫描脚本校验。</p>
+<p>26 个业务域中 20 个已建域级公共库。个别导航域的域级公共层已退化为纯重导出层，只保留本域路线配置——这是一个健康信号，说明横切层真的覆盖了需求。</p>
+<h2 id="先抽出一个不会点屏幕的函数">先抽出一个不会点屏幕的函数</h2>
+<p>继续看地址。两个页面都要求选中南区的乙，一个从搜索建议进入，一个从最近访问进入。搜索建议列表会刷新，最近访问页有一条清除历史的按钮。现在把它们合成一个能自己判断页面、自动翻页、点击并保存的公共方法，出了问题以后，你会怎么证明它在两处选中了同一个地点？</p>
+<p>我愿意先共享一个小得多的判断。把两种页面上读到的行转成相同的三项数据，依次是地点标识、名称和区域。只要输入的行相同，函数就会给出相同的选择。它不读手机，不改账号，也不替调用者决定下一步。以下 Python 教学示例可以独立运行，标识为虚构数据。</p>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="python"><code><span class="line"><span style="color:#F97583">def</span><span style="color:#B392F0"> choose</span><span style="color:#E1E4E8">(rows, name, district):</span></span>
+<span class="line"><span style="color:#E1E4E8">    ids </span><span style="color:#F97583">=</span><span style="color:#E1E4E8"> [key </span><span style="color:#F97583">for</span><span style="color:#E1E4E8"> key, title, zone </span><span style="color:#F97583">in</span><span style="color:#E1E4E8"> rows</span></span>
+<span class="line"><span style="color:#F97583">           if</span><span style="color:#E1E4E8"> title </span><span style="color:#F97583">==</span><span style="color:#E1E4E8"> name </span><span style="color:#F97583">and</span><span style="color:#E1E4E8"> zone </span><span style="color:#F97583">==</span><span style="color:#E1E4E8"> district]</span></span>
+<span class="line"><span style="color:#F97583">    return</span><span style="color:#E1E4E8"> ids[</span><span style="color:#79B8FF">0</span><span style="color:#E1E4E8">] </span><span style="color:#F97583">if</span><span style="color:#79B8FF"> len</span><span style="color:#E1E4E8">(ids) </span><span style="color:#F97583">==</span><span style="color:#79B8FF"> 1</span><span style="color:#F97583"> else</span><span style="color:#79B8FF"> None</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#E1E4E8">rows </span><span style="color:#F97583">=</span><span style="color:#E1E4E8"> [(</span><span style="color:#79B8FF">11</span><span style="color:#E1E4E8">, </span><span style="color:#9ECBFF">"乙"</span><span style="color:#E1E4E8">, </span><span style="color:#9ECBFF">"北"</span><span style="color:#E1E4E8">), (</span><span style="color:#79B8FF">25</span><span style="color:#E1E4E8">, </span><span style="color:#9ECBFF">"乙"</span><span style="color:#E1E4E8">, </span><span style="color:#9ECBFF">"南"</span><span style="color:#E1E4E8">)]</span></span>
+<span class="line"><span style="color:#F97583">assert</span><span style="color:#E1E4E8"> choose(rows, </span><span style="color:#9ECBFF">"乙"</span><span style="color:#E1E4E8">, </span><span style="color:#9ECBFF">"南"</span><span style="color:#E1E4E8">) </span><span style="color:#F97583">==</span><span style="color:#79B8FF"> 25</span></span>
+<span class="line"><span style="color:#F97583">assert</span><span style="color:#E1E4E8"> choose(rows[::</span><span style="color:#F97583">-</span><span style="color:#79B8FF">1</span><span style="color:#E1E4E8">], </span><span style="color:#9ECBFF">"乙"</span><span style="color:#E1E4E8">, </span><span style="color:#9ECBFF">"南"</span><span style="color:#E1E4E8">) </span><span style="color:#F97583">==</span><span style="color:#79B8FF"> 25</span></span>
+<span class="line"><span style="color:#F97583">assert</span><span style="color:#E1E4E8"> choose([], </span><span style="color:#9ECBFF">"乙"</span><span style="color:#E1E4E8">, </span><span style="color:#9ECBFF">"南"</span><span style="color:#E1E4E8">) </span><span style="color:#F97583">is</span><span style="color:#79B8FF"> None</span></span>
+<span class="line"><span style="color:#E1E4E8">more </span><span style="color:#F97583">=</span><span style="color:#E1E4E8"> rows </span><span style="color:#F97583">+</span><span style="color:#E1E4E8"> [(</span><span style="color:#79B8FF">37</span><span style="color:#E1E4E8">, </span><span style="color:#9ECBFF">"乙"</span><span style="color:#E1E4E8">, </span><span style="color:#9ECBFF">"南"</span><span style="color:#E1E4E8">)]</span></span>
+<span class="line"><span style="color:#F97583">assert</span><span style="color:#E1E4E8"> choose(more, </span><span style="color:#9ECBFF">"乙"</span><span style="color:#E1E4E8">, </span><span style="color:#9ECBFF">"南"</span><span style="color:#E1E4E8">) </span><span style="color:#F97583">is</span><span style="color:#79B8FF"> None</span></span></code></pre>
+<p>第二条检查尤其便宜。把输入顺序颠倒，期望保持不动，就可以发现“只找第一条同名结果”这类退化。最后一条又给南区加了一家同名店。如果需求没有提供街道或其他信息，这时做得最好的事就是拒绝替用户猜测。</p>
+<p>这段练习里，查无结果和结果过多都返回 None，因为问题只问能否唯一确定。放回工程里，调用者可能要分别展示“换个词搜索”和“补充门店信息”。还可能有第三种情况，采集器出错，根本没能读到列表。把三种情况合成一个空值，下一轮维护者就只能从日志里反推当时发生了什么。</p>
+<h3 id="选出来以后谁负责点击">选出来以后，谁负责点击</h3>
+<p>假设第一帧中 25 在第二行。程序得到选择结果后，网络返回了更精确的排序，第二帧中 25 跑到了第一行。把刚才保存的第二行坐标传给驱动，仍然会点错。页面自己的操作代码要在新画面里重新找到目标，再检查点击后的状态。</p>
+<p>有些客户端不会向自动化脚本暴露地点标识。此时要在那个具体页面上确认还有什么稳定可见的属性组合可用。名称和区域都一样，就再看街道或门牌。若业务要求按距离选最近一家，单凭这三个字段无法完成选择。改函数之前，先把缺失的业务输入写清楚。</p>
+<p>迁移时可以让新旧选择逻辑读取同一份冻结的候选列表，只执行其中一方的点击。统计两者意见不一致的样本，再按业务逐一裁决。这样只增加一次离线计算，不会让两份代码轮流在手机上保存地址。等到两边都能解释自己的选择，再考虑把第二个页面的读取和操作也抽出来。</p>
+<h2 id="把一次修复分成三份变化">把一次修复分成三份变化</h2>
+<p>第一份属于代码。例如旧方法没有限定容器，修正后需要跑所有调用方。第二份属于知识。例如新版本把搜索建议分成“历史”和“推荐”，页面画像和适用的跳转关系应当随之变化。第三份属于流程。例如多次出现脚本没有处理多义候选的情况，才值得考虑在生成规范里要求说明消歧策略。</p>
+<p>这三份变化的验证办法不同。验证代码要运行。验证知识要重新查询，确认新旧版本得到符合各自条件的候选。验证流程则要拿一条新需求重新生成，观察它能否挡住同一种错误。一次旧用例回归通过，只覆盖其中一部分。</p>
+<h2 id="方法改动之前先画调用方">方法改动之前先画调用方</h2>
+<table>
+<thead>
+<tr>
+<th>调用者</th>
+<th>原来依赖什么</th>
+<th>回归时故意改变什么</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>地址管理</td>
+<td>指定南区分店</td>
+<td>把南北两行交换位置</td>
+</tr>
+<tr>
+<td>打车起点</td>
+<td>只选当前位置附近</td>
+<td>放入远处同名地点</td>
+</tr>
+<tr>
+<td>历史搜索</td>
+<td>空结果也允许返回</td>
+<td>构造空列表，检查返回语义</td>
+</tr>
+<tr>
+<td>旧版脚本</td>
+<td>缺省参数表示取首项</td>
+<td>对比升级前后的行为</td>
+</tr>
+</tbody>
+</table>
+<p>这是一次教学审查。若你发现最后一行确实存在，原地修改默认行为就有兼容风险。可以先提供需要明确填写选择策略的新入口，保留旧调用方的行为并逐一迁移。若旧行为可能触发意外下单，则先隔离高风险调用，不能为了兼容继续容许错误操作。</p>
+<h2 id="公共方法改对了调用方却要撤回">公共方法改对了，调用方却要撤回</h2>
+<p>考虑一项看起来合理的修改。以前遇到两条同名候选，公共方法默认取第一条。现在只要候选不唯一，就停止并返回原因。地址管理的反例通过了，历史搜索的回归却失败了。维护者提议，把缺省行为改回去，给地址管理单独加一个严格模式。</p>
+<p>先追问历史搜索到底想测什么。若它要验证“第一条历史记录能否重新发起搜索”，顺序本身就是业务输入。它应该先核对第一条的身份和预期排序，再明确执行“选择第一条”。若它要验证“能否重新搜索指定地点”，原来的成功只是碰巧排在前面。两种需求写出来后，维护者就不必为一个缺省值反复争论。</p>
+<p>可以把迁移分成三次可单独审查的提交。第一次只引入两个命名清楚的选择函数和各自的离线样本，旧调用点不动。第二次把已确认意图的脚本逐一迁移，每个调用点都带上能区分两种行为的输入。第三次再查旧入口是否还有活跃调用，处理动态加载、生成模板和说明文档中遗留的用法，决定是否移除。</p>
+<p>试着设计一次撤回。假定第二次提交后，某一页只有地点名称，没有区域信息。此时可以单独撤回这一页的迁移，把需要明确身份的场景暂时交给人工核对。已经完成验证的地址页保留新判断。若错误选择会直接产生业务后果，就先暂停那条脚本，避免撤回操作重新引入风险。</p>
+<p>最后还有一个常被遗漏的调用方，下一轮负责写脚本的模型。只要检索结果还优先展示旧入口，新脚本就会把刚清理的行为重新带回来。用一条包含同名地点的新需求做生成测试，检查它找到的函数、填入的参数和失败时的处理。现有脚本的回归结果再漂亮，也没有覆盖这个未来的调用者。</p>
+<h2 id="不再有人维护的知识长什么样">不再有人维护的知识长什么样</h2>
+<p>工程清点发现，同一项用例分级可能同时出现在 Python 元信息、元数据副本、说明文档和数据库里。只改一边，下次按标签建批次时就可能得到意外的用例集合。另有资料在当前仓库内找不到明确的写入者和读取者。这是调查线索。外部任务可能通过约定目录读取它，也可能有人手动查阅。</p>
+<p>处理这类分歧，我会让维护者写下一次具体操作。改了分级以后，哪个程序生成下一份副本？什么时候更新索引？用哪个入口查询可以证明新值已经生效？让两个人按文档分别做一次，如果得出不同结果，先解决更新路径，再考虑继续扩充知识条目。</p>
+<ol>
+<li>三个业务域都出现“返回首页”，就能抽为一个全局方法吗？</li>
+<li>某段公共代码一个月没改，能否证明它很稳定？</li>
+</ol>
+<p><strong>自检。</strong> 核对初始状态、允许的退出路径、副作用和失败语义。一个月没改也可能因为没有调用。先确认活跃调用方和执行样本，再看它们的行为。下一章把同样的问题交给整个 Agent，看看分母怎样改变对效率的判断。</p></article> <nav class="pager" aria-label="前后章节"> <a href="/Vigil-Mobile-GUI-Agent/astro/triage/"><small>← 第 12 章</small>执行失败，先修脚本还是先找原因？</a> <a class="next" href="/Vigil-Mobile-GUI-Agent/astro/evaluation/"><small>第 14 章 →</small>怎样测量 Agent 的收益与误判？</a> </nav> </div> <aside class="panel" id="sections"> <div class="tools"><strong>本章目录</strong><div class="typeset"><button data-size="-1" aria-label="减小字号">A−</button><button data-size="1" aria-label="增大字号">A+</button></div></div> <nav aria-label="小节导航"><a href="#八条代驾用例里哪些东西一起变">八条代驾用例里，哪些东西一起变</a><a href="#公共动作要把什么还给调用方">公共动作要把什么还给调用方</a><a href="#公共方法沉淀">公共方法沉淀</a><a href="#先抽出一个不会点屏幕的函数">先抽出一个不会点屏幕的函数</a><a href="#把一次修复分成三份变化">把一次修复分成三份变化</a><a href="#方法改动之前先画调用方">方法改动之前先画调用方</a><a href="#公共方法改对了调用方却要撤回">公共方法改对了，调用方却要撤回</a><a href="#不再有人维护的知识长什么样">不再有人维护的知识长什么样</a></nav> <a class="up" href="#main">↑　回到章首</a> </aside> </main> <dialog id="zoom"><button data-close aria-label="关闭大图"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" aria-hidden="true" class="close"><path d="M6 6l12 12M6 18 18 6"></path></svg></button><img alt=""></dialog>  <footer class="end wrap"><span>让 UI 测试 Agent 的结果可信 · v0.1</span><a href="#main">回到顶部 ↑</a></footer> <dialog id="finder" aria-labelledby="find-title"> <div class="dialog-head"><strong id="find-title">搜索全书</strong><button data-close aria-label="关闭"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" aria-hidden="true" class="close"><path d="M6 6l12 12M6 18 18 6"></path></svg></button></div> <input id="query" type="search" autocomplete="off" aria-label="检索章节和正文" placeholder="搜索章节和正文，例如「假通过」"> <div id="results" aria-live="polite"></div> </dialog> <script type="module" src="/Vigil-Mobile-GUI-Agent/astro/assets/Layout.astro_astro_type_script_index_0_lang.B3l5Hm92.js"></script> </body> </html>

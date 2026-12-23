@@ -1,0 +1,137 @@
+<!DOCTYPE html><html lang="zh-CN" data-base="/Vigil-Mobile-GUI-Agent/astro/"> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="对照职责图、生成时序和批跑时序，找到知识查询发生的时刻。"><link rel="canonical" href="https://dithob.github.io/Vigil-Mobile-GUI-Agent/astro/architecture/"><link rel="icon" type="image/svg+xml" href="/Vigil-Mobile-GUI-Agent/astro/mark.svg"><title>第 2 章 · 八层架构里，生成一条用例会经过谁？ | 让 UI 测试 Agent 的结果可信</title><script>
+    try {
+      const theme=localStorage.getItem('uita-theme');
+      document.documentElement.dataset.theme=theme||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light');
+      document.documentElement.style.setProperty('--size',(Number(localStorage.getItem('uita-size'))||18)+'px');
+    } catch {}
+  </script><link rel="stylesheet" href="/Vigil-Mobile-GUI-Agent/astro/assets/Layout.C0iEAKBo.css"></head> <body> <a href="#main" class="skip">跳到正文</a> <header class="top"> <div class="bar wide"> <a class="brand" href="/Vigil-Mobile-GUI-Agent/astro/"><img width="34" height="34" src="/Vigil-Mobile-GUI-Agent/astro/mark.svg" alt="">UI Test Agent</a> <a class="header-toc" href="/Vigil-Mobile-GUI-Agent/astro/#contents">全书目录</a> <div class="controls"> <a class="repo" href="https://github.com/Dithob/Vigil-Mobile-GUI-Agent" aria-label="访问 GitHub 项目仓库" title="GitHub 项目仓库">GitHub ↗</a> <button id="search" aria-label="搜索全书"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" aria-hidden="true" class="search"><path d="M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0Zm-2 5 6 6"></path></svg><span>搜索全书</span><kbd>Ctrl K</kbd></button> <button id="marks" aria-label="我的书签" title="我的书签"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" aria-hidden="true" class="mark"><path d="M5 4q0-1 1-1h12q1 0 1 1v17l-7-5-7 5Z"></path></svg></button> <button id="theme" aria-label="切换深浅主题" title="切换深浅主题"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" aria-hidden="true" class="sun"><path d="M17 12a5 5 0 1 1-10 0 5 5 0 1 1 10 0ZM12 2v2m0 16v2M2 12h2m16 0h2M5 5l1 1m12 12 1 1M5 19l1-1M18 6l1-1"></path></svg><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" aria-hidden="true" class="moon"><path d="M21 13A9 9 0 1 1 11 3a7 7 0 0 0 10 10Z"></path></svg></button> </div> </div> <div id="progress"></div> </header>  <main class="reading wide" id="main" data-chapter="architecture" data-title="第 2 章　八层架构里，生成一条用例会经过谁？"> <div class="mobile-tools"> <button data-panel="chapters"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" aria-hidden="true" class="book"><path d="M12 6Q8 3 2 5v14q6-2 10 1 4-3 10-1V5q-6-2-10 1v14"></path></svg>章节</button> <button data-panel="sections"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" aria-hidden="true" class="list"><path d="M7 6h14M7 12h14M7 18h14M3 6h.2M3 12h.2M3 18h.2"></path></svg>本章</button> <div class="typeset"><button data-size="-1" aria-label="减小字号">A−</button><button data-size="1" aria-label="增大字号">A+</button></div> </div> <button id="shade" aria-label="关闭目录" hidden></button> <aside class="panel" id="chapters"> <strong>全书目录</strong> <nav aria-label="章节导航"> <a href="/Vigil-Mobile-GUI-Agent/astro/preface/">序章 一条绿色用例留下的疑问</a> <h3>第一篇 · 先看一条用例怎样走完全程</h3> <a href="/Vigil-Mobile-GUI-Agent/astro/verdict/"><span>1</span>测试通过了，需求就满足了吗？</a><a href="/Vigil-Mobile-GUI-Agent/astro/architecture/" aria-current="page"><span>2</span>八层架构里，生成一条用例会经过谁？</a><a href="/Vigil-Mobile-GUI-Agent/astro/journey/"><span>3</span>从一句需求到第一次完整执行</a><h3>第二篇 · Agent 如何决定下一步</h3> <a href="/Vigil-Mobile-GUI-Agent/astro/tools/"><span>4</span>谁在调工具，工具把什么还给模型？</a><a href="/Vigil-Mobile-GUI-Agent/astro/knowledge/"><span>5</span>写代码之前，先查哪些知识？</a><a href="/Vigil-Mobile-GUI-Agent/astro/constraints/"><span>6</span>当模型选错入口，谁能让它停下？</a><h3>第三篇 · 真机上的证据从哪里来</h3> <a href="/Vigil-Mobile-GUI-Agent/astro/perception/"><span>7</span>截图上有按钮，控件树里为什么没有？</a><a href="/Vigil-Mobile-GUI-Agent/astro/locator/"><span>8</span>两个「经济」，到底点了哪一个？</a><a href="/Vigil-Mobile-GUI-Agent/astro/assertions/"><span>9</span>如何让漏掉关键动作的用例一定失败？</a><h3>第四篇 · 同一份脚本进入批量回归</h3> <a href="/Vigil-Mobile-GUI-Agent/astro/scheduling/"><span>10</span>一条脚本怎样被分到合适的设备？</a><a href="/Vigil-Mobile-GUI-Agent/astro/reports/"><span>11</span>报表中的这一条结果，来自哪次运行？</a><a href="/Vigil-Mobile-GUI-Agent/astro/triage/"><span>12</span>执行失败，先修脚本还是先找原因？</a><h3>第五篇 · 怎么判断系统真的变好了</h3> <a href="/Vigil-Mobile-GUI-Agent/astro/reuse/"><span>13</span>什么时候值得把一次修复变成公共方法？</a><a href="/Vigil-Mobile-GUI-Agent/astro/evaluation/"><span>14</span>怎样测量 Agent 的收益与误判？</a><a href="/Vigil-Mobile-GUI-Agent/astro/transfer/"><span>15</span>换一款 App，会保留哪些设计？</a> <a href="/Vigil-Mobile-GUI-Agent/astro/appendix/">附录 读图、查数与复盘</a> </nav> </aside> <div class="paper"> <div class="chapter-header"> <span>第 2 章 · 9 分钟</span> <button id="save" aria-pressed="false"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" aria-hidden="true" class="mark"><path d="M5 4q0-1 1-1h12q1 0 1 1v17l-7-5-7 5Z"></path></svg><span>添加书签</span></button> </div> <article><h1 id="八层架构里生成一条用例会经过谁">八层架构里，生成一条用例会经过谁？</h1>
+<p>拿一张纸，写下“查询页面知识”和“点击搜索按钮”。哪件事先做？</p>
+<p>对于要生成的新用例，通常是先查资料，后拿手机验证。可如果按项目的八层架构从上读到下，执行核心排第六，知识层排第七。照这个顺序读，连按钮都点完了才知道自己该去哪儿。</p>
+<p>这个矛盾来自图的读法。<strong>层号标明谁负责，时序图说明谁先做。</strong> 想弄清一次请求，得先给它一个动词。查一条历史路径、运行一段已经写好的代码、把一百条用例分到手机上，各自会把我们带到不同的模块。</p>
+<h2 id="职责图里谁负责什么">职责图里，谁负责什么？</h2>
+<p>先看每个框的职责，再看层号。工具层和知识层用同一种底色标出，便于找到这次查询的两端。相邻的框没有先后关系。</p>
+<p>把一张写着“查询地址管理页入口”的纸条交给工具层。它可以向知识层要一条已有的页面关系，把起点和终点带回来。再把问题换成“有没有代码能打开这个入口”，这次工具要查的是可复用的公共方法。两次请求都可以在手机连接之前提出，第二次也不必先把函数源码搬进页面知识库。</p>
+<p>第三张纸条上写“请打开这个入口”。此时才真正需要一台处在正确起始状态的手机。把三张纸条分别贴到图上，看看哪些框会被用到两次，又有哪些框在这次探索中还不需要出场。</p>
+<p><img  src="/Vigil-Mobile-GUI-Agent/astro/assets/roles.CXVVoujn_2q03oY.webp" alt loading="lazy" decoding="async" width="1520" height="936"></p>
+<p><strong>图 2-1　八个模块可以同时工作。</strong> 知识层在工具层旁边提供线索。域级公共方法随用例代码维护，跨业务的设备辅助操作另有工具库。图中把驱动归在执行核心，手机画在系统边界之外。旧版九层图把设备单独列出，附录给出对应关系。</p>
+<p>先从读者能观察到的产物往回找。</p>
+<table>
+<thead>
+<tr>
+<th>手里的东西</th>
+<th>先找谁</th>
+<th>能问到什么</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>原始需求和工作流</td>
+<td>01 交互层</td>
+<td>哪个目标必须保留</td>
+</tr>
+<tr>
+<td>查询请求和返回值</td>
+<td>02 工具层</td>
+<td>模型实际拿到了哪些候选</td>
+</tr>
+<tr>
+<td>执行清单</td>
+<td>03 批量执行编排层</td>
+<td>为什么分给这台设备</td>
+</tr>
+<tr>
+<td>脚本和域内公共方法</td>
+<td>04 用例层</td>
+<td>哪一步调用了什么代码</td>
+</tr>
+<tr>
+<td>跳转、模拟定位等能力</td>
+<td>05 业务工具库</td>
+<td>怎样准备前置状态</td>
+</tr>
+<tr>
+<td>截图、控件树、动作记录</td>
+<td>06 执行核心</td>
+<td>当时看见了什么、做了什么</td>
+</tr>
+<tr>
+<td>页面节点与跳转关系</td>
+<td>07 知识层</td>
+<td>之前从哪里到过这里</td>
+</tr>
+<tr>
+<td>批次和结果明细</td>
+<td>08 平台层</td>
+<td>这次结果属于哪个任务</td>
+</tr>
+</tbody>
+</table>
+<p>只看这张表，很容易把“工具”认成同一个东西。开发者写 Python 时可以直接调用业务工具库里的方法。大模型要使用一个能力，则要通过宿主提供的工具接口提出请求。宿主指组织模型调用、管理上下文并执行工具请求的程序，这套项目里是 CodeBuddy。它和提供工具的程序之间用 MCP，也就是模型上下文协议，约定怎样发现工具、传入参数、取回结果。</p>
+<p>同样，知识也有两种形态。“地址列表可以进入搜索页”适合写成页面关系。“打开搜索页、等待、选一条结果”如果已经变成可调用函数，就要按代码管理。它们都能帮模型做决定，维护时却要找不同的人、检查不同的文件。</p>
+<h2 id="生成用例时谁向谁发出请求">生成用例时，谁向谁发出请求？</h2>
+<p>设现在有一个全新的需求，要从地址管理页修改公司地址。以下是按项目标准工作流重构的教学路径，省去了平台选择、数据准备和同源分析的子步骤。它展示的是各角色之间传递的信息，不能据此还原某次历史调试的逐条请求。</p>
+<p><img  src="/Vigil-Mobile-GUI-Agent/astro/assets/generate.BD_auA8__ZIyVLJ.webp" alt loading="lazy" decoding="async" width="1520" height="1388"></p>
+<p><strong>图 2-2　写步骤之前已有一次往返。</strong> 从上往下读，先看请求到哪，再看返回值能改变哪个决定。查到知识只得到候选。真正让流程往前走的是随后在设备上得到的观察。</p>
+<p>第一段往返发生在准备阶段。工作流先固定要求，宿主借助工具查询页面图谱，获得入口、组件和可能的跳转。再检索已有公共方法。如果结果里有一个“搜索”方法，模型还得核对它是否负责选中建议。这个判断直接决定后续要写几个动作。<strong>在第一行步骤代码出现以前，知识已经被用过了。</strong></p>
+<p>接下来生成的骨架像一张填好抬头的表。里面有场景、元信息和占位，真正执行哪些操作要等探索确认。执行核心通过驱动与真机交互。一次观察可能推翻刚才的路径，比如当前账号没有设置公司地址，按钮因此显示“新增”。此时直接新增会改变测试目标，应该先准备正确的初始数据。</p>
+<p>最后才进入收尾。完整运行产出证据之后，流程要求判断哪些页面知识需要更新，评估是否有值得复用的方法。对于一条只在特殊账号上成立的路径，记录适用条件可能比收录一条新边更有价值。下一次生成才有机会从这次经验中获益。</p>
+<h2 id="回归时谁把脚本送到手机上">回归时，谁把脚本送到手机上？</h2>
+<p>现在换一个动词。我们已经有这份脚本，要让它在下一批回归里再跑一次。入口可以是平台，也可以是命令行。以下取平台触发的路径。</p>
+<p><img  src="/Vigil-Mobile-GUI-Agent/astro/assets/batch.D9Vz38eI_jmWMG.webp" alt loading="lazy" decoding="async" width="1520" height="998"></p>
+<p><strong>图 2-3　已有脚本可以重复执行。</strong> 批次标识向下传递，结果按同一标识关联回来。清单生成、设备分配与脚本内部的业务步骤分别由不同组件负责。</p>
+<p>编排程序可以在不运行脚本的前提下读出用例元信息。这样做有个实际好处。假如某个模块在被载入时就初始化设备，只为看它适合哪部手机就有可能占用一部手机。项目用语法树读取可静态解析的信息，真正的测试逻辑留给执行器。</p>
+<p>执行器按任务约束取得设备，运行已有代码。搜索时可以直接调用先前选好的公共方法。这次运行通常无须再请模型回答“有什么公共方法可用”。同一段函数在生成时是被检索的对象，在执行时是被调用的代码。</p>
+<p>平台发起执行时会拉起独立进程。平台可以知道任务处于运行中，但无法仅凭这个状态判断搜索按钮已经被点过。要回答那个问题，仍然得找到本次尝试对应的轨迹。</p>
+<h2 id="两种编排用一个故障区分">两种编排，用一个故障区分</h2>
+<p>假设出现“找不到公司地址入口”。第一种现场里，模型手里有一张地图首页截图，正在考虑是否改从个人中心走。第二种现场里，完全相同的脚本在一台设备上成功，在另一台设备上失败。</p>
+<p>第一种情况先查交互层的工作流约束和工具返回，问能否换入口。第二种情况先查账号初始状态、设备分配与页面差异，问执行前提是否一致。两边都可能需要重看截图，能改变下一步的决定却完全不同。</p>
+<p>判断责任还有一个好办法。把模型暂时拿掉，已有脚本能不能重跑？如果能，在这段链路里，脚本已经独立承担了业务操作。把设备拿掉，能不能查到历史页面关系？仍然有可能，前提是索引可用。可要证明今天的客户端确实保留这个入口，查询结果就不够了。</p>
+<h2 id="沿着同一个词找四份不同的材料">沿着同一个词找四份不同的材料</h2>
+<p>假设有人在群里说“地址已经改了”。在八层图里，这句话可以对应四件事情。业务知识文档把旧页面名改成了新名字。脚本把期望地址从甲改成乙。手机上的用户数据确实发生了变化。平台里的测试状态由失败改成成功。每件事都可能独立发生。</p>
+<p>一个办法是把它们放回各自的更新时间线上。下表的时刻只是演示。</p>
+<table>
+<thead>
+<tr>
+<th>时刻</th>
+<th>被更新的对象</th>
+<th>可以据此确认什么</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>09:00</td>
+<td>页面画像</td>
+<td>有人记录了新版入口</td>
+</tr>
+<tr>
+<td>09:15</td>
+<td>脚本文件</td>
+<td>有一份使用新入口的代码</td>
+</tr>
+<tr>
+<td>09:24</td>
+<td>执行证据</td>
+<td>这一次确实打开了入口</td>
+</tr>
+<tr>
+<td>09:40</td>
+<td>平台记录</td>
+<td>某次执行已完成汇总</td>
+</tr>
+</tbody>
+</table>
+<p>如果九点半拿到页面截图和旧报表，它们完全可能都没有错。时钟不同、上传积压或者分析任务尚未结束，都会让观察暂时错开。比对这种问题，先找能贯穿几份材料的标识，再看时间。不同设备的时钟并不总是严格对齐，两个接近的时间戳不能代替关联关系。</p>
+<h3 id="为什么要把图拆成三张">为什么要把图拆成三张</h3>
+<p>试着把“知识层→工具层”抄到依赖图里。若箭头表示知识被谁消费，这个方向读得通。若箭头表示谁向谁发起调用，读者可能理解成知识文件主动请求服务。两张图都可以成立，但混用箭头会让同一个人读出两条相反的执行路径。</p>
+<p>本章时序图中，实线表示向右发出的请求或动作，虚线表示向左送回的材料，位置越靠下发生得越晚。真实软件中，部分数据会通过文件或数据库异步交接。图 2-3 的“写入结果供复核”就是数据交接，图上折回的一支箭头不保证平台在同一调用栈里同步拿到结果。</p>
+<p>这条区别会影响故障定位。调用没有返回，可以从调用者检查超时。结果文件已经生成但报表没有更新，继续延长工具超时帮助很小。先确认结果写到哪儿，由谁在什么时刻读取，读取时使用了哪个批次或版本。画架构图的价值在这里才显现出来，它能删掉一些不值得做的排查动作。</p>
+<h2 id="五分钟白板题">五分钟白板题</h2>
+<p>合上图，按顺序写下四个名词。搜索建议、历史路径、选中动作、回归结果。把其中每一个交给最可能提供证据的组件，再为它写一个“这个组件单独回答不了”的问题。</p>
+<p>搜索建议可以来自当次屏幕，不能保证下一次排序一样。历史路径来自知识记录，不能保证今天的账号有入口。选中动作要看本次执行，不能保证最终保存。回归结果归入平台，不能仅凭一个颜色还原哪个候选被点中。四个问题写完，再看图里的横向连线，读者就能自己补上来回的箭头。</p>
+<h2 id="在纸上走一趟">在纸上走一趟</h2>
+<ol>
+<li>查询工具返回一个可以打开地址页的函数。哪两个问题仍然没有答案？</li>
+<li>后台显示“运行成功”，测试机却没有新地址。你会先索取哪两个标识，再看哪份记录？</li>
+</ol>
+<p><strong>自检。</strong> 函数是否覆盖需求指定的入口和操作，需要读契约。它在当前页面能否成功，需要真机证据。平台问题先对齐批次和执行尝试，再按用例与设备找到动作记录及最终字段。若轨迹和平台状态冲突，沿着结果写入路径继续查。</p>
+<p>三张图已经足以定位大部分问题。接下来我们把图 2-2 放慢，看看一条含糊的自然语言需求怎样变成可以交给设备的脚本。</p></article> <nav class="pager" aria-label="前后章节"> <a href="/Vigil-Mobile-GUI-Agent/astro/verdict/"><small>← 第 1 章</small>测试通过了，需求就满足了吗？</a> <a class="next" href="/Vigil-Mobile-GUI-Agent/astro/journey/"><small>第 3 章 →</small>从一句需求到第一次完整执行</a> </nav> </div> <aside class="panel" id="sections"> <div class="tools"><strong>本章目录</strong><div class="typeset"><button data-size="-1" aria-label="减小字号">A−</button><button data-size="1" aria-label="增大字号">A+</button></div></div> <nav aria-label="小节导航"><a href="#职责图里谁负责什么">职责图里，谁负责什么？</a><a href="#生成用例时谁向谁发出请求">生成用例时，谁向谁发出请求？</a><a href="#回归时谁把脚本送到手机上">回归时，谁把脚本送到手机上？</a><a href="#两种编排用一个故障区分">两种编排，用一个故障区分</a><a href="#沿着同一个词找四份不同的材料">沿着同一个词找四份不同的材料</a><a href="#五分钟白板题">五分钟白板题</a><a href="#在纸上走一趟">在纸上走一趟</a></nav> <a class="up" href="#main">↑　回到章首</a> </aside> </main> <dialog id="zoom"><button data-close aria-label="关闭大图"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" aria-hidden="true" class="close"><path d="M6 6l12 12M6 18 18 6"></path></svg></button><img alt=""></dialog>  <footer class="end wrap"><span>让 UI 测试 Agent 的结果可信 · v0.1</span><a href="#main">回到顶部 ↑</a></footer> <dialog id="finder" aria-labelledby="find-title"> <div class="dialog-head"><strong id="find-title">搜索全书</strong><button data-close aria-label="关闭"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" aria-hidden="true" class="close"><path d="M6 6l12 12M6 18 18 6"></path></svg></button></div> <input id="query" type="search" autocomplete="off" aria-label="检索章节和正文" placeholder="搜索章节和正文，例如「假通过」"> <div id="results" aria-live="polite"></div> </dialog> <script type="module" src="/Vigil-Mobile-GUI-Agent/astro/assets/Layout.astro_astro_type_script_index_0_lang.B3l5Hm92.js"></script> </body> </html>

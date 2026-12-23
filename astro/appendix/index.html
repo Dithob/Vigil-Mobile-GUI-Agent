@@ -1,0 +1,350 @@
+<!DOCTYPE html><html lang="zh-CN" data-base="/Vigil-Mobile-GUI-Agent/astro/"> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="查阅架构映射、术语、驱动差异、数据口径与八次复习任务。"><link rel="canonical" href="https://dithob.github.io/Vigil-Mobile-GUI-Agent/astro/appendix/"><link rel="icon" type="image/svg+xml" href="/Vigil-Mobile-GUI-Agent/astro/mark.svg"><title>附录 · 读图、查数与复盘 | 让 UI 测试 Agent 的结果可信</title><script>
+    try {
+      const theme=localStorage.getItem('uita-theme');
+      document.documentElement.dataset.theme=theme||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light');
+      document.documentElement.style.setProperty('--size',(Number(localStorage.getItem('uita-size'))||18)+'px');
+    } catch {}
+  </script><link rel="stylesheet" href="/Vigil-Mobile-GUI-Agent/astro/assets/Layout.C0iEAKBo.css"></head> <body> <a href="#main" class="skip">跳到正文</a> <header class="top"> <div class="bar wide"> <a class="brand" href="/Vigil-Mobile-GUI-Agent/astro/"><img width="34" height="34" src="/Vigil-Mobile-GUI-Agent/astro/mark.svg" alt="">UI Test Agent</a> <a class="header-toc" href="/Vigil-Mobile-GUI-Agent/astro/#contents">全书目录</a> <div class="controls"> <a class="repo" href="https://github.com/Dithob/Vigil-Mobile-GUI-Agent" aria-label="访问 GitHub 项目仓库" title="GitHub 项目仓库">GitHub ↗</a> <button id="search" aria-label="搜索全书"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" aria-hidden="true" class="search"><path d="M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0Zm-2 5 6 6"></path></svg><span>搜索全书</span><kbd>Ctrl K</kbd></button> <button id="marks" aria-label="我的书签" title="我的书签"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" aria-hidden="true" class="mark"><path d="M5 4q0-1 1-1h12q1 0 1 1v17l-7-5-7 5Z"></path></svg></button> <button id="theme" aria-label="切换深浅主题" title="切换深浅主题"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" aria-hidden="true" class="sun"><path d="M17 12a5 5 0 1 1-10 0 5 5 0 1 1 10 0ZM12 2v2m0 16v2M2 12h2m16 0h2M5 5l1 1m12 12 1 1M5 19l1-1M18 6l1-1"></path></svg><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" aria-hidden="true" class="moon"><path d="M21 13A9 9 0 1 1 11 3a7 7 0 0 0 10 10Z"></path></svg></button> </div> </div> <div id="progress"></div> </header>  <main class="reading wide" id="main" data-chapter="appendix" data-title="附录　读图、查数与复盘"> <div class="mobile-tools"> <button data-panel="chapters"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" aria-hidden="true" class="book"><path d="M12 6Q8 3 2 5v14q6-2 10 1 4-3 10-1V5q-6-2-10 1v14"></path></svg>章节</button> <button data-panel="sections"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" aria-hidden="true" class="list"><path d="M7 6h14M7 12h14M7 18h14M3 6h.2M3 12h.2M3 18h.2"></path></svg>本章</button> <div class="typeset"><button data-size="-1" aria-label="减小字号">A−</button><button data-size="1" aria-label="增大字号">A+</button></div> </div> <button id="shade" aria-label="关闭目录" hidden></button> <aside class="panel" id="chapters"> <strong>全书目录</strong> <nav aria-label="章节导航"> <a href="/Vigil-Mobile-GUI-Agent/astro/preface/">序章 一条绿色用例留下的疑问</a> <h3>第一篇 · 先看一条用例怎样走完全程</h3> <a href="/Vigil-Mobile-GUI-Agent/astro/verdict/"><span>1</span>测试通过了，需求就满足了吗？</a><a href="/Vigil-Mobile-GUI-Agent/astro/architecture/"><span>2</span>八层架构里，生成一条用例会经过谁？</a><a href="/Vigil-Mobile-GUI-Agent/astro/journey/"><span>3</span>从一句需求到第一次完整执行</a><h3>第二篇 · Agent 如何决定下一步</h3> <a href="/Vigil-Mobile-GUI-Agent/astro/tools/"><span>4</span>谁在调工具，工具把什么还给模型？</a><a href="/Vigil-Mobile-GUI-Agent/astro/knowledge/"><span>5</span>写代码之前，先查哪些知识？</a><a href="/Vigil-Mobile-GUI-Agent/astro/constraints/"><span>6</span>当模型选错入口，谁能让它停下？</a><h3>第三篇 · 真机上的证据从哪里来</h3> <a href="/Vigil-Mobile-GUI-Agent/astro/perception/"><span>7</span>截图上有按钮，控件树里为什么没有？</a><a href="/Vigil-Mobile-GUI-Agent/astro/locator/"><span>8</span>两个「经济」，到底点了哪一个？</a><a href="/Vigil-Mobile-GUI-Agent/astro/assertions/"><span>9</span>如何让漏掉关键动作的用例一定失败？</a><h3>第四篇 · 同一份脚本进入批量回归</h3> <a href="/Vigil-Mobile-GUI-Agent/astro/scheduling/"><span>10</span>一条脚本怎样被分到合适的设备？</a><a href="/Vigil-Mobile-GUI-Agent/astro/reports/"><span>11</span>报表中的这一条结果，来自哪次运行？</a><a href="/Vigil-Mobile-GUI-Agent/astro/triage/"><span>12</span>执行失败，先修脚本还是先找原因？</a><h3>第五篇 · 怎么判断系统真的变好了</h3> <a href="/Vigil-Mobile-GUI-Agent/astro/reuse/"><span>13</span>什么时候值得把一次修复变成公共方法？</a><a href="/Vigil-Mobile-GUI-Agent/astro/evaluation/"><span>14</span>怎样测量 Agent 的收益与误判？</a><a href="/Vigil-Mobile-GUI-Agent/astro/transfer/"><span>15</span>换一款 App，会保留哪些设计？</a> <a href="/Vigil-Mobile-GUI-Agent/astro/appendix/" aria-current="page">附录 读图、查数与复盘</a> </nav> </aside> <div class="paper"> <div class="chapter-header"> <span>附录 · 6 分钟</span> <button id="save" aria-pressed="false"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" aria-hidden="true" class="mark"><path d="M5 4q0-1 1-1h12q1 0 1 1v17l-7-5-7 5Z"></path></svg><span>添加书签</span></button> </div> <article><h1 id="读图查数与复盘">读图、查数与复盘</h1>
+<h2 id="a八层和九层怎样对照">A　八层和九层怎样对照</h2>
+<table>
+<thead>
+<tr>
+<th>本书</th>
+<th>旧版</th>
+<th>主要职责</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>01 交互</td>
+<td>01</td>
+<td>生成任务、上下文、约束</td>
+</tr>
+<tr>
+<td>02 工具</td>
+<td>02</td>
+<td>请求和响应</td>
+</tr>
+<tr>
+<td>03 批量执行编排</td>
+<td>03</td>
+<td>清单和调度</td>
+</tr>
+<tr>
+<td>04 用例</td>
+<td>04</td>
+<td>脚本及公共方法</td>
+</tr>
+<tr>
+<td>05 业务工具库</td>
+<td>05</td>
+<td>跨场景业务操作</td>
+</tr>
+<tr>
+<td>06 执行核心</td>
+<td>06，另接 07 设备</td>
+<td>驱动抽象、采集、定位、运行时</td>
+</tr>
+<tr>
+<td>07 知识</td>
+<td>08</td>
+<td>页面、关系、经验</td>
+</tr>
+<tr>
+<td>08 平台</td>
+<td>09</td>
+<td>批次和结果</td>
+</tr>
+</tbody>
+</table>
+<p>九层图把设备单独列出。八层图中驱动属于执行核心，物理设备仍在代码边界之外。另有 L0 至 L5，它们表示动作与定位的追踪类别，不能用来推断某个模块的层号。</p>
+<h2 id="b术语速查">B　术语速查</h2>
+<table>
+<thead>
+<tr>
+<th>术语</th>
+<th>含义</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>用例（case）</td>
+<td>一个独立目录下的 <code>case.py</code>，含元信息、步骤函数与清理逻辑</td>
+</tr>
+<tr>
+<td>步骤（step）</td>
+<td>一次原子操作（点击、输入、滑动、跳转等），在证据里单独成条</td>
+</tr>
+<tr>
+<td>采集（capture）</td>
+<td>一次屏幕获取，产出可惰性解析的屏幕对象</td>
+</tr>
+<tr>
+<td>屏幕（screen）</td>
+<td>一次采集的结果，按需解析出控件树、OCR 行、模板命中</td>
+</tr>
+<tr>
+<td>控件树</td>
+<td>Android 的 UI 层级 dump 或 iOS 的对应结构，书中也称结构层证据</td>
+</tr>
+<tr>
+<td>证据源</td>
+<td>判断”元素在哪”的一类依据，共 L0 到 L5 六级</td>
+</tr>
+<tr>
+<td>L1 到 L5</td>
+<td>结构属性、OCR 文本、视觉、已物化元素、裸坐标，实际选择取决于声明和排序</td>
+</tr>
+<tr>
+<td>隐式降级</td>
+<td>框架在一类证据落空时自动尝试下一类。这套系统<strong>不做</strong>这件事</td>
+</tr>
+<tr>
+<td>证据包</td>
+<td>一次执行的全部产物：截图、控件树、清单、追踪、策略汇总</td>
+</tr>
+<tr>
+<td>追踪（tracer）</td>
+<td>每次定位的结构化记录，含命中源、坐标、置信度与发起行号</td>
+</tr>
+<tr>
+<td>硬断言 / 软断言</td>
+<td>前者失败即抛异常，后者仅记警告并继续</td>
+</tr>
+<tr>
+<td>三件套</td>
+<td>断言必须携带的屏幕、元素、标签</td>
+</tr>
+<tr>
+<td>意图锁定</td>
+<td>把 Given / When / Then 写进用例元信息并标注不可修改</td>
+</tr>
+<tr>
+<td>清单（manifest）</td>
+<td>编排层产出的”哪些用例在哪台设备上怎么跑”的描述</td>
+</tr>
+<tr>
+<td>内禀 / 外挂属性</td>
+<td>前者写在用例文件里（业务语义），后者可由清单和任务覆盖（运营态）</td>
+</tr>
+<tr>
+<td>分诊（triage）</td>
+<td>把失败归成五类，判断是产品问题还是用例问题</td>
+</tr>
+<tr>
+<td>自愈（healing）</td>
+<td>对判定为用例问题的失败自动生成修复并走合并请求</td>
+</tr>
+<tr>
+<td>同源工程</td>
+<td>从研发代码快照反推页面路径与控件属性的静态推理产物</td>
+</tr>
+<tr>
+<td>Skill</td>
+<td>约束模型行为的流程文档，本书视为交互层的一部分</td>
+</tr>
+<tr>
+<td>探针</td>
+<td>为验证定位策略而临时写的最小可执行片段</td>
+</tr>
+</tbody>
+</table>
+<h2 id="c驱动差异与配置核对">C　驱动差异与配置核对</h2>
+<h3 id="五种驱动的失败行为">五种驱动的失败行为</h3>
+<table>
+<thead>
+<tr>
+<th>驱动</th>
+<th>面向</th>
+<th>关键差异</th>
+<th>失败时的行为</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ADB</td>
+<td>本地真机与 CI</td>
+<td>scrcpy 持久流截图，uiautomator2 取控件树，Yosemite IME 中文输入</td>
+<td>三级回退：持久流 → 单次连接 → 命令行截图。控件树两级回退</td>
+</tr>
+<tr>
+<td>Appium iOS</td>
+<td>iOS 真机</td>
+<td>WDA MJPEG 持久流。提供绕过中间层的快速点击</td>
+<td>MJPEG → WDA 直连 → Appium。录屏靠帧收集后编码</td>
+</tr>
+<tr>
+<td>mobile-mcp</td>
+<td>无 adb 的 IDE 环境</td>
+<td>设备能力完全外包给宿主回调</td>
+<td>取决于宿主。控件树返回的是元素列举文本而非 XML</td>
+</tr>
+<tr>
+<td>smart-run</td>
+<td>云真机</td>
+<td>先分配会话。截图返回 URL 需下载。控件树靠 shell 执行</td>
+<td>需重新分配会话。释放失败被静默吞掉</td>
+</tr>
+<tr>
+<td>dummy</td>
+<td>单测与框架自检</td>
+<td>不连设备，返回 1x1 图与固定控件树</td>
+<td>不会失败。动作全部记进事件列表</td>
+</tr>
+</tbody>
+</table>
+<p>同样是取结构，在 ADB 上有两级回退，在云端要经过远程调用，在 mobile-mcp 上返回的根本不是 XML。<strong>抽象统一了签名，但每个实现的语义强度不同</strong>，这是跨驱动复用用例时最大的隐性风险。</p>
+<h3 id="默认值与配置值">默认值与配置值</h3>
+<p>同名参数可能有多份来源。下面列出快照中的两种取值。判断某一次运行时，应先确定具体入口、配置加载顺序和调用点。</p>
+<table>
+<thead>
+<tr>
+<th>参数</th>
+<th>代码默认</th>
+<th>配置现值</th>
+<th>影响</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>白屏判定阈值</td>
+<td>0.90</td>
+<td>0.985</td>
+<td>白屏检测的灵敏度</td>
+</tr>
+<tr>
+<td>灰度阈值</td>
+<td>230</td>
+<td>235</td>
+<td>同上</td>
+</tr>
+<tr>
+<td>截图压缩质量</td>
+<td>40</td>
+<td>50</td>
+<td>证据包体积</td>
+</tr>
+<tr>
+<td>控件树 dump 超时</td>
+<td>15 秒</td>
+<td>120 秒</td>
+<td>慢页面上是否软降级为空</td>
+</tr>
+<tr>
+<td>动作超时</td>
+<td>4 秒</td>
+<td>120 秒</td>
+<td>相差 30 倍，最容易误判的一处</td>
+</tr>
+</tbody>
+</table>
+<p>另有几处硬编码不读配置：单步时间预算 8 秒（记录了但无消费者）、点击后固定等待 200 毫秒、页面变化断言固定等待 0.5 秒。</p>
+<p><strong>排查时的判断顺序</strong>：先确认参数是否真的被读取，再改配置。这个仓库里”改了配置没生效”是高频问题。</p>
+<h2 id="d数字背后的对象">D　数字背后的对象</h2>
+<p>下面都是特定资料范围内的读数。工程计数来自 2026 年 9 月 18 日的工作区静态分析，并未重新连接手机或生产数据库复测。</p>
+<table>
+<thead>
+<tr>
+<th>数字</th>
+<th>统计对象</th>
+<th>引用限制</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2148</td>
+<td>快照内 Python 文件</td>
+<td>排除了虚拟环境等目录</td>
+</tr>
+<tr>
+<td>1641</td>
+<td>用例目录下的脚本文件</td>
+<td>不能直接当作去重用例数</td>
+</tr>
+<tr>
+<td>1603</td>
+<td>8 月 18 日数据库记录</td>
+<td>与磁盘文件未逐条匹配</td>
+</tr>
+<tr>
+<td>26、22、20</td>
+<td>业务域目录、有脚本的域、有域公共层的域</td>
+<td>三个筛选条件</td>
+</tr>
+<tr>
+<td>30、31</td>
+<td>表注册项、建表语句出现次数</td>
+<td>线上实际表数未核对</td>
+</tr>
+<tr>
+<td>44、20</td>
+<td>独立实现、承接维护的用例</td>
+<td>共 64 条，索引补录不另加</td>
+</tr>
+<tr>
+<td>16、145、49</td>
+<td>正则修改文件、修改点、语法修复文件</td>
+<td>三个统计对象，部分文件重叠</td>
+</tr>
+</tbody>
+</table>
+<h2 id="e个人复盘和教学材料的来处">E　个人复盘和教学材料的来处</h2>
+<ul>
+<li>第 1、3、5、9 章围绕个人贡献记录案例 I 展开。未点选与错误放行来自复盘。甲乙、南北区、未保存路径及初始值反例为教学构造。</li>
+<li>第 7 至 9 章使用案例 G、C、D。第 12 章使用 H 和 A。第 13 章使用 B。时间、行数和通过次数按各自记录引用。不同调试轮次的坐标不能合成一份真实操作轨迹。</li>
+<li>分层和生成流程依据工程总览、端到端流程、交互层、用例资产与执行核心分析。调度与结果关联依据编排、多机执行、平台和数据模型分析。原技术稿提供了驱动、感知、定位、运行时、分诊与知识管理的机制说明。</li>
+<li>第 10、11 章的任务清单与批次 R7、第 14 章的统计矩阵、第 15 章的日程 App 均为教学材料。Python 中带有完整输入和断言的短练习可以独立运行。标为伪代码或结构示意的片段省略了依赖，不能替代项目实现。</li>
+</ul>
+<h2 id="f八次合卷复习">F　八次合卷复习</h2>
+<table>
+<thead>
+<tr>
+<th>任务</th>
+<th>自检标准</th>
+<th>回读章节</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>说清一次假通过</td>
+<td>能指出错误对象和遗漏动作</td>
+<td>1、9</td>
+</tr>
+<tr>
+<td>画出两条时序</td>
+<td>知道哪条路径需要重新生成</td>
+<td>2、3、10、11</td>
+</tr>
+<tr>
+<td>复述一次工具调用</td>
+<td>说清请求、候选、观察与下一步</td>
+<td>4、5</td>
+</tr>
+<tr>
+<td>调查一个误点</td>
+<td>先列候选，再查坐标与后果</td>
+<td>7、8</td>
+</tr>
+<tr>
+<td>审查一道新断言</td>
+<td>有能拒绝错误的样本</td>
+<td>6、9</td>
+</tr>
+<tr>
+<td>交接一次失败</td>
+<td>有可控变量和停止条件</td>
+<td>12</td>
+</tr>
+<tr>
+<td>核算一次复用</td>
+<td>能解释成本、分母和适用范围</td>
+<td>13、14</td>
+</tr>
+<tr>
+<td>迁移到另一款应用</td>
+<td>能设计一组会暴露连带修改的数据</td>
+<td>15</td>
+</tr>
+</tbody>
+</table>
+<p>读到这里，可以让一位同事随意删掉你画的流程图里的一个环节，再试着解释从此以后哪一种错误无法被发现。如果删掉前后判断毫无区别，那个环节的价值还值得再问一次。</p></article> <nav class="pager" aria-label="前后章节"> <a href="/Vigil-Mobile-GUI-Agent/astro/transfer/"><small>← 第 15 章</small>换一款 App，会保留哪些设计？</a>  </nav> </div> <aside class="panel" id="sections"> <div class="tools"><strong>本章目录</strong><div class="typeset"><button data-size="-1" aria-label="减小字号">A−</button><button data-size="1" aria-label="增大字号">A+</button></div></div> <nav aria-label="小节导航"><a href="#a八层和九层怎样对照">A　八层和九层怎样对照</a><a href="#b术语速查">B　术语速查</a><a href="#c驱动差异与配置核对">C　驱动差异与配置核对</a><a href="#d数字背后的对象">D　数字背后的对象</a><a href="#e个人复盘和教学材料的来处">E　个人复盘和教学材料的来处</a><a href="#f八次合卷复习">F　八次合卷复习</a></nav> <a class="up" href="#main">↑　回到章首</a> </aside> </main> <dialog id="zoom"><button data-close aria-label="关闭大图"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" aria-hidden="true" class="close"><path d="M6 6l12 12M6 18 18 6"></path></svg></button><img alt=""></dialog>  <footer class="end wrap"><span>让 UI 测试 Agent 的结果可信 · v0.1</span><a href="#main">回到顶部 ↑</a></footer> <dialog id="finder" aria-labelledby="find-title"> <div class="dialog-head"><strong id="find-title">搜索全书</strong><button data-close aria-label="关闭"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" aria-hidden="true" class="close"><path d="M6 6l12 12M6 18 18 6"></path></svg></button></div> <input id="query" type="search" autocomplete="off" aria-label="检索章节和正文" placeholder="搜索章节和正文，例如「假通过」"> <div id="results" aria-live="polite"></div> </dialog> <script type="module" src="/Vigil-Mobile-GUI-Agent/astro/assets/Layout.astro_astro_type_script_index_0_lang.B3l5Hm92.js"></script> </body> </html>
