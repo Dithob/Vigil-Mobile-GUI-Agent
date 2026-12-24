@@ -1,0 +1,137 @@
+<!DOCTYPE html><html lang="zh-CN" data-base="/Vigil-Mobile-GUI-Agent/astro/"> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="从错误入口出发，区分规则约束、自审和执行时拦截。"><link rel="canonical" href="https://dithob.github.io/Vigil-Mobile-GUI-Agent/astro/constraints/"><link rel="icon" type="image/svg+xml" href="/Vigil-Mobile-GUI-Agent/astro/mark.svg"><title>第 6 章 · 当模型选错入口，谁能让它停下？ | 让 UI 测试 Agent 的结果可信</title><script>
+    try {
+      const theme=localStorage.getItem('uita-theme');
+      document.documentElement.dataset.theme=theme||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light');
+      document.documentElement.style.setProperty('--size',(Number(localStorage.getItem('uita-size'))||18)+'px');
+    } catch {}
+  </script><link rel="stylesheet" href="/Vigil-Mobile-GUI-Agent/astro/assets/Layout.C0iEAKBo.css"></head> <body> <a href="#main" class="skip">跳到正文</a> <header class="top"> <div class="bar wide"> <a class="brand" href="/Vigil-Mobile-GUI-Agent/astro/"><img width="34" height="34" src="/Vigil-Mobile-GUI-Agent/astro/mark.svg" alt="">UI Test Agent</a> <a class="header-toc" href="/Vigil-Mobile-GUI-Agent/astro/#contents">全书目录</a> <div class="controls"> <a class="repo" href="https://github.com/Dithob/Vigil-Mobile-GUI-Agent" aria-label="访问 GitHub 项目仓库" title="GitHub 项目仓库">GitHub ↗</a> <button id="search" aria-label="搜索全书"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" aria-hidden="true" class="search"><path d="M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0Zm-2 5 6 6"></path></svg><span>搜索全书</span><kbd>Ctrl K</kbd></button> <button id="marks" aria-label="我的书签" title="我的书签"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" aria-hidden="true" class="mark"><path d="M5 4q0-1 1-1h12q1 0 1 1v17l-7-5-7 5Z"></path></svg></button> <button id="theme" aria-label="切换深浅主题" title="切换深浅主题"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" aria-hidden="true" class="sun"><path d="M17 12a5 5 0 1 1-10 0 5 5 0 1 1 10 0ZM12 2v2m0 16v2M2 12h2m16 0h2M5 5l1 1m12 12 1 1M5 19l1-1M18 6l1-1"></path></svg><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" aria-hidden="true" class="moon"><path d="M21 13A9 9 0 1 1 11 3a7 7 0 0 0 10 10Z"></path></svg></button> </div> </div> <div id="progress"></div> </header>  <main class="reading wide" id="main" data-chapter="constraints" data-title="第 6 章　当模型选错入口，谁能让它停下？"> <div class="mobile-tools"> <button data-panel="chapters"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" aria-hidden="true" class="book"><path d="M12 6Q8 3 2 5v14q6-2 10 1 4-3 10-1V5q-6-2-10 1v14"></path></svg>章节</button> <button data-panel="sections"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" aria-hidden="true" class="list"><path d="M7 6h14M7 12h14M7 18h14M3 6h.2M3 12h.2M3 18h.2"></path></svg>本章</button> <div class="typeset"><button data-size="-1" aria-label="减小字号">A−</button><button data-size="1" aria-label="增大字号">A+</button></div> </div> <button id="shade" aria-label="关闭目录" hidden></button> <aside class="panel" id="chapters"> <strong>全书目录</strong> <nav aria-label="章节导航"> <a href="/Vigil-Mobile-GUI-Agent/astro/preface/">序章 一条绿色用例留下的疑问</a> <h3>第一篇 · 先看一条用例怎样走完全程</h3> <a href="/Vigil-Mobile-GUI-Agent/astro/verdict/"><span>1</span>测试通过了，需求就满足了吗？</a><a href="/Vigil-Mobile-GUI-Agent/astro/architecture/"><span>2</span>八层架构里，生成一条用例会经过谁？</a><a href="/Vigil-Mobile-GUI-Agent/astro/journey/"><span>3</span>从一句需求到第一次完整执行</a><h3>第二篇 · Agent 如何决定下一步</h3> <a href="/Vigil-Mobile-GUI-Agent/astro/tools/"><span>4</span>谁在调工具，工具把什么还给模型？</a><a href="/Vigil-Mobile-GUI-Agent/astro/knowledge/"><span>5</span>写代码之前，先查哪些知识？</a><a href="/Vigil-Mobile-GUI-Agent/astro/constraints/" aria-current="page"><span>6</span>当模型选错入口，谁能让它停下？</a><h3>第三篇 · 真机上的证据从哪里来</h3> <a href="/Vigil-Mobile-GUI-Agent/astro/perception/"><span>7</span>截图上有按钮，控件树里为什么没有？</a><a href="/Vigil-Mobile-GUI-Agent/astro/locator/"><span>8</span>两个「经济」，到底点了哪一个？</a><a href="/Vigil-Mobile-GUI-Agent/astro/assertions/"><span>9</span>如何让漏掉关键动作的用例一定失败？</a><h3>第四篇 · 同一份脚本进入批量回归</h3> <a href="/Vigil-Mobile-GUI-Agent/astro/scheduling/"><span>10</span>一条脚本怎样被分到合适的设备？</a><a href="/Vigil-Mobile-GUI-Agent/astro/reports/"><span>11</span>报表中的这一条结果，来自哪次运行？</a><a href="/Vigil-Mobile-GUI-Agent/astro/triage/"><span>12</span>执行失败，先修脚本还是先找原因？</a><h3>第五篇 · 怎么判断系统真的变好了</h3> <a href="/Vigil-Mobile-GUI-Agent/astro/reuse/"><span>13</span>什么时候值得把一次修复变成公共方法？</a><a href="/Vigil-Mobile-GUI-Agent/astro/evaluation/"><span>14</span>怎样测量 Agent 的收益与误判？</a><a href="/Vigil-Mobile-GUI-Agent/astro/transfer/"><span>15</span>换一款 App，会保留哪些设计？</a> <a href="/Vigil-Mobile-GUI-Agent/astro/appendix/">附录 读图、查数与复盘</a> </nav> </aside> <div class="paper"> <div class="chapter-header"> <span>第 6 章 · 10 分钟</span> <button id="save" aria-pressed="false"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" aria-hidden="true" class="mark"><path d="M5 4q0-1 1-1h12q1 0 1 1v17l-7-5-7 5Z"></path></svg><span>添加书签</span></button> </div> <article><h1 id="当模型选错入口谁能让它停下">当模型选错入口，谁能让它停下？</h1>
+<p>地址管理页打不开，模型给出一条建议。先回首页，从搜索历史找到乙，再把它设为公司地址。这样既能改地址，也能用上已经调通的步骤。你会接受吗？</p>
+<p>把这份建议提交给两个团队。一个只想准备“账号中已有公司地址”的测试数据，另一个正在验收地址管理页的新入口。前者可能欣然接受，后者需要保留入口打不开的现场。同一串操作在两个任务里的价值截然不同。模型只有知道哪一项条件不能协商，才有可能作出合适的判断。</p>
+<h2 id="在动手之前留一份原件">在动手之前留一份原件</h2>
+<p>把最初的需求复制到模型能读取的用例元信息里，能减少长对话中要求逐渐丢失的问题。接下来还有一个更难的问题。如果生成者能改这份副本，谁来判断副本仍然忠实？</p>
+<p>我的建议是把最初的验收条件和后续讨论分开保存。每次改变入口，都写下它影响哪一个目标、谁同意改变以及原来的目标是否仍待验证。即使只用一张纸，也能做到这一点。只有“旧入口已不再要求”这样的明确变更，才能解除原先的路径约束。</p>
+<h2 id="四种失效模式">四种失效模式</h2>
+<p>读工作流时可以用四类失败来检验它的覆盖范围。</p>
+<p><strong>弱化断言（最危险）</strong>。为了让用例通过，把强断言换成弱断言，或者走一条更容易但不同的路径。产物<strong>跑得通</strong>，复查时容易漏过。它进入资产库后会持续给出绿色假信号。</p>
+<p><strong>凭空写代码</strong>。在没看过页面的情况下按想象写步骤。产物跑不通，容易发现，但浪费大量时间。</p>
+<p><strong>无限探索</strong>。在不可能的任务上反复变换策略。产物可能跑通，但耗时不可控，而且往往是通过一条脆弱的路径跑通的。</p>
+<p><strong>忽略沉淀</strong>。用例跑通就结束，不沉淀知识、不沉淀公共方法、不回填平台状态。这条不造成单条用例失败，但让资产无法复用。</p>
+<p>九条约束就是对着这四种模式设计的。</p>
+<h2 id="逐条读生成规范">逐条读生成规范</h2>
+<p>它们被组织成四组：四条铁律、两条质检律、两条时效律、一条探索止损律。</p>
+<h3 id="四条铁律定义什么样算做完">四条铁律：定义”什么样算做完”</h3>
+<p><strong>① 必须连调试设备。</strong> 准备阶段必须先占用一台设备会话，否则停止。防的是凭空写代码：没有真机，模型只能靠想象。</p>
+<p><strong>② 准备阶段只准备，不写步骤代码。</strong> 产物只有骨架与定位策略预测，步骤代码留到探索阶段写。防的是凭空写代码，也防弱化断言——因为一旦先写了代码，后续修改会倾向于”让它通过”而不是”让它正确”。</p>
+<p><strong>③ 单步调试与完整执行分工。</strong> 单步探针走专用工具（快、返回结构化观测），完整执行统一走执行脚本（真实、产出完整证据包）。防的是”用单步调试当验收”导致产不出证据。</p>
+<p><strong>④ 一次完整执行通过即完成。</strong> 多轮稳定性由用户按需自行执行，不是默认要求。防的是无限探索：把”通过”的标准定死，不留给模型继续打磨的空间。</p>
+<h3 id="两条质检律定义什么样算正确">两条质检律：定义”什么样算正确”</h3>
+<p><strong>⑤ 原始场景不可修改。</strong> 准备阶段锁定 Given / When / Then，不允许为了跑通而替换操作路径或弱化断言，编码完成时需要检查是否发生偏离。<strong>这是九条里最重要的一条</strong>，因为它直指最危险的失效模式。</p>
+<p><strong>⑥ 知识沉淀强制执行。</strong> 通过后必须按沉淀评估清单逐项判断并执行，不允许跳过。防的是忽略沉淀。</p>
+<h3 id="两条时效律给成本设上限">两条时效律：给成本设上限</h3>
+<p><strong>⑦ 单次生成不超过 30 分钟。</strong> 从准备阶段开始计时，超时主动中断并请求人工协助，禁止无限循环探索。</p>
+<p><strong>⑧ 高级手势及时止损。</strong> 双指缩放、三指操作、多点触控这类场景，若在各级定位层都找不到稳定实现方案，必须在约定的尝试次数内停止并请求人工介入。</p>
+<h3 id="一条探索止损律把人接进来">一条探索止损律：把人接进来</h3>
+<p><strong>⑨ 探索无果必须转人工录制。</strong> 单步重试达阈值、全局探索达轮次上限、感知次数超限、或问询后仍无果时，<strong>必须</strong>调起人工录制工具请求演示，禁止继续猜测。</p>
+<p>除九条之外还有两条工程性铁律：<strong>所有协议跳转必须走封装方法</strong>（禁止手工拼接 URL，封装已处理编码、来源标记与等待），以及<strong>作者字段强制从分支提取</strong>（规范要求，署名仍须结合实际分工复核）。</p>
+<h2 id="必须由谁执行">“必须”由谁执行</h2>
+<p>看一条规则时，找出它被执行的时刻。下表把工程里几种不同的检查放在同一张纸上。</p>
+<table>
+<thead>
+<tr>
+<th>检查位置</th>
+<th>能拿到的材料</th>
+<th>难以独立发现的问题</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>工作流说明</td>
+<td>原始需求、步骤顺序、预算</td>
+<td>执行者是否漏读</td>
+</tr>
+<tr>
+<td>模型自审</td>
+<td>场景、脚本和部分观察</td>
+<td>最初就理解错了需求</td>
+</tr>
+<tr>
+<td>静态检查</td>
+<td>文件结构和表达式</td>
+<td>真机上命中的到底是哪一行</td>
+</tr>
+<tr>
+<td>运行时断言</td>
+<td>此次动作、屏幕和判断结果</td>
+<td>检查条件本身过宽</td>
+</tr>
+<tr>
+<td>人工复核</td>
+<td>外部业务要求和多份记录</td>
+<td>没有留下的现场信息</td>
+</tr>
+</tbody>
+</table>
+<h3 id="静态检查覆盖了哪些条件">静态检查覆盖了哪些条件</h3>
+<p>逐条跑 20 多条规则，以编号输出，级别分错误、严重、警告、提示。核心项：</p>
+<ul>
+<li>元信息必须存在且为字典字面量，<strong>必填字段只有 8 个</strong>：id、标题、域、页面、作者、创建时间、更新时间、分级。</li>
+<li>分级取值限于 8 个枚举值（冒烟、基线、灰度、回归、故事、导航、采集器、探索性）。</li>
+<li>必须有定位策略摘要且非空。</li>
+<li>以场景关键字开头的行，向上 3 行内必须有中文注释。</li>
+<li>下划线开头的私有函数必须有 docstring，且要含意图与能力标记供语义检索。</li>
+<li>断言未带证据三件套时判严重。</li>
+<li>禁用硬等待、旧版等待接口、跳首页写法、直接执行 adb、裸坐标。</li>
+<li>文件级豁免标记可放开部分规则。</li>
+</ul>
+<p>这里尤其需要区分“检查器能报告”和“流水线会阻断”。有的入口输出严重告警，调用它的上层却只读取进程退出状态。有的入口会解析结构化结果，再按变更范围决定能不能继续。项目的存量脚本、生成检查与修复门禁要分别看。看到一张写满规则的清单，还不能回答这次提交为什么通过。</p>
+<h3 id="让检查器也参加一次考试">让检查器也参加一次考试</h3>
+<p>准备三份教学文件。第一份结构正确，第二份删去目标断言的证据参数，第三份在列表里故意多写一个分隔符。运行检查后看四个数字，发现多少文件、成功解析多少、实际检查多少、报告多少问题。第三份如果连语法树都建不出来，就应该被记录为“解析失败”。把这份文件悄悄从分母里拿掉，剩下两份的结果再准确也没有用。</p>
+<p>这个练习在第 12 章会遇到真实对应物。检查本身也有前置条件。每条规则要作用在它声称覆盖的文件上，检查链路才有资格谈通过率。</p>
+<h2 id="当人接过手机">当人接过手机</h2>
+<p>一个有意义的求助应当告诉对方，测试目标是什么、哪些路径已经试过、最后一次明确的观察是什么、现在只差哪一个动作。让人接过手机时先复位到能接上的状态。否则演示者从另一个入口完成任务，录下来的每一步都正确，却无法接在原来的脚本后面。</p>
+<p>项目的人工录制流程会采集每步动作相关的截图、文字识别结果、控件结构和推断坐标。看一段视频，人可以理解手势。要生成可重放的脚本，还得从这些记录里找到“按下前目标已经就绪”和“放开后预期已发生”两个时刻。</p>
+<p>假设演示者在列表里滑动两次才看到乙。写成固定两次滑动，在屏幕更长的设备上可能直接划过目标。可以提炼成“在候选容器内查找，未出现则向下滚动，检查是否仍有新内容，并限制尝试次数”。这是教学改写。独立重放成功之前，它只是一份候选方案。</p>
+<p>若演示发现产品需求已经变更，应回到需求确认。若入口没变，只有定位策略过时，就更新相应方法。若整个工作流都缺少检查，才考虑修改 Skill。一次录制不会自然证明某种改法适用于全局。</p>
+<h2 id="给同一个任务换三份评审材料">给同一个任务换三份评审材料</h2>
+<p>假设有三个版本的脚本，都在本机通过了。第一份保留原始入口，第二份从桌面快捷方式直达，第三份从正确入口进入但跳过了重进检查。把三份脚本混在一起，分三轮交给评审者。</p>
+<p>第一轮只给最后的截图。三张都是地址列表，三张都有乙。要求评审者把第二份挑出来。他可能看出字号不同、设备时钟不同，却缺少判断入口的依据。这个实验的失败与审阅者经验关系不大。入口信息在被截取之前已经消失了。</p>
+<p>第二轮补上动作记录。可以发现某条路径更短，但这时还不知道需求有没有指定入口。直接打开某页是项目允许的准备方式，路径短这一点本身不足以拒绝它。要识别这次绕行，还缺一份东西。</p>
+<p>第三轮给出未经改写的验收条件。现在读者可以把“从管理页进入”指向一条动作，也能把“重新进入”指向后来的一次读取。找不到对应项的脚本需要解释或补证。三轮里评分标准一直没有变，变的是允许使用的材料。</p>
+<h3 id="一份小型审阅单">一份小型审阅单</h3>
+<table>
+<thead>
+<tr>
+<th>要求</th>
+<th>审阅时看到的证据</th>
+<th>结论</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>由管理页打开</td>
+<td>轨迹只有一次直达</td>
+<td>路径不符</td>
+</tr>
+<tr>
+<td>保存公司地址</td>
+<td>有确认动作</td>
+<td>只证明提交</td>
+</tr>
+<tr>
+<td>退出后重进</td>
+<td>有重进画面，无账号身份</td>
+<td>需核对账号</td>
+</tr>
+</tbody>
+</table>
+<p>如果评审只拿到模型写好的三条自我总结，表中第二栏会再次变成“模型说已经做过”。让评审者能独立打开证据，才有机会识别总结中的遗漏。实际系统未必有这样一张表，手工复核重要脚本时也可以照这个顺序走一遍。</p>
+<h2 id="什么时候要改验收条件">什么时候要改验收条件</h2>
+<p>假设产品已经把“点保存”改成选中后自动保存。继续检查旧按钮只会产生一批无意义的失败。此时允许修改验收描述，但要区分消失的是一个交互细节，还是用户可见的承诺。若“重进后仍为乙”没有变，就保留这条结果检查。给新版路径加上明确的版本条件，保存旧版反例，必要时按版本分别执行。</p>
+<p>这也是保留修改前后两份描述的原因。下一位维护者在查历史失败时，需要知道当时按哪条规则验收。若旧记录只剩下今天的需求文字，他可能把一次当时真实的回归解释成脚本写错。</p>
+<p>对于模型生成的改动，还可以要求它同时交出一段简短的差异说明。哪一项原始要求现在需要重新解释，哪一项仍依照旧版检查，哪一项只能由产品确认？如果它无法把新行为对应到明确的需求变更，就保留旧结论，将当前任务标记为等待澄清。后续的人工时间可以集中在这一处歧义上。</p>
+<h2 id="交给读者审核的一次改动">交给读者审核的一次改动</h2>
+<ol>
+<li>原要求写“从地址管理页进入”，模型改成“进入地址编辑页”。变化发生在哪个词上，哪一层能发现？</li>
+<li>录制里出现一个权限弹窗，所有生成脚本都应该加一次“允许”吗？</li>
+</ol>
+<p><strong>自检。</strong> 来源入口被删，拿原始需求对照才看得见。仅有最终页面的截图无法补回这项信息。权限处理先核对测试身份、授权前提和是否正在测试权限本身，再决定预置、分支处理或停下确认。下一章会看到，连“当前画面里有没有这个弹窗”也可能需要两种观察。</p></article> <nav class="pager" aria-label="前后章节"> <a href="/Vigil-Mobile-GUI-Agent/astro/knowledge/"><small>← 第 5 章</small>写代码之前，先查哪些知识？</a> <a class="next" href="/Vigil-Mobile-GUI-Agent/astro/perception/"><small>第 7 章 →</small>截图上有按钮，控件树里为什么没有？</a> </nav> </div> <aside class="panel" id="sections"> <div class="tools"><strong>本章目录</strong><div class="typeset"><button data-size="-1" aria-label="减小字号">A−</button><button data-size="1" aria-label="增大字号">A+</button></div></div> <nav aria-label="小节导航"><a href="#在动手之前留一份原件">在动手之前留一份原件</a><a href="#四种失效模式">四种失效模式</a><a href="#逐条读生成规范">逐条读生成规范</a><a href="#必须由谁执行">“必须”由谁执行</a><a href="#当人接过手机">当人接过手机</a><a href="#给同一个任务换三份评审材料">给同一个任务换三份评审材料</a><a href="#什么时候要改验收条件">什么时候要改验收条件</a><a href="#交给读者审核的一次改动">交给读者审核的一次改动</a></nav> <a class="up" href="#main">↑　回到章首</a> </aside> </main> <dialog id="zoom"><button data-close aria-label="关闭大图"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" aria-hidden="true" class="close"><path d="M6 6l12 12M6 18 18 6"></path></svg></button><img alt=""></dialog>  <footer class="end wrap"><span>让 UI 测试 Agent 的结果可信 · v0.1</span><a href="#main">回到顶部 ↑</a></footer> <dialog id="finder" aria-labelledby="find-title"> <div class="dialog-head"><strong id="find-title">搜索全书</strong><button data-close aria-label="关闭"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" aria-hidden="true" class="close"><path d="M6 6l12 12M6 18 18 6"></path></svg></button></div> <input id="query" type="search" autocomplete="off" aria-label="检索章节和正文" placeholder="搜索章节和正文，例如「假通过」"> <div id="results" aria-live="polite"></div> </dialog> <script type="module" src="/Vigil-Mobile-GUI-Agent/astro/assets/Layout.astro_astro_type_script_index_0_lang.VjK47alD.js"></script> </body> </html>

@@ -1,0 +1,201 @@
+<!DOCTYPE html><html lang="zh-CN" data-base="/Vigil-Mobile-GUI-Agent/astro/"> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="分别计算误放、误拦和人工投入，按样本编号识别退化。"><link rel="canonical" href="https://dithob.github.io/Vigil-Mobile-GUI-Agent/astro/evaluation/"><link rel="icon" type="image/svg+xml" href="/Vigil-Mobile-GUI-Agent/astro/mark.svg"><title>第 14 章 · 怎样测量 Agent 的收益与误判？ | 让 UI 测试 Agent 的结果可信</title><script>
+    try {
+      const theme=localStorage.getItem('uita-theme');
+      document.documentElement.dataset.theme=theme||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light');
+      document.documentElement.style.setProperty('--size',(Number(localStorage.getItem('uita-size'))||18)+'px');
+    } catch {}
+  </script><link rel="stylesheet" href="/Vigil-Mobile-GUI-Agent/astro/assets/Layout.C0iEAKBo.css"></head> <body> <a href="#main" class="skip">跳到正文</a> <header class="top"> <div class="bar wide"> <a class="brand" href="/Vigil-Mobile-GUI-Agent/astro/"><img width="34" height="34" src="/Vigil-Mobile-GUI-Agent/astro/mark.svg" alt="">UI Test Agent</a> <a class="header-toc" href="/Vigil-Mobile-GUI-Agent/astro/#contents">全书目录</a> <div class="controls"> <a class="repo" href="https://github.com/Dithob/Vigil-Mobile-GUI-Agent" aria-label="访问 GitHub 项目仓库" title="GitHub 项目仓库">GitHub ↗</a> <button id="search" aria-label="搜索全书"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" aria-hidden="true" class="search"><path d="M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0Zm-2 5 6 6"></path></svg><span>搜索全书</span><kbd>Ctrl K</kbd></button> <button id="marks" aria-label="我的书签" title="我的书签"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" aria-hidden="true" class="mark"><path d="M5 4q0-1 1-1h12q1 0 1 1v17l-7-5-7 5Z"></path></svg></button> <button id="theme" aria-label="切换深浅主题" title="切换深浅主题"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" aria-hidden="true" class="sun"><path d="M17 12a5 5 0 1 1-10 0 5 5 0 1 1 10 0ZM12 2v2m0 16v2M2 12h2m16 0h2M5 5l1 1m12 12 1 1M5 19l1-1M18 6l1-1"></path></svg><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" aria-hidden="true" class="moon"><path d="M21 13A9 9 0 1 1 11 3a7 7 0 0 0 10 10Z"></path></svg></button> </div> </div> <div id="progress"></div> </header>  <main class="reading wide" id="main" data-chapter="evaluation" data-title="第 14 章　怎样测量 Agent 的收益与误判？"> <div class="mobile-tools"> <button data-panel="chapters"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" aria-hidden="true" class="book"><path d="M12 6Q8 3 2 5v14q6-2 10 1 4-3 10-1V5q-6-2-10 1v14"></path></svg>章节</button> <button data-panel="sections"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" aria-hidden="true" class="list"><path d="M7 6h14M7 12h14M7 18h14M3 6h.2M3 12h.2M3 18h.2"></path></svg>本章</button> <div class="typeset"><button data-size="-1" aria-label="减小字号">A−</button><button data-size="1" aria-label="增大字号">A+</button></div> </div> <button id="shade" aria-label="关闭目录" hidden></button> <aside class="panel" id="chapters"> <strong>全书目录</strong> <nav aria-label="章节导航"> <a href="/Vigil-Mobile-GUI-Agent/astro/preface/">序章 一条绿色用例留下的疑问</a> <h3>第一篇 · 先看一条用例怎样走完全程</h3> <a href="/Vigil-Mobile-GUI-Agent/astro/verdict/"><span>1</span>测试通过了，需求就满足了吗？</a><a href="/Vigil-Mobile-GUI-Agent/astro/architecture/"><span>2</span>八层架构里，生成一条用例会经过谁？</a><a href="/Vigil-Mobile-GUI-Agent/astro/journey/"><span>3</span>从一句需求到第一次完整执行</a><h3>第二篇 · Agent 如何决定下一步</h3> <a href="/Vigil-Mobile-GUI-Agent/astro/tools/"><span>4</span>谁在调工具，工具把什么还给模型？</a><a href="/Vigil-Mobile-GUI-Agent/astro/knowledge/"><span>5</span>写代码之前，先查哪些知识？</a><a href="/Vigil-Mobile-GUI-Agent/astro/constraints/"><span>6</span>当模型选错入口，谁能让它停下？</a><h3>第三篇 · 真机上的证据从哪里来</h3> <a href="/Vigil-Mobile-GUI-Agent/astro/perception/"><span>7</span>截图上有按钮，控件树里为什么没有？</a><a href="/Vigil-Mobile-GUI-Agent/astro/locator/"><span>8</span>两个「经济」，到底点了哪一个？</a><a href="/Vigil-Mobile-GUI-Agent/astro/assertions/"><span>9</span>如何让漏掉关键动作的用例一定失败？</a><h3>第四篇 · 同一份脚本进入批量回归</h3> <a href="/Vigil-Mobile-GUI-Agent/astro/scheduling/"><span>10</span>一条脚本怎样被分到合适的设备？</a><a href="/Vigil-Mobile-GUI-Agent/astro/reports/"><span>11</span>报表中的这一条结果，来自哪次运行？</a><a href="/Vigil-Mobile-GUI-Agent/astro/triage/"><span>12</span>执行失败，先修脚本还是先找原因？</a><h3>第五篇 · 怎么判断系统真的变好了</h3> <a href="/Vigil-Mobile-GUI-Agent/astro/reuse/"><span>13</span>什么时候值得把一次修复变成公共方法？</a><a href="/Vigil-Mobile-GUI-Agent/astro/evaluation/" aria-current="page"><span>14</span>怎样测量 Agent 的收益与误判？</a><a href="/Vigil-Mobile-GUI-Agent/astro/transfer/"><span>15</span>换一款 App，会保留哪些设计？</a> <a href="/Vigil-Mobile-GUI-Agent/astro/appendix/">附录 读图、查数与复盘</a> </nav> </aside> <div class="paper"> <div class="chapter-header"> <span>第 14 章 · 10 分钟</span> <button id="save" aria-pressed="false"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" aria-hidden="true" class="mark"><path d="M5 4q0-1 1-1h12q1 0 1 1v17l-7-5-7 5Z"></path></svg><span>添加书签</span></button> </div> <article><h1 id="怎样测量-agent-的收益与误判">怎样测量 Agent 的收益与误判？</h1>
+<p>“人工写要两小时，现在十分钟就能生成，能说效率提高了十二倍吗？”</p>
+<p>先别按计算器。把两块秒表放在桌上。一块从领取需求开始，到测试通过独立验收结束。另一块从按下生成按钮开始，到屏幕上出现一份脚本结束。即使两块表计时都很准确，相除也没有清楚的工程含义。</p>
+<p>这个问题来自项目复盘中的一次追问。两小时属于经验估计，十分钟描述一次生成过程，缺少同一批任务、同一套验收规则和审核返工记录。下面另建一组<strong>完全虚构的教学数据</strong>。它不代表项目的线上质量、覆盖率或节省工时。</p>
+<h2 id="先问测的是谁">先问测的是谁</h2>
+<p>有三件容易混淆的事。模型写出的脚本能够运行，这衡量生成是否可用。脚本在产品出错时能拒绝通过，这衡量检查是否有效。同一份脚本在相同前提下重复执行能否给出一致结果，这衡量稳定性。一个永远返回成功的脚本可以非常稳定。</p>
+<p>先选其中一件。我们要比较旧断言和新断言发现错误路径的能力。被评价对象是两套验收规则，样本单位是一条预先标好业务真值的执行轨迹。若换成“模型能不能一次写对”，样本单位就得改成收到的生成任务，不能拿同一条轨迹反复打分凑样本量。</p>
+<h3 id="让真值独立于被测脚本">让真值独立于被测脚本</h3>
+<p>按第 1 章的地址需求制作样本。正确路径必须从指定入口开始，原值为甲，点选南区的乙，保存并再次读取为南区乙。把操作记录和独立读取到的字段交给标注者，先遮住两套断言各自的结论。若两人对“允许直接跳到编辑页”意见不同，先回到验收条款解决歧义。</p>
+<p>我会保留三类尚不能判定的材料。采集缺失、前提不成立和需求含糊。分别报告数量与处置方式，避免把它们默默扔进正确样本。下面的矩阵只用经过确认、有明确真值的 100 条轨迹。两套规则读取同一组轨迹，示例假设它们都给出放行或拒绝两种结果之一。</p>
+<h2 id="两个分母四个格子">两个分母，四个格子</h2>
+<table>
+<thead>
+<tr>
+<th>独立真值</th>
+<th>旧规则放行</th>
+<th>旧规则拒绝</th>
+<th>合计</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>路径正确</td>
+<td>57</td>
+<td>3</td>
+<td>60</td>
+</tr>
+<tr>
+<td>路径错误</td>
+<td>12</td>
+<td>28</td>
+<td>40</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>独立真值</th>
+<th>新规则放行</th>
+<th>新规则拒绝</th>
+<th>合计</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>路径正确</td>
+<td>54</td>
+<td>6</td>
+<td>60</td>
+</tr>
+<tr>
+<td>路径错误</td>
+<td>2</td>
+<td>38</td>
+<td>40</td>
+</tr>
+</tbody>
+</table>
+<p>把手指放在错误路径这一行。四十条已知错误里，旧规则放过十二条，误放率为 12 ÷ 40，即 30%。新规则放过两条，误放率为 2 ÷ 40，即 5%。下降了 25 个百分点。这里用“误放率”专指错误路径被接受的比例，有的团队把它称为假通过率。引用时把分母也写出来。</p>
+<p>再看正确路径。旧规则拒绝了 3 ÷ 60，即 5%。新规则拒绝了 6 ÷ 60，即 10%。这叫误拦率。新规则少放过十条错误，代价是净多拦三条正确样本。两张汇总表只能给出净变化。要知道具体哪条从对变错、哪条从错变对，还得按样本编号把结果逐行配对。</p>
+<p><img  src="/Vigil-Mobile-GUI-Agent/astro/assets/rates.jWJObnmC_B0QID.webp" alt loading="lazy" decoding="async" width="1520" height="770"></p>
+<p><strong>图 14-1　两类错误朝相反方向变化。</strong> 两组条形都用 0 至 40% 刻度。第一组分母为 40 条错误路径，第二组分母为 60 条正确路径。教学算例中的改进伴随着额外复核工作。</p>
+<h3 id="换一个问题答案立刻变化">换一个问题，答案立刻变化</h3>
+<p>值班同事问“今天收到一条绿色报告，它有多大可能是错的？”分母变成全部被放行的报告。旧规则放行了 69 条，其中 12 条有误，约为 17.4%。新规则放行了 56 条，其中 2 条有误，约为 3.6%。</p>
+<p>这个比例还受样本构成影响。我们故意让四成样本含有错误，真实夜间批次的错误占比未必如此。即使两类条件错误率不变，正确路径占比提高，绿灯里的错误比例也会变化。不能拿 3.6% 预测线上每一百条绿色报告里有几个错误。</p>
+<h2 id="把总分再拆开一次">把总分再拆开一次</h2>
+<table>
+<thead>
+<tr>
+<th>错误类型</th>
+<th>样本数</th>
+<th>旧规则误放</th>
+<th>新规则误放</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>输入后未选择</td>
+<td>12</td>
+<td>6</td>
+<td>0</td>
+</tr>
+<tr>
+<td>选择后未保存</td>
+<td>10</td>
+<td>3</td>
+<td>0</td>
+</tr>
+<tr>
+<td>走了其他入口</td>
+<td>8</td>
+<td>2</td>
+<td>2</td>
+</tr>
+<tr>
+<td>选了同名地点</td>
+<td>10</td>
+<td>1</td>
+<td>0</td>
+</tr>
+</tbody>
+</table>
+<p>把表格折起来，只看最下面的合计，新规则已经很像一个成功故事。展开以后，剩下两条全都来自错误入口。下一轮应该补来源和目标之间的关联。继续调地点名称的匹配阈值，对这一组没有直接帮助。</p>
+<p>对误拦也做同样的拆分。假设六个误拦里有四个来自页面慢加载，两个来自采集缺失，就要分别调整等待和取证。这里的缺失指验收程序拿不到某一份材料，独立标注者仍有另一条可靠证据。如果连标注者也无法确认，应回到待判样本集合。</p>
+<h3 id="一种简单的决策方法">一种简单的决策方法</h3>
+<p>给一次误放的后续代价记作 F，一次误拦的人工复核代价记作 R。只在这 100 条教学样本内，旧规则两类错误的总代价是 12F 加 3R，新规则是 2F 加 6R。若别的成本相同，10F 大于 3R 时，新规则的相应代价更低。</p>
+<p>这个式子不是让团队给所有错误标出统一价格。误点呼叫按钮和少显示一块装饰卡片的后果大不一样。对不可接受的高风险动作，可以先单独设置必须拦住的样本。剩余样本再比较成本。将不同严重性压成一个平均数，很容易把最在意的风险消掉。</p>
+<h2 id="第一份能跑的脚本花了多久">第一份能跑的脚本花了多久</h2>
+<p>再开一张账。这一次比较同样难度构成的两组生成任务，各 20 个。人工组和辅助组都从收到清晰需求开始计时，都以独立验收作为终点。下表是另一组教学数据，与前面的百条轨迹没有换算关系。</p>
+<table>
+<thead>
+<tr>
+<th>观察项</th>
+<th>人工组</th>
+<th>AI 辅助组</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>收到的任务</td>
+<td>20</td>
+<td>20</td>
+</tr>
+<tr>
+<td>首版即合格</td>
+<td>12</td>
+<td>10</td>
+</tr>
+<tr>
+<td>截止时合格</td>
+<td>18</td>
+<td>16</td>
+</tr>
+<tr>
+<td>编写与准备的人时，分钟</td>
+<td>600</td>
+<td>240</td>
+</tr>
+<tr>
+<td>审核的人时，分钟</td>
+<td>120</td>
+<td>160</td>
+</tr>
+<tr>
+<td>返工与接管的人时，分钟</td>
+<td>180</td>
+<td>240</td>
+</tr>
+<tr>
+<td>总人工投入，分钟</td>
+<td>900</td>
+<td>640</td>
+</tr>
+</tbody>
+</table>
+<p>按最初领到的任务数，首版可用率分别为 60% 和 50%。按最终验收的目标数，每个合格目标消耗 900 ÷ 18 等于 50 人工分钟，辅助组为 640 ÷ 16 等于 40 人工分钟。后者每个合格目标少用 20% 的人工时间，最终却少交付两项。若必须在截止前全部完成，两组都没有达标。</p>
+<p>注意分子里保留了未完成任务已经消耗的工时。辅助组也没有把人工复核和接管算成零。若无人值守生成用了四小时，这四小时要记在机器占用和端到端等待里。若有人全程值守，值守时间还要计入人工投入，注意不要在准备与审核两栏重复登记。</p>
+<p>如果一个组没有任何验收通过的任务，平均每个合格目标的工时没有定义。报告总投入、失败数和已知原因即可。把零填进平均值会让最差的一组看起来最省时。</p>
+<h2 id="怎样组织一轮真正的对照">怎样组织一轮真正的对照</h2>
+<p>先按场景难度、入口数量、是否重名、前置数据准备难度分层。在每层里分配同等难度的目标。让不同熟练度的工程师交叉承担人工与辅助任务，同时避免同一个人先手工解完一道题再用 AI 重做原题。否则记忆本身就是优势。</p>
+<p>冻结工作流、模型、客户端版本和验收规则。把用来调规则的错误样本与最后验收的样本分开。复用同一份模板派生出来的十条地址用例不宜随机拆散，一半用于优化，一半用于宣称泛化。更有说服力的留出方法是按模板族、业务域或后续版本观察。</p>
+<p>每个任务至少记录开始时刻、首版产出、独立验收、返工、接管、放弃及其原因。保留每个任务的原始结果，报告样本量、中位数和慢任务的分布。如果只有一两个场景，直接列出明细比给一个精确到小数点后的整体百分比更有用。</p>
+<h2 id="再过一个版本账还算得过来吗">再过一个版本，账还算得过来吗</h2>
+<p>维护成本应跨版本观察。记录本次变化影响多少脚本、修正公共方法用了多少人时、复验覆盖哪些调用方。若一小时改完基类，随后用三小时复验八条脚本，平均分摊是每条半小时。只报“一处改完八条”会漏掉大部分投入。</p>
+<p>人工接管率可以用至少触发一次接管的任务数除以全部任务数。另记每个接管任务花费的时间。仅仅减少接管次数，也可能是让模型在真机上空转更久。把接管率与错误率、耗时放在一起读。</p>
+<p>业务价值还要回到缺陷。按实际触发用例关联经确认且去重的回归缺陷，保留影响程度。团队总缺陷量不能用脚本数量按比例摊到个人。一个用例最近十次通过率从四成到八成，只能说明这个窗口内的观察变化。它还没有回答误放有没有变多。</p>
+<h2 id="一张汇总表允许两种相反的解释">一张汇总表允许两种相反的解释</h2>
+<p>现在做一次独立的配对练习。沿用四十条错误路径、旧版误放十二条、新版误放两条这三个总数，先不带入前面按类型拆分的明细。给所有错误路径编号，令旧版放过的恰好是 1 到 12 号。</p>
+<p>第一种可能，新版误放 1 号和 2 号。团队修掉了原来的十处问题，还有两处没修掉。第二种可能，新版误放 13 号和 14 号。旧问题全部解决，另外两条过去一直能拦住的路径却倒退了。这两份发布说明值得写成同一句“净少十条”吗？</p>
+<p>下面这段可运行的 Python 教学示例只存被误放的样本编号。比较前先约定两次运行覆盖同一组编号，且都有确定的判定。漏跑一条样本不能算修复了一条错误。</p>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="python"><code><span class="line"><span style="color:#E1E4E8">old </span><span style="color:#F97583">=</span><span style="color:#79B8FF"> set</span><span style="color:#E1E4E8">(</span><span style="color:#79B8FF">range</span><span style="color:#E1E4E8">(</span><span style="color:#79B8FF">1</span><span style="color:#E1E4E8">, </span><span style="color:#79B8FF">13</span><span style="color:#E1E4E8">))</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#F97583">def</span><span style="color:#B392F0"> compare</span><span style="color:#E1E4E8">(new):</span></span>
+<span class="line"><span style="color:#E1E4E8">    fixed </span><span style="color:#F97583">=</span><span style="color:#E1E4E8"> old </span><span style="color:#F97583">-</span><span style="color:#E1E4E8"> new</span></span>
+<span class="line"><span style="color:#E1E4E8">    introduced </span><span style="color:#F97583">=</span><span style="color:#E1E4E8"> new </span><span style="color:#F97583">-</span><span style="color:#E1E4E8"> old</span></span>
+<span class="line"><span style="color:#E1E4E8">    remaining </span><span style="color:#F97583">=</span><span style="color:#E1E4E8"> old </span><span style="color:#F97583">&#x26;</span><span style="color:#E1E4E8"> new</span></span>
+<span class="line"><span style="color:#F97583">    return</span><span style="color:#79B8FF"> tuple</span><span style="color:#E1E4E8">(</span><span style="color:#79B8FF">map</span><span style="color:#E1E4E8">(</span><span style="color:#79B8FF">len</span><span style="color:#E1E4E8">, (</span></span>
+<span class="line"><span style="color:#E1E4E8">        fixed, introduced, remaining</span></span>
+<span class="line"><span style="color:#E1E4E8">    )))</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#F97583">assert</span><span style="color:#E1E4E8"> compare({</span><span style="color:#79B8FF">1</span><span style="color:#E1E4E8">, </span><span style="color:#79B8FF">2</span><span style="color:#E1E4E8">}) </span><span style="color:#F97583">==</span><span style="color:#E1E4E8"> (</span><span style="color:#79B8FF">10</span><span style="color:#E1E4E8">, </span><span style="color:#79B8FF">0</span><span style="color:#E1E4E8">, </span><span style="color:#79B8FF">2</span><span style="color:#E1E4E8">)</span></span>
+<span class="line"><span style="color:#F97583">assert</span><span style="color:#E1E4E8"> compare({</span><span style="color:#79B8FF">13</span><span style="color:#E1E4E8">, </span><span style="color:#79B8FF">14</span><span style="color:#E1E4E8">}) </span><span style="color:#F97583">==</span><span style="color:#E1E4E8"> (</span><span style="color:#79B8FF">12</span><span style="color:#E1E4E8">, </span><span style="color:#79B8FF">2</span><span style="color:#E1E4E8">, </span><span style="color:#79B8FF">0</span><span style="color:#E1E4E8">)</span></span></code></pre>
+<p>拿回前面的分类型表，已知新规则的两条误放都在“走了其他入口”组。这组八条里，旧规则也放过两条。还要查它们的编号才能判断新旧两对是否相同。即使细分到场景，合计相等也可能掩盖退化。如果新增的两条绕开了必须验证的授权流程，我会把它们单独列给发布负责人。</p>
+<h3 id="十二次尝试的两种分布">十二次尝试的两种分布</h3>
+<p>换到生成任务。给四个任务各三次独立生成机会，每次产物都用同一套规则验收。甲方案四个任务分别通过三、三、三、零次。乙方案分别通过三、二、二、二次。总数相同，九次通过，十二次尝试。</p>
+<p>如果目标是为每个业务至少交付一份可验收的脚本，甲覆盖三个任务，乙覆盖四个。如果目标是找出三次都能稳定生成合格脚本的任务，甲有三个，乙只有一个。选择指标之前，先写下团队接下来要据此做什么决定。三次观察也很有限，不能把三次都成功当成下一次必然成功的保证。</p>
+<p>还要把“独立”两个字兑现。第二次若能读到第一次保存的脚本，第三次还能读到人工指出的失败原因，测到的就是连续修订能力。做独立生成时重置会话、工作目录与可写记忆，固定能查询的资料版本。做连续修订时保留反馈，并把三次总耗时和人工提示一起结算。</p>
+<p>因此我会把后一个实验写成这样一段话。四个教学任务各允许三次独立生成，乙方案在四项中均至少交付一份合格脚本，只有一项三次都合格。下一轮优先检查其余三项各自失败的那一次，确认失败集中在入口选择、数据准备，还是结果判定。读者看到这句话，就知道哪三份材料值得先打开。</p>
+<h2 id="两道复核题">两道复核题</h2>
+<ol>
+<li>评审者说新规则只有两条错误，所以总体准确率是 98%。他漏掉了什么？</li>
+<li>公司把“生成完成”改成“通过独立验收”作为计时终点，旧数据还能放在同一条趋势线上吗？</li>
+</ol>
+<p><strong>自检。</strong> 新规则还有六条误拦。按这组教学数据，总共判对 54 加 38，即 92 条。两个计时终点不同，需要从原始时间记录重算，无法重算就从变更处分段。最后一章会拿这套判断办法，去考察一个从未见过地图业务的小团队。</p></article> <nav class="pager" aria-label="前后章节"> <a href="/Vigil-Mobile-GUI-Agent/astro/reuse/"><small>← 第 13 章</small>什么时候值得把一次修复变成公共方法？</a> <a class="next" href="/Vigil-Mobile-GUI-Agent/astro/transfer/"><small>第 15 章 →</small>换一款 App，会保留哪些设计？</a> </nav> </div> <aside class="panel" id="sections"> <div class="tools"><strong>本章目录</strong><div class="typeset"><button data-size="-1" aria-label="减小字号">A−</button><button data-size="1" aria-label="增大字号">A+</button></div></div> <nav aria-label="小节导航"><a href="#先问测的是谁">先问测的是谁</a><a href="#两个分母四个格子">两个分母，四个格子</a><a href="#把总分再拆开一次">把总分再拆开一次</a><a href="#第一份能跑的脚本花了多久">第一份能跑的脚本花了多久</a><a href="#怎样组织一轮真正的对照">怎样组织一轮真正的对照</a><a href="#再过一个版本账还算得过来吗">再过一个版本，账还算得过来吗</a><a href="#一张汇总表允许两种相反的解释">一张汇总表允许两种相反的解释</a><a href="#两道复核题">两道复核题</a></nav> <a class="up" href="#main">↑　回到章首</a> </aside> </main> <dialog id="zoom"><button data-close aria-label="关闭大图"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" aria-hidden="true" class="close"><path d="M6 6l12 12M6 18 18 6"></path></svg></button><img alt=""></dialog>  <footer class="end wrap"><span>让 UI 测试 Agent 的结果可信 · v0.1</span><a href="#main">回到顶部 ↑</a></footer> <dialog id="finder" aria-labelledby="find-title"> <div class="dialog-head"><strong id="find-title">搜索全书</strong><button data-close aria-label="关闭"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" aria-hidden="true" class="close"><path d="M6 6l12 12M6 18 18 6"></path></svg></button></div> <input id="query" type="search" autocomplete="off" aria-label="检索章节和正文" placeholder="搜索章节和正文，例如「假通过」"> <div id="results" aria-live="polite"></div> </dialog> <script type="module" src="/Vigil-Mobile-GUI-Agent/astro/assets/Layout.astro_astro_type_script_index_0_lang.VjK47alD.js"></script> </body> </html>

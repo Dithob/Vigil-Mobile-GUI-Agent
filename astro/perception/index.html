@@ -1,0 +1,203 @@
+<!DOCTYPE html><html lang="zh-CN" data-base="/Vigil-Mobile-GUI-Agent/astro/"> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="用采集时间、缓存和识别队列解释两份观察为何不一致。"><link rel="canonical" href="https://dithob.github.io/Vigil-Mobile-GUI-Agent/astro/perception/"><link rel="icon" type="image/svg+xml" href="/Vigil-Mobile-GUI-Agent/astro/mark.svg"><title>第 7 章 · 截图上有按钮，控件树里为什么没有？ | 让 UI 测试 Agent 的结果可信</title><script>
+    try {
+      const theme=localStorage.getItem('uita-theme');
+      document.documentElement.dataset.theme=theme||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light');
+      document.documentElement.style.setProperty('--size',(Number(localStorage.getItem('uita-size'))||18)+'px');
+    } catch {}
+  </script><link rel="stylesheet" href="/Vigil-Mobile-GUI-Agent/astro/assets/Layout.C0iEAKBo.css"></head> <body> <a href="#main" class="skip">跳到正文</a> <header class="top"> <div class="bar wide"> <a class="brand" href="/Vigil-Mobile-GUI-Agent/astro/"><img width="34" height="34" src="/Vigil-Mobile-GUI-Agent/astro/mark.svg" alt="">UI Test Agent</a> <a class="header-toc" href="/Vigil-Mobile-GUI-Agent/astro/#contents">全书目录</a> <div class="controls"> <a class="repo" href="https://github.com/Dithob/Vigil-Mobile-GUI-Agent" aria-label="访问 GitHub 项目仓库" title="GitHub 项目仓库">GitHub ↗</a> <button id="search" aria-label="搜索全书"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" aria-hidden="true" class="search"><path d="M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0Zm-2 5 6 6"></path></svg><span>搜索全书</span><kbd>Ctrl K</kbd></button> <button id="marks" aria-label="我的书签" title="我的书签"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" aria-hidden="true" class="mark"><path d="M5 4q0-1 1-1h12q1 0 1 1v17l-7-5-7 5Z"></path></svg></button> <button id="theme" aria-label="切换深浅主题" title="切换深浅主题"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" aria-hidden="true" class="sun"><path d="M17 12a5 5 0 1 1-10 0 5 5 0 1 1 10 0ZM12 2v2m0 16v2M2 12h2m16 0h2M5 5l1 1m12 12 1 1M5 19l1-1M18 6l1-1"></path></svg><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" aria-hidden="true" class="moon"><path d="M21 13A9 9 0 1 1 11 3a7 7 0 0 0 10 10Z"></path></svg></button> </div> </div> <div id="progress"></div> </header>  <main class="reading wide" id="main" data-chapter="perception" data-title="第 7 章　截图上有按钮，控件树里为什么没有？"> <div class="mobile-tools"> <button data-panel="chapters"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" aria-hidden="true" class="book"><path d="M12 6Q8 3 2 5v14q6-2 10 1 4-3 10-1V5q-6-2-10 1v14"></path></svg>章节</button> <button data-panel="sections"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" aria-hidden="true" class="list"><path d="M7 6h14M7 12h14M7 18h14M3 6h.2M3 12h.2M3 18h.2"></path></svg>本章</button> <div class="typeset"><button data-size="-1" aria-label="减小字号">A−</button><button data-size="1" aria-label="增大字号">A+</button></div> </div> <button id="shade" aria-label="关闭目录" hidden></button> <aside class="panel" id="chapters"> <strong>全书目录</strong> <nav aria-label="章节导航"> <a href="/Vigil-Mobile-GUI-Agent/astro/preface/">序章 一条绿色用例留下的疑问</a> <h3>第一篇 · 先看一条用例怎样走完全程</h3> <a href="/Vigil-Mobile-GUI-Agent/astro/verdict/"><span>1</span>测试通过了，需求就满足了吗？</a><a href="/Vigil-Mobile-GUI-Agent/astro/architecture/"><span>2</span>八层架构里，生成一条用例会经过谁？</a><a href="/Vigil-Mobile-GUI-Agent/astro/journey/"><span>3</span>从一句需求到第一次完整执行</a><h3>第二篇 · Agent 如何决定下一步</h3> <a href="/Vigil-Mobile-GUI-Agent/astro/tools/"><span>4</span>谁在调工具，工具把什么还给模型？</a><a href="/Vigil-Mobile-GUI-Agent/astro/knowledge/"><span>5</span>写代码之前，先查哪些知识？</a><a href="/Vigil-Mobile-GUI-Agent/astro/constraints/"><span>6</span>当模型选错入口，谁能让它停下？</a><h3>第三篇 · 真机上的证据从哪里来</h3> <a href="/Vigil-Mobile-GUI-Agent/astro/perception/" aria-current="page"><span>7</span>截图上有按钮，控件树里为什么没有？</a><a href="/Vigil-Mobile-GUI-Agent/astro/locator/"><span>8</span>两个「经济」，到底点了哪一个？</a><a href="/Vigil-Mobile-GUI-Agent/astro/assertions/"><span>9</span>如何让漏掉关键动作的用例一定失败？</a><h3>第四篇 · 同一份脚本进入批量回归</h3> <a href="/Vigil-Mobile-GUI-Agent/astro/scheduling/"><span>10</span>一条脚本怎样被分到合适的设备？</a><a href="/Vigil-Mobile-GUI-Agent/astro/reports/"><span>11</span>报表中的这一条结果，来自哪次运行？</a><a href="/Vigil-Mobile-GUI-Agent/astro/triage/"><span>12</span>执行失败，先修脚本还是先找原因？</a><h3>第五篇 · 怎么判断系统真的变好了</h3> <a href="/Vigil-Mobile-GUI-Agent/astro/reuse/"><span>13</span>什么时候值得把一次修复变成公共方法？</a><a href="/Vigil-Mobile-GUI-Agent/astro/evaluation/"><span>14</span>怎样测量 Agent 的收益与误判？</a><a href="/Vigil-Mobile-GUI-Agent/astro/transfer/"><span>15</span>换一款 App，会保留哪些设计？</a> <a href="/Vigil-Mobile-GUI-Agent/astro/appendix/">附录 读图、查数与复盘</a> </nav> </aside> <div class="paper"> <div class="chapter-header"> <span>第 7 章 · 10 分钟</span> <button id="save" aria-pressed="false"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" aria-hidden="true" class="mark"><path d="M5 4q0-1 1-1h12q1 0 1 1v17l-7-5-7 5Z"></path></svg><span>添加书签</span></button> </div> <article><h1 id="截图上有按钮控件树里为什么没有">截图上有按钮，控件树里为什么没有？</h1>
+<p>一张截图里明明有“搜索”，同一时刻导出的控件树却几乎是空的。第一反应可能是这个按钮只能靠图像定位。先把手机交给旁边的同事，请他只做一件事，查一查这次采集有没有要求返回控件树。</p>
+<p>如果调用方为了速度主动跳过了结构采集，空结果完全符合约定。此时再换三种文字识别模型，也解释不了原来的问题。</p>
+<h2 id="手机给了我们哪两份材料">手机给了我们哪两份材料</h2>
+<p>截图记录某一时刻显示的像素。控件树以层级方式表示可以取到的界面节点，常见材料包括文本、描述、位置和是否可操作等。工程里经常用 XML 表示这份结构。绘制出来的道路标注可能只有像素，屏幕外或被遮住的结构节点也可能保留在树里。比较两份材料时，先确认它们来自哪一台设备、哪个应用窗口、哪个时间段。</p>
+<h2 id="最小原语集">最小原语集</h2>
+<p>抽象基类把驱动收敛成一组必须实现的方法：</p>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="python"><code><span class="line"><span style="color:#6A737D"># 伪代码 — 展示抽象的形状，非源码</span></span>
+<span class="line"><span style="color:#F97583">class</span><span style="color:#B392F0"> DeviceDriver</span><span style="color:#E1E4E8">:</span></span>
+<span class="line"><span style="color:#6A737D">    # 连接与状态</span></span>
+<span class="line"><span style="color:#F97583">    def</span><span style="color:#B392F0"> connect</span><span style="color:#E1E4E8">(self): </span><span style="color:#79B8FF">...</span></span>
+<span class="line"><span style="color:#F97583">    def</span><span style="color:#B392F0"> is_connected</span><span style="color:#E1E4E8">(self) -> </span><span style="color:#79B8FF">bool</span><span style="color:#E1E4E8">: </span><span style="color:#79B8FF">...</span></span>
+<span class="line"><span style="color:#F97583">    def</span><span style="color:#B392F0"> close</span><span style="color:#E1E4E8">(self): </span><span style="color:#79B8FF">...</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#6A737D">    # 观察</span></span>
+<span class="line"><span style="color:#F97583">    def</span><span style="color:#B392F0"> get_screen_size</span><span style="color:#E1E4E8">(self): </span><span style="color:#79B8FF">...</span></span>
+<span class="line"><span style="color:#F97583">    def</span><span style="color:#B392F0"> screenshot</span><span style="color:#E1E4E8">(self) -> </span><span style="color:#79B8FF">bytes</span><span style="color:#E1E4E8">: </span><span style="color:#79B8FF">...</span></span>
+<span class="line"><span style="color:#F97583">    def</span><span style="color:#B392F0"> get_ui_xml</span><span style="color:#E1E4E8">(self) -> </span><span style="color:#79B8FF">str</span><span style="color:#E1E4E8">: </span><span style="color:#79B8FF">...</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#6A737D">    # 操作</span></span>
+<span class="line"><span style="color:#F97583">    def</span><span style="color:#B392F0"> tap</span><span style="color:#E1E4E8">(self, x, y): </span><span style="color:#79B8FF">...</span></span>
+<span class="line"><span style="color:#F97583">    def</span><span style="color:#B392F0"> long_press</span><span style="color:#E1E4E8">(self, x, y, ms): </span><span style="color:#79B8FF">...</span></span>
+<span class="line"><span style="color:#F97583">    def</span><span style="color:#B392F0"> swipe</span><span style="color:#E1E4E8">(self, x1, y1, x2, y2, ms): </span><span style="color:#79B8FF">...</span></span>
+<span class="line"><span style="color:#F97583">    def</span><span style="color:#B392F0"> input_text</span><span style="color:#E1E4E8">(self, text): </span><span style="color:#79B8FF">...</span></span>
+<span class="line"><span style="color:#F97583">    def</span><span style="color:#B392F0"> press_key</span><span style="color:#E1E4E8">(self, key): </span><span style="color:#79B8FF">...</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#6A737D">    # 应用</span></span>
+<span class="line"><span style="color:#F97583">    def</span><span style="color:#B392F0"> launch_app</span><span style="color:#E1E4E8">(self, pkg): </span><span style="color:#79B8FF">...</span></span>
+<span class="line"><span style="color:#F97583">    def</span><span style="color:#B392F0"> terminate_app</span><span style="color:#E1E4E8">(self, pkg): </span><span style="color:#79B8FF">...</span></span>
+<span class="line"><span style="color:#F97583">    def</span><span style="color:#B392F0"> open_schema</span><span style="color:#E1E4E8">(self, url): </span><span style="color:#79B8FF">...</span></span></code></pre>
+<p>这组原语的边界值得琢磨：<strong>它只覆盖”观察”与”操作”，不覆盖任何”判断”</strong>。判断（这个元素是不是我要找的、页面稳没稳定）全部在感知层与定位层。这条边界让驱动可以很薄，也让新增驱动的代价可控。</p>
+<p>带默认实现的可选能力是另一个设计点：快速截图默认转调普通截图，双击默认连点两次（间隔 100ms），坐标变换默认恒等，shell 与录屏默认抛未实现，四个缩放手势默认抛错并提示只有 ADB 驱动内置实现。接入一种新驱动时，可以先满足最小接口，再按场景补足可选操作。</p>
+<p>基类还内置了一个从 PNG 字节流解析分辨率的工具。这样，驱动<strong>不必为了知道屏幕尺寸而先建立一次连接</strong>。</p>
+<h2 id="静默失败从这里开始">静默失败从这里开始</h2>
+<p>ADB 驱动取控件树的实现里，两轮 dump 都失败时返回的是空字符串而不是抛异常，异常被完全吞掉。</p>
+<p>这个选择的动机可以理解：用例不应该因为一次 dump 失败就死掉，后面还有 OCR 与视觉定位可以兜。但它造成一个长期困扰：<strong>上层拿到空控件树时，无法区分”页面上确实没有可定位元素”和”dump 挂了”</strong>。表现完全一致，只有翻日志才能分辨。</p>
+<p>同样的模式在感知层重复出现：远程 OCR 后端构造失败时静默回退本地，图标检测后端创建失败时降级为空后端返回空列表。降级本身是对的，问题在于<strong>降级没有在产物里留下足够的痕迹</strong>。定位追踪可以帮助还原定位过程，未必能解释驱动层发生了什么。</p>
+<p>一个可操作的判断标准：<strong>软降级必须写追踪</strong>。如果一次降级既不记日志也不进追踪，那它就不是降级，是静默失败。</p>
+<h2 id="把空结果拆成四种情况">把空结果拆成四种情况</h2>
+<table>
+<thead>
+<tr>
+<th>采集记录</th>
+<th>此时可以说什么</th>
+<th>下一步</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>调用明确跳过结构</td>
+<td>没有申请这份信息</td>
+<td>打开结构采集再看一次</td>
+</tr>
+<tr>
+<td>请求发出后超时</td>
+<td>未及时取得信息</td>
+<td>检查连接、驱动和超时配置</td>
+</tr>
+<tr>
+<td>多次采到正常层级，目标区域始终空白</td>
+<td>可能为自绘或结构未暴露</td>
+<td>对齐画面，尝试视觉证据</td>
+</tr>
+<tr>
+<td>目标存在却处在弹窗后</td>
+<td>知道它在哪，未必能点</td>
+<td>先核实遮挡和焦点</td>
+</tr>
+</tbody>
+</table>
+<p>最后一行有时比前三行更麻烦。程序拿到了结构、拿到了坐标、也发出了点击。它具备一份相当完整的记录，却仍然可能点在浮层上。用“找到”替代“可操作”会让错误一路向下传播。</p>
+<h2 id="采一次用多次">采一次，用多次</h2>
+<p>屏幕对象遵循一个原则：<strong>一次采集，惰性解析</strong>。</p>
+<p>采集时先向驱动要截图，然后才决定要不要控件树。跳过控件树时该字段是空串而不是 None，这是个刻意的细节：下游不用到处判空。采集之后，控件树节点、OCR 行、合并行、图标元素、模板命中、视觉模型结果、页面指纹<strong>全部是首次访问才计算并缓存</strong>。</p>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="python"><code><span class="line"><span style="color:#6A737D"># 伪代码 — 展示惰性解析的形状</span></span>
+<span class="line"><span style="color:#F97583">class</span><span style="color:#B392F0"> Screen</span><span style="color:#E1E4E8">:</span></span>
+<span class="line"><span style="color:#F97583">    def</span><span style="color:#79B8FF"> __init__</span><span style="color:#E1E4E8">(self, driver, skip_xml</span><span style="color:#F97583">=</span><span style="color:#79B8FF">False</span><span style="color:#E1E4E8">, xml_timeout</span><span style="color:#F97583">=</span><span style="color:#79B8FF">None</span><span style="color:#E1E4E8">):</span></span>
+<span class="line"><span style="color:#79B8FF">        self</span><span style="color:#E1E4E8">._png </span><span style="color:#F97583">=</span><span style="color:#E1E4E8"> driver.screenshot()</span></span>
+<span class="line"><span style="color:#79B8FF">        self</span><span style="color:#E1E4E8">._xml </span><span style="color:#F97583">=</span><span style="color:#9ECBFF"> ""</span><span style="color:#F97583"> if</span><span style="color:#E1E4E8"> skip_xml </span><span style="color:#F97583">else</span><span style="color:#79B8FF"> self</span><span style="color:#E1E4E8">._dump_xml(xml_timeout)</span></span>
+<span class="line"><span style="color:#79B8FF">        self</span><span style="color:#E1E4E8">._cache </span><span style="color:#F97583">=</span><span style="color:#E1E4E8"> {}</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#B392F0">    @</span><span style="color:#79B8FF">property</span></span>
+<span class="line"><span style="color:#F97583">    def</span><span style="color:#B392F0"> nodes</span><span style="color:#E1E4E8">(self):</span></span>
+<span class="line"><span style="color:#F97583">        if</span><span style="color:#9ECBFF"> "nodes"</span><span style="color:#F97583"> not</span><span style="color:#F97583"> in</span><span style="color:#79B8FF"> self</span><span style="color:#E1E4E8">._cache:</span></span>
+<span class="line"><span style="color:#79B8FF">            self</span><span style="color:#E1E4E8">._cache[</span><span style="color:#9ECBFF">"nodes"</span><span style="color:#E1E4E8">] </span><span style="color:#F97583">=</span><span style="color:#E1E4E8"> parse(</span><span style="color:#79B8FF">self</span><span style="color:#E1E4E8">._xml)</span></span>
+<span class="line"><span style="color:#F97583">        return</span><span style="color:#79B8FF"> self</span><span style="color:#E1E4E8">._cache[</span><span style="color:#9ECBFF">"nodes"</span><span style="color:#E1E4E8">]</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#B392F0">    @</span><span style="color:#79B8FF">property</span></span>
+<span class="line"><span style="color:#F97583">    def</span><span style="color:#B392F0"> ocr_lines</span><span style="color:#E1E4E8">(self):</span></span>
+<span class="line"><span style="color:#F97583">        if</span><span style="color:#9ECBFF"> "ocr_lines"</span><span style="color:#F97583"> not</span><span style="color:#F97583"> in</span><span style="color:#79B8FF"> self</span><span style="color:#E1E4E8">._cache:</span></span>
+<span class="line"><span style="color:#79B8FF">            self</span><span style="color:#E1E4E8">._cache[</span><span style="color:#9ECBFF">"ocr_lines"</span><span style="color:#E1E4E8">] </span><span style="color:#F97583">=</span><span style="color:#E1E4E8"> ocr(</span><span style="color:#79B8FF">self</span><span style="color:#E1E4E8">._png)</span></span>
+<span class="line"><span style="color:#F97583">        return</span><span style="color:#79B8FF"> self</span><span style="color:#E1E4E8">._cache[</span><span style="color:#9ECBFF">"ocr_lines"</span><span style="color:#E1E4E8">]</span></span></code></pre>
+<p>这个设计解决的是真实痛点：一条用例的一次采集，可能只需要 OCR 而不需要控件树，也可能只需要结构不需要视觉。只有访问了某种结果，才付出对应解析成本。</p>
+<p>代价是<strong>首次访问的延迟不可预测</strong>。第一次读 OCR 行时可能触发真正的识别，后续读取复用结果。做性能分析时要区分首次计算与缓存命中。</p>
+<h2 id="采集路径的三个分支">采集路径的三个分支</h2>
+<p>三个分支各有原因：</p>
+<p><strong>跳过分支</strong>让纯视觉路径（比如图像模板匹配）完全不用等待结构导出。</p>
+<p><strong>iOS 并行。</strong> 在相应驱动下，设备代理 WDA 可以分别处理截图与结构请求。</p>
+<p><strong>安卓串行</strong>是刻意的，注释写明是为了避免 adb shell 并发竞争。这是一个”知道能并行但不并行”的决定，属于本书反复出现的那类：<strong>性能让位于稳定</strong>。</p>
+<p>超时分支返回空控件树而不是抛错。框架的立场是”用例不应该因为一次 dump 失败就死掉”，代价是排查困难。证据包与策略追踪是对这个代价的补偿。</p>
+<p>分辨率的获取也有一条回退：优先从 PNG 字节流解析（零成本），解析不到才回退设备查询（一次连接）。</p>
+<h2 id="其余感知后端">其余感知后端</h2>
+<table>
+<thead>
+<tr>
+<th>能力</th>
+<th>实现</th>
+<th>调度特点</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>OCR</td>
+<td>RapidOCR + 常驻服务</td>
+<td>远程模式失败静默回退本地</td>
+</tr>
+<tr>
+<td>图标检测</td>
+<td>YOLO 权重自动下载到项目目录</td>
+<td>缺依赖时降级为空后端返回空列表</td>
+</tr>
+<tr>
+<td>模板匹配</td>
+<td>OpenCV 多尺度</td>
+<td>默认空实现永不命中，首次访问时若依赖可用才替换</td>
+</tr>
+<tr>
+<td>视觉模型（CLI）</td>
+<td>子进程调用宿主</td>
+<td>10 到 60 秒。按图片指纹加提示词做 64 条 LRU 缓存</td>
+</tr>
+<tr>
+<td>视觉模型（HTTP）</td>
+<td>OpenAI 兼容接口</td>
+<td>多图 base64 打包。QPM 限流加退避重试。支持兜底模型链</td>
+</tr>
+</tbody>
+</table>
+<p>两个视觉模型实现<strong>互不自动切换</strong>：CLI 版适合交互式单张，HTTP 版适合批量走查。这是一个有意保留的”两种工具”而不是”一个工具两个模式”。</p>
+<p>屏幕对象这一层另有缓存，键只含目标与置信度，<strong>不含提示词</strong>。这是一个已知的反直觉点：改了提示词可能命中旧结果。</p>
+<h2 id="指纹比较的退化">指纹比较的退化</h2>
+<p>页面指纹用于判断”页面变了没有”。它由图片哈希与控件树哈希组成，但有一处退化：<strong>任一侧没有控件树时，比较退化为只比图片哈希</strong>。</p>
+<p>后果是”结构变了但图没变”检测不出来。在地图类应用里这个场景并不罕见：底图不变，但覆盖在上面的卡片换了内容。</p>
+<p>更微妙的是空控件树的判定用了一个 md5 哨兵值，而不是显式的”有没有”标志。这让”空”和”某个特定内容”在类型上无法区分，是一个用值编码状态的经典陷阱。</p>
+<h2 id="把一帧拆成一小段时间">把一帧拆成一小段时间</h2>
+<p>假设手机在第 0 毫秒返回截图，80 毫秒时输入法弹起，120 毫秒时控件结构才返回。把这一对材料装进同一个对象非常方便，但它们来自两个布局。文字相同，底部按钮已经向上移动。如果拿旧截图的文字框去碰新树里的坐标，两个系统会各说各的。</p>
+<p>在教学实验里，可以先截一张图，再取结构，再截第二张图。用变化范围判断两次截图之间有没有明显的布局迁移。如果只有右上角的倒计时变化，要求整个屏幕像素不动会永远等不完。如果变化区域正是待点选的候选，就应放弃这轮坐标。额外截图增加开销，因此我会把这个办法保留给连续出现坐标不一致的步骤。</p>
+<p>这也解释了为什么“等画面稳定”和“等目标可用”值得分开。网络卡住时，白屏可以非常稳定。目标已经可点击时，一块轮播广告可能还在不断刷新。两个条件分别对应不同的风险，最好为它们留下不同的超时原因。</p>
+<h2 id="跨设备时先核对单位">跨设备时先核对单位</h2>
+<p><strong>个人复盘。</strong> 一个全选框在本地可以点中，换到宽 1080 像素的云设备上便出了问题。候选对象有时把边界写在另一个字段里，原先的读取方式会取到空值。另一个差异来自点击点。文字中心和圆圈相隔约 70 像素，固定偏移 30 像素当然可能落空。</p>
+<p>我把几种边界表示统一起来，改为读取实际屏幕宽高，在这处布局按屏宽的 0.07 估计偏移。1080 乘以 0.07 约为 76。这个算术只能解释为什么它接近那台设备上的距离。横屏、字体放大或布局调整都可能改变文字与圆圈的关系。更好的验证仍然是观察点击后的选中状态。</p>
+<h2 id="一次识别为什么要等两百多毫秒">一次识别为什么要等两百多毫秒</h2>
+<p>假设调试时遇到一件怪事。单台手机识别搜索建议要一百毫秒。接入另外两台以后，最后一台常常等了两百多毫秒。拿同一张图到自己的电脑上反复测，识别时间又回到一百毫秒。换更小的模型有用吗？</p>
+<p>先在请求上标四个时刻。手机侧完成采集，服务收到图片，识别器开始工作，调用方拿到结果。为了单独测计算时间，再补一个识别器完成的时刻。各进程先用自己的计时器测量间隔。除非已经校准，直接拿另一台机器的时间戳相减，算出的传输时间甚至可能是负数。</p>
+<p>下面用同一只钟做个教学实验。识别服务已经加载好模型，一次只处理一张图。每张恰好花一百毫秒，暂时忽略传输和回传。表中的时刻从第一张图到达起算，单位是毫秒。</p>
+<table>
+<thead>
+<tr>
+<th>请求</th>
+<th>到达</th>
+<th>开始计算</th>
+<th>返回</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>一号</td>
+<td>0</td>
+<td>0</td>
+<td>100</td>
+</tr>
+<tr>
+<td>二号</td>
+<td>20</td>
+<td>100</td>
+<td>200</td>
+</tr>
+<tr>
+<td>三号</td>
+<td>40</td>
+<td>200</td>
+<td>300</td>
+</tr>
+</tbody>
+</table>
+<p>三号等了二百六十毫秒，其中一百六十毫秒在排队。重放单张图片永远测不出这段等待。若给每次请求设两百毫秒的超时，三号在第 240 毫秒就已经放弃。假如服务没有收到取消信号，它还会替这个已经离开的调用方继续工作六十毫秒。</p>
+<p>现在看重试。三号在超时后马上把原图再发一遍，即使没有任何其他请求，第二次也要等到第 300 毫秒才能开始。此时用户界面可能早已进入下一页。第二次获得了正确的文字，却把后续点击带回了旧页面的坐标。</p>
+<h3 id="把感知延迟和动作时效放在一起看">把感知延迟和动作时效放在一起看</h3>
+<p>试着给每一帧一个编号。保存请求时写下它来自哪一帧、发出前最后一次动作是什么。拿到结果先看期间是否发生过导航、滚动或输入。只要发生过，就需要重查当前目标。即便脚本没有做动作，也可能弹出系统窗口。对会改变业务数据的动作，还要检查当前页面身份和遮挡情况。</p>
+<p>这里很容易把两次优化混在一起。同一帧的三次查询可以共用一份识别结果，收益是少算两遍。用户滑动后再用这份结果，节约的恰好是最需要重新支付的那一次计算。判断缓存是否安全，可以把一次滑动插在两次查询之间。若第二次仍然拿着原来的帧号发起点击，先查缓存的生存范围。</p>
+<p>下一次性能复盘，我会带两张表。第一张让固定的三台设备按相同节奏送图，分别记录等待、计算、超时和取消。第二张只记有多少次点击使用了过期画面，以及重采后能否找到同一个业务对象。前者决定是否增加服务能力，后者决定眼前这次操作是否可以继续。上述时间都来自算例，项目需要重新采集这两类数据才能下结论。</p>
+<h2 id="你会保留哪一帧">你会保留哪一帧</h2>
+<ol>
+<li>两次采集页面指纹相同，可以认定搜索结果已经加载完吗？</li>
+<li>一个聊天列表按秒更新在线状态，始终无法等到整屏静止。你会换成什么条件？</li>
+</ol>
+<p><strong>自检。</strong> 相同可能意味着同一张等待页。应检查有区分度的结果行或明确的空状态，并确认发起搜索的关键词。聊天列表可以等待目标会话可见、区域边界稳定且没有遮挡。下一章把画面再缩小到几个字，看看同一个“经济”怎样把点击引向另一行。</p></article> <nav class="pager" aria-label="前后章节"> <a href="/Vigil-Mobile-GUI-Agent/astro/constraints/"><small>← 第 6 章</small>当模型选错入口，谁能让它停下？</a> <a class="next" href="/Vigil-Mobile-GUI-Agent/astro/locator/"><small>第 8 章 →</small>两个「经济」，到底点了哪一个？</a> </nav> </div> <aside class="panel" id="sections"> <div class="tools"><strong>本章目录</strong><div class="typeset"><button data-size="-1" aria-label="减小字号">A−</button><button data-size="1" aria-label="增大字号">A+</button></div></div> <nav aria-label="小节导航"><a href="#手机给了我们哪两份材料">手机给了我们哪两份材料</a><a href="#最小原语集">最小原语集</a><a href="#静默失败从这里开始">静默失败从这里开始</a><a href="#把空结果拆成四种情况">把空结果拆成四种情况</a><a href="#采一次用多次">采一次，用多次</a><a href="#采集路径的三个分支">采集路径的三个分支</a><a href="#其余感知后端">其余感知后端</a><a href="#指纹比较的退化">指纹比较的退化</a><a href="#把一帧拆成一小段时间">把一帧拆成一小段时间</a><a href="#跨设备时先核对单位">跨设备时先核对单位</a><a href="#一次识别为什么要等两百多毫秒">一次识别为什么要等两百多毫秒</a><a href="#你会保留哪一帧">你会保留哪一帧</a></nav> <a class="up" href="#main">↑　回到章首</a> </aside> </main> <dialog id="zoom"><button data-close aria-label="关闭大图"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" aria-hidden="true" class="close"><path d="M6 6l12 12M6 18 18 6"></path></svg></button><img alt=""></dialog>  <footer class="end wrap"><span>让 UI 测试 Agent 的结果可信 · v0.1</span><a href="#main">回到顶部 ↑</a></footer> <dialog id="finder" aria-labelledby="find-title"> <div class="dialog-head"><strong id="find-title">搜索全书</strong><button data-close aria-label="关闭"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" aria-hidden="true" class="close"><path d="M6 6l12 12M6 18 18 6"></path></svg></button></div> <input id="query" type="search" autocomplete="off" aria-label="检索章节和正文" placeholder="搜索章节和正文，例如「假通过」"> <div id="results" aria-live="polite"></div> </dialog> <script type="module" src="/Vigil-Mobile-GUI-Agent/astro/assets/Layout.astro_astro_type_script_index_0_lang.VjK47alD.js"></script> </body> </html>

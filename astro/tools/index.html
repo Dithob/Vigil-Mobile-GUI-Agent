@@ -1,0 +1,92 @@
+<!DOCTYPE html><html lang="zh-CN" data-base="/Vigil-Mobile-GUI-Agent/astro/"> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="追踪一次 MCP 请求，找出模型选择与工具内部检索各自的责任。"><link rel="canonical" href="https://dithob.github.io/Vigil-Mobile-GUI-Agent/astro/tools/"><link rel="icon" type="image/svg+xml" href="/Vigil-Mobile-GUI-Agent/astro/mark.svg"><title>第 4 章 · 谁在调工具，工具把什么还给模型？ | 让 UI 测试 Agent 的结果可信</title><script>
+    try {
+      const theme=localStorage.getItem('uita-theme');
+      document.documentElement.dataset.theme=theme||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light');
+      document.documentElement.style.setProperty('--size',(Number(localStorage.getItem('uita-size'))||18)+'px');
+    } catch {}
+  </script><link rel="stylesheet" href="/Vigil-Mobile-GUI-Agent/astro/assets/Layout.C0iEAKBo.css"></head> <body> <a href="#main" class="skip">跳到正文</a> <header class="top"> <div class="bar wide"> <a class="brand" href="/Vigil-Mobile-GUI-Agent/astro/"><img width="34" height="34" src="/Vigil-Mobile-GUI-Agent/astro/mark.svg" alt="">UI Test Agent</a> <a class="header-toc" href="/Vigil-Mobile-GUI-Agent/astro/#contents">全书目录</a> <div class="controls"> <a class="repo" href="https://github.com/Dithob/Vigil-Mobile-GUI-Agent" aria-label="访问 GitHub 项目仓库" title="GitHub 项目仓库">GitHub ↗</a> <button id="search" aria-label="搜索全书"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" aria-hidden="true" class="search"><path d="M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0Zm-2 5 6 6"></path></svg><span>搜索全书</span><kbd>Ctrl K</kbd></button> <button id="marks" aria-label="我的书签" title="我的书签"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" aria-hidden="true" class="mark"><path d="M5 4q0-1 1-1h12q1 0 1 1v17l-7-5-7 5Z"></path></svg></button> <button id="theme" aria-label="切换深浅主题" title="切换深浅主题"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" aria-hidden="true" class="sun"><path d="M17 12a5 5 0 1 1-10 0 5 5 0 1 1 10 0ZM12 2v2m0 16v2M2 12h2m16 0h2M5 5l1 1m12 12 1 1M5 19l1-1M18 6l1-1"></path></svg><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" aria-hidden="true" class="moon"><path d="M21 13A9 9 0 1 1 11 3a7 7 0 0 0 10 10Z"></path></svg></button> </div> </div> <div id="progress"></div> </header>  <main class="reading wide" id="main" data-chapter="tools" data-title="第 4 章　谁在调工具，工具把什么还给模型？"> <div class="mobile-tools"> <button data-panel="chapters"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" aria-hidden="true" class="book"><path d="M12 6Q8 3 2 5v14q6-2 10 1 4-3 10-1V5q-6-2-10 1v14"></path></svg>章节</button> <button data-panel="sections"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" aria-hidden="true" class="list"><path d="M7 6h14M7 12h14M7 18h14M3 6h.2M3 12h.2M3 18h.2"></path></svg>本章</button> <div class="typeset"><button data-size="-1" aria-label="减小字号">A−</button><button data-size="1" aria-label="增大字号">A+</button></div> </div> <button id="shade" aria-label="关闭目录" hidden></button> <aside class="panel" id="chapters"> <strong>全书目录</strong> <nav aria-label="章节导航"> <a href="/Vigil-Mobile-GUI-Agent/astro/preface/">序章 一条绿色用例留下的疑问</a> <h3>第一篇 · 先看一条用例怎样走完全程</h3> <a href="/Vigil-Mobile-GUI-Agent/astro/verdict/"><span>1</span>测试通过了，需求就满足了吗？</a><a href="/Vigil-Mobile-GUI-Agent/astro/architecture/"><span>2</span>八层架构里，生成一条用例会经过谁？</a><a href="/Vigil-Mobile-GUI-Agent/astro/journey/"><span>3</span>从一句需求到第一次完整执行</a><h3>第二篇 · Agent 如何决定下一步</h3> <a href="/Vigil-Mobile-GUI-Agent/astro/tools/" aria-current="page"><span>4</span>谁在调工具，工具把什么还给模型？</a><a href="/Vigil-Mobile-GUI-Agent/astro/knowledge/"><span>5</span>写代码之前，先查哪些知识？</a><a href="/Vigil-Mobile-GUI-Agent/astro/constraints/"><span>6</span>当模型选错入口，谁能让它停下？</a><h3>第三篇 · 真机上的证据从哪里来</h3> <a href="/Vigil-Mobile-GUI-Agent/astro/perception/"><span>7</span>截图上有按钮，控件树里为什么没有？</a><a href="/Vigil-Mobile-GUI-Agent/astro/locator/"><span>8</span>两个「经济」，到底点了哪一个？</a><a href="/Vigil-Mobile-GUI-Agent/astro/assertions/"><span>9</span>如何让漏掉关键动作的用例一定失败？</a><h3>第四篇 · 同一份脚本进入批量回归</h3> <a href="/Vigil-Mobile-GUI-Agent/astro/scheduling/"><span>10</span>一条脚本怎样被分到合适的设备？</a><a href="/Vigil-Mobile-GUI-Agent/astro/reports/"><span>11</span>报表中的这一条结果，来自哪次运行？</a><a href="/Vigil-Mobile-GUI-Agent/astro/triage/"><span>12</span>执行失败，先修脚本还是先找原因？</a><h3>第五篇 · 怎么判断系统真的变好了</h3> <a href="/Vigil-Mobile-GUI-Agent/astro/reuse/"><span>13</span>什么时候值得把一次修复变成公共方法？</a><a href="/Vigil-Mobile-GUI-Agent/astro/evaluation/"><span>14</span>怎样测量 Agent 的收益与误判？</a><a href="/Vigil-Mobile-GUI-Agent/astro/transfer/"><span>15</span>换一款 App，会保留哪些设计？</a> <a href="/Vigil-Mobile-GUI-Agent/astro/appendix/">附录 读图、查数与复盘</a> </nav> </aside> <div class="paper"> <div class="chapter-header"> <span>第 4 章 · 10 分钟</span> <button id="save" aria-pressed="false"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" aria-hidden="true" class="mark"><path d="M5 4q0-1 1-1h12q1 0 1 1v17l-7-5-7 5Z"></path></svg><span>添加书签</span></button> </div> <article><h1 id="谁在调工具工具把什么还给模型">谁在调工具，工具把什么还给模型？</h1>
+<p>模型看到两条都叫乙的建议。左边这条离当前位置近，右边那条才在南区。它提出“点击南区的乙”。这句话离手机上的一次触摸还有多远？</p>
+<p>先把桌面上的东西分开。一边是文字和图像构成的上下文，一边是持有设备会话的程序。模型根据前者提出工具请求，宿主决定怎样把请求交给后者。程序拿到参数，完成查询或设备操作，再把结果传回来。模型能利用的只是这次返回中被保留下来的信息。</p>
+<h2 id="一次请求穿过哪些角色">一次请求穿过哪些角色</h2>
+<p>Skill 可以理解为一份任务操作说明。它规定了先锁定场景、再查知识、再去真机探索这类顺序。Rules 是跨任务生效的约束，例如生成完的脚本要做哪些检查。它们影响模型选择下一步时读到的上下文。真正保持这段循环运行的是宿主。</p>
+<p>MCP 工具的任务要具体得多。设备上有什么、某条定位表达式能不能命中、某个探针执行后界面有什么变化，每一个问题都可以独立回答。即使换一个生成工作流，只要问题和接口没变，这些工具仍然有用。</p>
+<p>下面按一次教学会话展开。表中的输入是语义摘要，省略了真实协议字段。为了让每个决定可以回查，我们给每次请求取了短编号。</p>
+<table>
+<thead>
+<tr>
+<th>请求</th>
+<th>想知道什么</th>
+<th>返回如何改变下一步</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>R1 · snap</td>
+<td>当前会话停在哪</td>
+<td>有搜索框，有两行乙，先不点</td>
+</tr>
+<tr>
+<td>R2 · find</td>
+<td>只用乙能命中谁</td>
+<td>返回的框落在输入区，放弃该策略</td>
+</tr>
+<tr>
+<td>R3 · find</td>
+<td>加入候选容器和副标题后呢</td>
+<td>目标框在南区一行，准备动作</td>
+</tr>
+<tr>
+<td>R4 · exec_step_with_observ</td>
+<td>探针实际做了什么</td>
+<td>比较前后页面，核对确认页地点</td>
+</tr>
+</tbody>
+</table>
+<p>现在拿走 R2。R3 的结果没有变化，但下一位维护者已经很难知道为什么不能删掉这一段区域限制。记录一次被否决的候选有时比再留一张成功截图更有用。这里的“有时”可以具体化。如果删掉这条记录会让一项保护措施看上去多余，就值得保留。</p>
+<h2 id="按任务找工具">按任务找工具</h2>
+<p>调试端共注册 18 个工具，按工作流阶段分成五组：</p>
+<p><strong>会话管理</strong>：列举设备与已占用会话（分空闲与已占用）、占用设备并写活跃会话（多设备并行调试必须先调）、查看活跃条目（自动剔除过期）、释放指定设备或清空全部。</p>
+<p><strong>截图与感知</strong>：截图并输出紧凑视图（控件树加 OCR 阅读顺序行）。截图后并行跑 OCR 与图标检测，合并输出文字与图标框。截图并输出控件元素列表（专注结构化定位，比紧凑视图快）。</p>
+<p><strong>定位与资产</strong>：在当前屏跑定位链验证策略是否命中，输出命中层级与坐标。从当前屏或历史截图裁剪局部图沉淀为图像模板。验证模板是否命中并输出分数与包围盒。</p>
+<p><strong>执行与观测</strong>：执行用例内指定探针函数，等页面静止后返回结构化观测（OCR 合并行、可交互节点、截图路径），失败时附带最后一步的前后证据。</p>
+<p><strong>知识与参考</strong>：取工作流摘要。取标准示例代码与严禁写法。查询页面知识图谱（支持路径规划、邻接、节点检索、规模统计）。一次聚合某页面的组件、坑点、资产、历史操作与出入跳转。检索历史用例中标注的操作片段。公共与私有方法双轨语义检索。生成用例骨架。</p>
+<p>批量分析端另有 9 个工具，数据主要直接从对象存储读取：列举批次、取批次详情（核心是失败用例列表）、取失败用例日志与截图元数据、读用例源码、取编排器主日志、按用例反查批次、一键聚合分析。</p>
+<h2 id="进程边界改变了什么">进程边界改变了什么</h2>
+<p>本地调试工具运行在独立进程里，宿主通过标准输入输出传递消息。服务器握着设备会话，模型只看到工具描述和返回内容。这样做便于给一次请求设置超时，也便于把请求、响应与同一个追踪标识关联起来。调试时先问“宿主有没有发出请求”，再问“工具收到什么”，最后问“手机发生了什么”。三份记录各自说明一段事实。</p>
+<p>这条边界也带来成本。返回一张图片比返回一个坐标要重，只给坐标又无法辨认遮挡。把大块索引或整棵控件树都传给模型，目标节点可能淹没在大量无关内容中。工具要根据调用目的裁剪观察，同时保留可以回查完整材料的办法。</p>
+<p>工程快照中工具是否打开还受配置影响。配置文件里保留一个名字，不保证对应注册代码仍然生效。遇到“昨天能调，今天模型怎么不用了”，先核对当前会话实际列举到的工具。模型选择错误、服务没有注册、参数不合法、设备离线，分别发生在不同位置。</p>
+<h2 id="归一化坐标">归一化坐标</h2>
+<p>调试工具返回的包围盒与中心点采用 <strong>0 到 1000 归一化坐标</strong>，原始像素坐标另行保留。</p>
+<p>举个例子，宽度 1080 的屏幕上横坐标 540 和宽度 1440 的屏幕上横坐标 720，都可表示成 500。归一化保留相对位置，无法保证两台设备采用同一布局。</p>
+<p>保留原始像素是必要的：归一化会掩盖真实的像素误差（比如元素只有 3 像素偏移），调试时需要原始值。</p>
+<h2 id="当请求超时手指可能已经落下">当请求超时，手指可能已经落下</h2>
+<p>读操作和写操作在此处分道扬镳。查不到路径，可以重新取一次。提交保存以后没收到响应，盲目重发可能让第二次点击落在新页面上。第一次提交也许成功了，只是回执丢了。</p>
+<p>一个教学设计是把工具结果分成三种。第一种明确没有发出动作，可以修正前提再试。第二种动作已有回执，但业务效果还要另查。第三种动作是否发生未知，先取一份新的屏幕观察，再决定是否允许重试。对于下单、支付等有实际后果的场景，应在隔离的测试环境和明确授权的范围内演练，遇到不确定状态就停下。</p>
+<h3 id="子任务会带走什么">子任务会带走什么</h3>
+<ul>
+<li><strong>同源索引推理子智能体</strong>：静态推理阶段由主 skill 调起做上下文隔离（同源索引快照达数百 KB），只产出预测 JSON，禁止写代码与连设备。</li>
+<li><strong>同源工程子智能体</strong>：写用例前的准备，从研发代码反推页面路径、组件跳转与可能的产物，允许读写文件与执行命令。</li>
+<li><strong>用例质检法官</strong>：设计上承担编码完成后的意图偏离检测与断言审计、以及通过后的知识沉淀清单两个角色。<strong>当前文件标注已停用</strong>，职责已内化到主 skill，文件保留为规范参考。</li>
+</ul>
+<p>这解释了一个文档阅读陷阱。目录里能找到一位“法官”，不代表每条脚本都经过了独立的第二个模型复审。检查质量时，先确认到底是谁拿到了原始需求、生成脚本和执行记录，以及审核意见有没有改变结果。</p>
+<h2 id="模型工具和工具内部检索谁选错了">模型、工具和工具内部检索，谁选错了</h2>
+<p>“Agent 选错了”这句话可以指向三个不同的决定。举个例子，目标是复用一个选中地点的方法，最后拿回来的却是一组页面描述。</p>
+<p>先看任务当前走的是哪份工作流。如果工作流仍然要求确认目标页，查页面可能完全合理。只有在它已经进入方法复用阶段时，我们才检查下一项。</p>
+<p>再看宿主发出的工具名称。若请求的是查询页面关系，把问题写成再清楚的“帮我查函数”，工具也可能只会从页面里搜索。此时应调整模型看到的工具说明、调用示例和当前任务描述。若发出的确实是方法检索请求，下一步再查检索参数和返回列表。</p>
+<p>第三种可能才是检索系统的问题。调用方只提供了“地址”，返回的前几项是格式化地址、清空地址、获取地址，都是包含该词的方法。此时补充“选中建议”“消歧”“返回候选标识”这样的动作和预期，比反复把原查询发给相同工具更有信息量。项目的公共方法检索有能力词表和业务分词词典，检查它们是否收录了常用别名，也比盲目更换模型直接。</p>
+<h3 id="一次把责任分清的替换实验">一次把责任分清的替换实验</h3>
+<p>保存同一份上下文，只把模型提出的请求换成工程师手写的正确请求。若同一工具仍返回无关结果，先看工具端的输入解析、索引和排序。若手写请求能得到所需方法，比较两份请求的差异。究竟是主语、动作、业务域，还是参数类型不同？</p>
+<p>换另一个方向，固定候选方法的完整返回，交给模型决定下一步。如果它仍把“返回首项”和“选择指定对象”当作等价，检索已经完成了自己的任务，下一步应该改进契约对比。这样分开测试，才能决定把时间花在工具描述、检索质量还是调用后的判断上。</p>
+<h2 id="回答太长和回答太短">回答太长和回答太短</h2>
+<p>一个工具把 200 条候选原样返回，会让人很容易错过最后一个满足条件的条目。只返回第一条，又会让调用者误以为答案唯一。可以考虑先返回命中总量、当前展示范围、截断标记和每条方法的区分字段。调用者需要失败分支时，再按候选标识展开详情。</p>
+<p>这些是接口设计建议。对返回格式错误、内容不完整和合法空结果应给出不同状态。尤其不要在截断了列表后声称“没有找到”。保留原始响应的追踪编号，同时在送入模型上下文之前处理不需要的账号与地点信息。这样，排查者能复核请求，模型也只接触当前决定需要的材料。</p>
+<h3 id="只给一条候选时的代价">只给一条候选时的代价</h3>
+<p>考虑两份长得很像的接口说明。一个方法返回“第一个可见地点”，另一个返回“与行政区匹配的唯一地点”。第一份使用次数多，第二份专门解决同名问题。如果排序只考虑历史调用次数，第一份很可能永远排在前面。单看头部结果，模型甚至没有机会比较两者。</p>
+<p>可以在工具的回归测试里加入一类刻意设置的长尾请求。它们要求特定约束，最常用的候选恰好不适用。分别记录正确方法有没有进入返回列表、它的约束有没有被摘要保留、拿到结果后模型有没有选对。这样，哪怕三次实验的最终脚本都失败了，团队仍能知道究竟该改哪一个环节。</p>
+<h2 id="把工具说明写给下一次选择">把工具说明写给下一次选择</h2>
+<p>试着给一个工具写两种描述。第一种只有“获取页面信息”。第二种写明“返回当前会话最新的可见文字与结构节点，供判断页面状态，不执行点击”。第二种多用了几个词，却能帮助调用者在想观察和想操作之间做选择。还可以加一句，结构为空时有哪些可能原因。把错误语义写进接口，比让模型从一串空列表自行推测稳妥。</p>
+<ol>
+<li>一个工具返回了点击成功，能否直接把 Then 标为满足？</li>
+<li>若把确认操作换成发送消息，发出请求后连接中断，先查什么？</li>
+</ol>
+<p><strong>自检。</strong> 点击回执仅覆盖动作的一部分，还要读目标页或业务状态。发送消息则先用可关联的标识检查发送记录、接收状态和是否允许重试。下一章回到最早的一类请求。模型决定查资料时，究竟能拿到什么？</p></article> <nav class="pager" aria-label="前后章节"> <a href="/Vigil-Mobile-GUI-Agent/astro/journey/"><small>← 第 3 章</small>从一句需求到第一次完整执行</a> <a class="next" href="/Vigil-Mobile-GUI-Agent/astro/knowledge/"><small>第 5 章 →</small>写代码之前，先查哪些知识？</a> </nav> </div> <aside class="panel" id="sections"> <div class="tools"><strong>本章目录</strong><div class="typeset"><button data-size="-1" aria-label="减小字号">A−</button><button data-size="1" aria-label="增大字号">A+</button></div></div> <nav aria-label="小节导航"><a href="#一次请求穿过哪些角色">一次请求穿过哪些角色</a><a href="#按任务找工具">按任务找工具</a><a href="#进程边界改变了什么">进程边界改变了什么</a><a href="#归一化坐标">归一化坐标</a><a href="#当请求超时手指可能已经落下">当请求超时，手指可能已经落下</a><a href="#模型工具和工具内部检索谁选错了">模型、工具和工具内部检索，谁选错了</a><a href="#回答太长和回答太短">回答太长和回答太短</a><a href="#把工具说明写给下一次选择">把工具说明写给下一次选择</a></nav> <a class="up" href="#main">↑　回到章首</a> </aside> </main> <dialog id="zoom"><button data-close aria-label="关闭大图"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" aria-hidden="true" class="close"><path d="M6 6l12 12M6 18 18 6"></path></svg></button><img alt=""></dialog>  <footer class="end wrap"><span>让 UI 测试 Agent 的结果可信 · v0.1</span><a href="#main">回到顶部 ↑</a></footer> <dialog id="finder" aria-labelledby="find-title"> <div class="dialog-head"><strong id="find-title">搜索全书</strong><button data-close aria-label="关闭"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" aria-hidden="true" class="close"><path d="M6 6l12 12M6 18 18 6"></path></svg></button></div> <input id="query" type="search" autocomplete="off" aria-label="检索章节和正文" placeholder="搜索章节和正文，例如「假通过」"> <div id="results" aria-live="polite"></div> </dialog> <script type="module" src="/Vigil-Mobile-GUI-Agent/astro/assets/Layout.astro_astro_type_script_index_0_lang.VjK47alD.js"></script> </body> </html>

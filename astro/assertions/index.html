@@ -1,0 +1,180 @@
+<!DOCTYPE html><html lang="zh-CN" data-base="/Vigil-Mobile-GUI-Agent/astro/"> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="删去动作检查，用一条结果正确的错误路径检验判定函数。"><link rel="canonical" href="https://dithob.github.io/Vigil-Mobile-GUI-Agent/astro/assertions/"><link rel="icon" type="image/svg+xml" href="/Vigil-Mobile-GUI-Agent/astro/mark.svg"><title>第 9 章 · 如何让漏掉关键动作的用例一定失败？ | 让 UI 测试 Agent 的结果可信</title><script>
+    try {
+      const theme=localStorage.getItem('uita-theme');
+      document.documentElement.dataset.theme=theme||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light');
+      document.documentElement.style.setProperty('--size',(Number(localStorage.getItem('uita-size'))||18)+'px');
+    } catch {}
+  </script><link rel="stylesheet" href="/Vigil-Mobile-GUI-Agent/astro/assets/Layout.C0iEAKBo.css"></head> <body> <a href="#main" class="skip">跳到正文</a> <header class="top"> <div class="bar wide"> <a class="brand" href="/Vigil-Mobile-GUI-Agent/astro/"><img width="34" height="34" src="/Vigil-Mobile-GUI-Agent/astro/mark.svg" alt="">UI Test Agent</a> <a class="header-toc" href="/Vigil-Mobile-GUI-Agent/astro/#contents">全书目录</a> <div class="controls"> <a class="repo" href="https://github.com/Dithob/Vigil-Mobile-GUI-Agent" aria-label="访问 GitHub 项目仓库" title="GitHub 项目仓库">GitHub ↗</a> <button id="search" aria-label="搜索全书"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" aria-hidden="true" class="search"><path d="M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0Zm-2 5 6 6"></path></svg><span>搜索全书</span><kbd>Ctrl K</kbd></button> <button id="marks" aria-label="我的书签" title="我的书签"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" aria-hidden="true" class="mark"><path d="M5 4q0-1 1-1h12q1 0 1 1v17l-7-5-7 5Z"></path></svg></button> <button id="theme" aria-label="切换深浅主题" title="切换深浅主题"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" aria-hidden="true" class="sun"><path d="M17 12a5 5 0 1 1-10 0 5 5 0 1 1 10 0ZM12 2v2m0 16v2M2 12h2m16 0h2M5 5l1 1m12 12 1 1M5 19l1-1M18 6l1-1"></path></svg><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" aria-hidden="true" class="moon"><path d="M21 13A9 9 0 1 1 11 3a7 7 0 0 0 10 10Z"></path></svg></button> </div> </div> <div id="progress"></div> </header>  <main class="reading wide" id="main" data-chapter="assertions" data-title="第 9 章　如何让漏掉关键动作的用例一定失败？"> <div class="mobile-tools"> <button data-panel="chapters"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" aria-hidden="true" class="book"><path d="M12 6Q8 3 2 5v14q6-2 10 1 4-3 10-1V5q-6-2-10 1v14"></path></svg>章节</button> <button data-panel="sections"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" aria-hidden="true" class="list"><path d="M7 6h14M7 12h14M7 18h14M3 6h.2M3 12h.2M3 18h.2"></path></svg>本章</button> <div class="typeset"><button data-size="-1" aria-label="减小字号">A−</button><button data-size="1" aria-label="增大字号">A+</button></div> </div> <button id="shade" aria-label="关闭目录" hidden></button> <aside class="panel" id="chapters"> <strong>全书目录</strong> <nav aria-label="章节导航"> <a href="/Vigil-Mobile-GUI-Agent/astro/preface/">序章 一条绿色用例留下的疑问</a> <h3>第一篇 · 先看一条用例怎样走完全程</h3> <a href="/Vigil-Mobile-GUI-Agent/astro/verdict/"><span>1</span>测试通过了，需求就满足了吗？</a><a href="/Vigil-Mobile-GUI-Agent/astro/architecture/"><span>2</span>八层架构里，生成一条用例会经过谁？</a><a href="/Vigil-Mobile-GUI-Agent/astro/journey/"><span>3</span>从一句需求到第一次完整执行</a><h3>第二篇 · Agent 如何决定下一步</h3> <a href="/Vigil-Mobile-GUI-Agent/astro/tools/"><span>4</span>谁在调工具，工具把什么还给模型？</a><a href="/Vigil-Mobile-GUI-Agent/astro/knowledge/"><span>5</span>写代码之前，先查哪些知识？</a><a href="/Vigil-Mobile-GUI-Agent/astro/constraints/"><span>6</span>当模型选错入口，谁能让它停下？</a><h3>第三篇 · 真机上的证据从哪里来</h3> <a href="/Vigil-Mobile-GUI-Agent/astro/perception/"><span>7</span>截图上有按钮，控件树里为什么没有？</a><a href="/Vigil-Mobile-GUI-Agent/astro/locator/"><span>8</span>两个「经济」，到底点了哪一个？</a><a href="/Vigil-Mobile-GUI-Agent/astro/assertions/" aria-current="page"><span>9</span>如何让漏掉关键动作的用例一定失败？</a><h3>第四篇 · 同一份脚本进入批量回归</h3> <a href="/Vigil-Mobile-GUI-Agent/astro/scheduling/"><span>10</span>一条脚本怎样被分到合适的设备？</a><a href="/Vigil-Mobile-GUI-Agent/astro/reports/"><span>11</span>报表中的这一条结果，来自哪次运行？</a><a href="/Vigil-Mobile-GUI-Agent/astro/triage/"><span>12</span>执行失败，先修脚本还是先找原因？</a><h3>第五篇 · 怎么判断系统真的变好了</h3> <a href="/Vigil-Mobile-GUI-Agent/astro/reuse/"><span>13</span>什么时候值得把一次修复变成公共方法？</a><a href="/Vigil-Mobile-GUI-Agent/astro/evaluation/"><span>14</span>怎样测量 Agent 的收益与误判？</a><a href="/Vigil-Mobile-GUI-Agent/astro/transfer/"><span>15</span>换一款 App，会保留哪些设计？</a> <a href="/Vigil-Mobile-GUI-Agent/astro/appendix/">附录 读图、查数与复盘</a> </nav> </aside> <div class="paper"> <div class="chapter-header"> <span>第 9 章 · 12 分钟</span> <button id="save" aria-pressed="false"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" aria-hidden="true" class="mark"><path d="M5 4q0-1 1-1h12q1 0 1 1v17l-7-5-7 5Z"></path></svg><span>添加书签</span></button> </div> <article><h1 id="如何让漏掉关键动作的用例一定失败">如何让漏掉关键动作的用例一定失败？</h1>
+<p>把用例最后的结果改成一个问题。假如删掉“点选候选”这行代码，测试还会通过吗？</p>
+<p>答案比一张绿色报告更有用。回答它之前，先把这条用例交给两名互不通信的同事。一人按需求操作，另一人只看测试脚本。请他们分别画一个方框，圈出自己认为“修改成功”时应该读的那行字。如果一个人圈住公司地址字段，另一个人圈住整个屏幕，问题已经暴露了一半。</p>
+<h2 id="屏幕上有这行字能证明什么">屏幕上有这行字，能证明什么？</h2>
+<p><strong>个人复盘。</strong> 我排查的那条用例在第二步点了搜索按钮，轨迹里却缺少选中搜索结果的动作。预期名称和搜索建议的主名没有对上，选取目标的逻辑没拿到有效候选。验证步骤仍然接受了页面上的文字。复盘把这个误判指向了搜索框。原记录对输入和匹配表达式的转述不足以重现当时的逐字匹配，下面把数据换成甲、乙，只重建判断过程。</p>
+<p>设原地址是甲，要改成乙。输入乙，停在建议页。搜索框、联想建议和历史记录里都可能出现乙。下面的教学伪代码会在这三个地方中的任意一处给出肯定判断。</p>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="python"><code><span class="line"><span style="color:#F97583">assert</span><span style="color:#E1E4E8"> screen.contains_text(</span><span style="color:#9ECBFF">"乙"</span><span style="color:#E1E4E8">)</span></span></code></pre>
+<p>如果把这行提前，移到输入之后、点击之前，它已经可以通过。这个小实验只改变了检查发生的时间。它揭示出断言所依赖的信息在关键动作发生前就已存在。<strong>只要输入本身足以满足预期，后面被测的动作就可以全部失效。</strong></p>
+<p>第一次收紧，可以要求页面回到地址列表。这样能挡住停在建议页的路径。可如果点击返回而没有保存，列表同样出现了。第二次收紧，把查找范围限制在列表里的“公司”一行。这能防止读到“家”的值。如果公司原本就在乙，直接退出也能通过。第三次收紧，运行前要能证明旧值为甲，同时记录选中了哪个候选。</p>
+<p>最后还要问产品一个问题。保存后立即可见，和重新进入后仍可见，哪个才算完成？本章练习约定后者。要声称跨设备同步，还得换一台设备去读取。一次本地重进能支持的结论到此为止。</p>
+<h2 id="把路径和结果放进同一次判断">把路径和结果放进同一次判断</h2>
+<p>这段 Python 可以独立运行。教学输入来自第一章的三次虚构运行，另外加入起点错误和事件缺失两种情况。假设执行器能区分“确认没点”和“没有采集到记录”，无法区分时传入 None。</p>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="python"><code><span class="line"><span style="color:#F97583">def</span><span style="color:#B392F0"> judge</span><span style="color:#E1E4E8">(before, selected, after):</span></span>
+<span class="line"><span style="color:#F97583">    if</span><span style="color:#E1E4E8"> before </span><span style="color:#F97583">!=</span><span style="color:#9ECBFF"> "甲"</span><span style="color:#E1E4E8">:</span></span>
+<span class="line"><span style="color:#F97583">        return</span><span style="color:#9ECBFF"> "前置不满足"</span></span>
+<span class="line"><span style="color:#F97583">    if</span><span style="color:#E1E4E8"> selected </span><span style="color:#F97583">is</span><span style="color:#79B8FF"> False</span><span style="color:#E1E4E8">:</span></span>
+<span class="line"><span style="color:#F97583">        return</span><span style="color:#9ECBFF"> "指定动作缺失"</span></span>
+<span class="line"><span style="color:#F97583">    if</span><span style="color:#E1E4E8"> after </span><span style="color:#F97583">is</span><span style="color:#F97583"> not</span><span style="color:#79B8FF"> None</span><span style="color:#F97583"> and</span><span style="color:#E1E4E8"> after </span><span style="color:#F97583">!=</span><span style="color:#9ECBFF"> "乙"</span><span style="color:#E1E4E8">:</span></span>
+<span class="line"><span style="color:#F97583">        return</span><span style="color:#9ECBFF"> "最终字段错误"</span></span>
+<span class="line"><span style="color:#F97583">    if</span><span style="color:#E1E4E8"> selected </span><span style="color:#F97583">is</span><span style="color:#79B8FF"> None</span><span style="color:#F97583"> or</span><span style="color:#E1E4E8"> after </span><span style="color:#F97583">is</span><span style="color:#79B8FF"> None</span><span style="color:#E1E4E8">:</span></span>
+<span class="line"><span style="color:#F97583">        return</span><span style="color:#9ECBFF"> "证据不足"</span></span>
+<span class="line"><span style="color:#F97583">    if</span><span style="color:#E1E4E8"> selected </span><span style="color:#F97583">is</span><span style="color:#79B8FF"> True</span><span style="color:#E1E4E8">:</span></span>
+<span class="line"><span style="color:#F97583">        return</span><span style="color:#9ECBFF"> "通过"</span></span>
+<span class="line"><span style="color:#F97583">    raise</span><span style="color:#79B8FF"> ValueError</span><span style="color:#E1E4E8">(</span><span style="color:#9ECBFF">"未知动作状态"</span><span style="color:#E1E4E8">)</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#F97583">assert</span><span style="color:#E1E4E8"> judge(</span><span style="color:#9ECBFF">"甲"</span><span style="color:#E1E4E8">, </span><span style="color:#79B8FF">True</span><span style="color:#E1E4E8">, </span><span style="color:#9ECBFF">"乙"</span><span style="color:#E1E4E8">) </span><span style="color:#F97583">==</span><span style="color:#9ECBFF"> "通过"</span></span>
+<span class="line"><span style="color:#F97583">assert</span><span style="color:#E1E4E8"> judge(</span><span style="color:#9ECBFF">"甲"</span><span style="color:#E1E4E8">, </span><span style="color:#79B8FF">False</span><span style="color:#E1E4E8">, </span><span style="color:#9ECBFF">"甲"</span><span style="color:#E1E4E8">) </span><span style="color:#F97583">==</span><span style="color:#9ECBFF"> "指定动作缺失"</span></span>
+<span class="line"><span style="color:#F97583">assert</span><span style="color:#E1E4E8"> judge(</span><span style="color:#9ECBFF">"甲"</span><span style="color:#E1E4E8">, </span><span style="color:#79B8FF">True</span><span style="color:#E1E4E8">, </span><span style="color:#9ECBFF">"甲"</span><span style="color:#E1E4E8">) </span><span style="color:#F97583">==</span><span style="color:#9ECBFF"> "最终字段错误"</span></span>
+<span class="line"><span style="color:#F97583">assert</span><span style="color:#E1E4E8"> judge(</span><span style="color:#9ECBFF">"乙"</span><span style="color:#E1E4E8">, </span><span style="color:#79B8FF">True</span><span style="color:#E1E4E8">, </span><span style="color:#9ECBFF">"乙"</span><span style="color:#E1E4E8">) </span><span style="color:#F97583">==</span><span style="color:#9ECBFF"> "前置不满足"</span></span>
+<span class="line"><span style="color:#F97583">assert</span><span style="color:#E1E4E8"> judge(</span><span style="color:#9ECBFF">"甲"</span><span style="color:#E1E4E8">, </span><span style="color:#79B8FF">None</span><span style="color:#E1E4E8">, </span><span style="color:#9ECBFF">"乙"</span><span style="color:#E1E4E8">) </span><span style="color:#F97583">==</span><span style="color:#9ECBFF"> "证据不足"</span></span></code></pre>
+<p>这里的 selected 表示选中了<strong>指定的乙</strong>。实际页面常有两条同名候选。可以用区域、副标题或经确认的地点标识做区分。只记录点击坐标会把“发送点击”和“选中目标”混到一起。前者可以从驱动日志读到，后者通常还要看到输入返回值、确认页摘要或选中标记。</p>
+<p>这个判断器按顺序输出首个可确定的问题。若路径记录缺失但能确定最终字段错误，它仍会拒绝通过。排查系统应同时保留两处异常，避免首个报错掩盖其他线索。把它写成短函数，是为了让假设可以逐条讨论。</p>
+<h2 id="什么算一步">什么算一步</h2>
+<p><strong>步骤 = 一次原子操作</strong>。点击、双击、长按、缩放、滑动、输入、按键、打开 schema、启动与重启应用，每一个都在证据里开一条步骤记录，成功或失败分别收尾，并记耗时与错误信息。</p>
+<p>原子性的意义在排查时才显现：如果一次”操作”里包含多次点击（比如某些框架的复合手势），失败时你不知道是第几次点击出了问题。把步骤切成原子操作，追踪里的每一行就对应一个可复现的动作。</p>
+<p>与步骤并列的两个语义是：</p>
+<p><strong>采集</strong>记录这一步能看到的屏幕。可以指定是否跳过控件树、等待画面稳定的时长和读取控件树的超时时间。</p>
+<p><strong>等待</strong>有两条接口：纯图像稳定（缩略图差分、连续帧计数、可选白屏检测与局部变化容忍），以及叠加定位条件的稳定等待（在图像稳定之上再等某个元素出现或某元素获得焦点）。后者返回最后一次屏幕与命中的元素，可以直接接着断言。</p>
+<h2 id="什么算通过">什么算通过</h2>
+<p>断言分硬软两种：</p>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="python"><code><span class="line"><span style="color:#6A737D"># 伪代码 — 展示断言必须携带的证据三件套</span></span>
+<span class="line"><span style="color:#E1E4E8">ctx.expect(</span></span>
+<span class="line"><span style="color:#E1E4E8">    price_element </span><span style="color:#F97583">is</span><span style="color:#F97583"> not</span><span style="color:#79B8FF"> None</span><span style="color:#E1E4E8">,</span></span>
+<span class="line"><span style="color:#9ECBFF">    "Then 2 失败: 未找到价格卡片"</span><span style="color:#E1E4E8">,</span></span>
+<span class="line"><span style="color:#FFAB70">    screen</span><span style="color:#F97583">=</span><span style="color:#E1E4E8">screen,      </span><span style="color:#6A737D"># 当时的屏幕</span></span>
+<span class="line"><span style="color:#FFAB70">    element</span><span style="color:#F97583">=</span><span style="color:#E1E4E8">price_element,  </span><span style="color:#6A737D"># 命中的元素（可为 None）</span></span>
+<span class="line"><span style="color:#FFAB70">    label</span><span style="color:#F97583">=</span><span style="color:#9ECBFF">"价格卡片"</span><span style="color:#E1E4E8">,</span></span>
+<span class="line"><span style="color:#E1E4E8">)</span></span></code></pre>
+<p><strong>硬断言</strong>失败时，先把当前屏幕连同元素框标注落盘为失败截图，再抛异常。成功且传了屏幕时落盘校验截图。</p>
+<p><strong>软断言</strong>不成立时只记警告并落盘跳过截图，返回 False 让流程继续。它用于”这个元素通常会在，但不在也不算失败”的场景（比如某些个性化卡片）。</p>
+<p>项目规范要求给断言附上屏幕、元素、标签三类信息，静态检查会检查相应参数。这条规则的动机很直接——<strong>失败时尽量让审阅者看到当时的屏幕</strong>。收到”断言失败”但看不到当时屏幕，第一反应只能是重跑。</p>
+<p>另有三个便捷断言：文本存在、文本不存在、页面是否变化。前两个默认复用最近一次屏幕，但<strong>复用有前提</strong>：需要查控件树时缓存必须带控件树，否则跳过查询直接判失败，避免”因为没 dump 所以没找到”被误判成”确实没有这个文本”。这是一个很细但很关键的防御。页面变化断言固定先等待 0.5 秒再比较指纹。</p>
+<h2 id="留下了什么">留下了什么</h2>
+<p>证据包是执行结束后的产物集合，通过后台线程异步落盘：</p>
+<table>
+<thead>
+<tr>
+<th>产物</th>
+<th>内容</th>
+<th>用途</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>截图</td>
+<td>每步与断言时的屏幕，带元素框标注</td>
+<td>肉眼定位失败现场</td>
+</tr>
+<tr>
+<td>控件树</td>
+<td>每步的结构快照</td>
+<td>复查定位策略</td>
+</tr>
+<tr>
+<td>清单</td>
+<td>元信息、环境快照、状态、耗时、逐步记录、定位层级分布</td>
+<td>聚合分析</td>
+</tr>
+<tr>
+<td>追踪</td>
+<td>每次定位的来源、层级、坐标、置信度、调用行号</td>
+<td>归因</td>
+</tr>
+<tr>
+<td>策略汇总</td>
+<td>JSON 与 TXT 两种形态</td>
+<td>人读与机读</td>
+</tr>
+</tbody>
+</table>
+<p>收尾时先等写入队列排空，再写清单与追踪，并保存自适应缓存。图片在写入前按存储配置压缩。</p>
+<p>这套产物解决的是第一章提出的根问题：<strong>产出过程不可验证</strong>。有了证据包，可以先离线复核动作与断言，再决定是否需要重跑。</p>
+<p>健康档案是另一个产物：按最近 5 次执行结果推断未测、稳定、活跃、不稳定四种状态，历史最多保留 200 条，并累计 L5 兜底定位的命中次数。这一指标可以帮助挑出过度依赖坐标的脚本，供人工复核。</p>
+<h2 id="缺一帧时先别猜是哪一端错了">缺一帧时，先别猜是哪一端错了</h2>
+<p>给每份记录补上三个坐标。它属于哪一次运行，位于哪一步，采集发生在动作前还是动作后？假设点选前截图是第 17 帧，动作回执已经到达，断言却复用了第 17 帧。这时你能解释一个很奇怪的现象。操作确实成功了，断言也确实读到了旧值。两个事实可以同时成立。</p>
+<p>教学推演里，可以给每次影响界面的动作分配递增序号。采集带上它观察到的最后一个动作序号，使用缓存前检查序号。序号落后就重采。即使相等，异步保存也可能尚未结束，仍要等待业务完成条件。序号解决缓存过期，业务信号解决操作尚未生效，两件事缺一不可。</p>
+<p>有人会提出一个更省事的办法，多等两秒。拿一条慢网样本就能看出代价。两秒内刚好完成时，测试似乎变稳定了。两秒后才完成时，结果仍然错。对正常样本，每次都白等。更合理的等待条件可以是目标页已恢复、保存进度已结束且目标字段可读。等到超时则把最后一次有效观察和等待条件一起写入记录。</p>
+<h2 id="一次相反方向的错误">一次相反方向的错误</h2>
+<p>另一次排查里，驾车用例报告在限时内找不到小结页锚点。个人记录显示，等待函数已经返回命中对象，断言处直接使用了对象的真假值。调整时我改为显式判断返回结果是否为 None，也补了启动前的状态清理。这次修复后有五次通过记录。两个改动同时发生，不能从这五次执行中拆出各自的贡献。</p>
+<p>下面的教学对象复现其中一种可能的语义差异。真实等待对象的内部实现不从这段示例推断。</p>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="python"><code><span class="line"><span style="color:#F97583">class</span><span style="color:#B392F0"> Hit</span><span style="color:#E1E4E8">:</span></span>
+<span class="line"><span style="color:#F97583">    def</span><span style="color:#79B8FF"> __bool__</span><span style="color:#E1E4E8">(self):</span></span>
+<span class="line"><span style="color:#F97583">        return</span><span style="color:#79B8FF"> False</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#E1E4E8">hit </span><span style="color:#F97583">=</span><span style="color:#E1E4E8"> Hit()</span></span>
+<span class="line"><span style="color:#F97583">assert</span><span style="color:#E1E4E8"> hit </span><span style="color:#F97583">is</span><span style="color:#F97583"> not</span><span style="color:#79B8FF"> None</span></span>
+<span class="line"><span style="color:#F97583">assert</span><span style="color:#F97583"> not</span><span style="color:#79B8FF"> bool</span><span style="color:#E1E4E8">(hit)</span></span></code></pre>
+<p>在调用端写判断之前，应先问接口作者，没命中时返回 None、空集合，还是带状态码的结果对象？如果接口总是返回对象，用 is not None 反而会永远通过。修改判断表达式时，至少拿一个确定命中和一个确定未命中的样本跑一遍。</p>
+<h2 id="反过来检查修复">反过来检查修复</h2>
+<p>回到公司地址。我对齐了搜索词与候选主名，把未回到目标页的路径改成明确失败，并检查轨迹里是否有选择结果的步骤。记录中修后完整运行一次通过，耗时 71.4 秒。这是一次验证。要对“漏选一定会被发现”作更强的承诺，还需要主动制造漏选，并观察这条路径在哪个断言停下。</p>
+<p>我会先保留按原样运行的成功对照，再各做一次删除点选、保留点选但丢弃保存、把目标字段替换成同屏另一行。每次只动一个条件。若删除点选后测试因函数名写错而异常退出，虽然结果红了，目标断言仍然没有经受检验。验收修复时连失败的位置与理由也要检查。</p>
+<p>这给第一个问题加上了适用条件。在前置正确、事件采集可靠、每条出口都经过校验的范围内，漏选不能被放行。超出这个范围，报告应保留不确定性。</p>
+<h2 id="反例也需要一次验收">反例也需要一次验收</h2>
+<p>假设有人提交了一次很小的重构。他认为只要起点是甲，重进后读到乙，就已经证明脚本做过选择。于是他把判定简化成只看起点和终点。你立刻拿出第一章的三条路径做回归，却发现三条的通过与否全都符合预期。</p>
+<p>先别看下面的表。试着在纸上写出他删掉的那个判断，用一句话描述什么样的输入会让两版程序给出不同结论。只有做到这一步，才能判断已有样本有没有机会抓到这次改动。</p>
+<table>
+<thead>
+<tr>
+<th>路径</th>
+<th>点过指定候选</th>
+<th>重进读数</th>
+<th>只核对起点和终点</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A</td>
+<td>是</td>
+<td>乙</td>
+<td>通过</td>
+</tr>
+<tr>
+<td>B</td>
+<td>否</td>
+<td>甲</td>
+<td>拒绝</td>
+</tr>
+<tr>
+<td>C</td>
+<td>是</td>
+<td>甲</td>
+<td>拒绝</td>
+</tr>
+<tr>
+<td>D</td>
+<td>否</td>
+<td>乙</td>
+<td>通过</td>
+</tr>
+<tr>
+<td>E</td>
+<td>是</td>
+<td>未采到</td>
+<td>无法确认</td>
+</tr>
+</tbody>
+</table>
+<p>五次的起点都是甲。B 有两处异常，漏了选择，结果也错了。删除动作检查后，结果检查仍然会拦住它。原来的回归只比较通过与否，恰好看不到拒绝原因已经变了。若原来就要求 B 返回“指定动作缺失”，差异会更早暴露出来。</p>
+<p>D 把两个条件分开。可以在离线记录里明确写下，第一台手机只输入搜索词，随后另一台登录同一教学账号的手机把地址改成了乙。第一台重进后确实能读到乙。要求验证的是指定手机上从搜索候选发起的修改，第二台替它完成了结果，无法替它补上动作。这个干扰来自我们特意安排的实验，不是对历史故障原因的猜测。</p>
+<p>E 检查另一种退化。设采集器没能读到最终字段，开发者为减少偶发失败，把读不到时的默认值改成了期望值。A 到 D 会原样通过各自的回归检查。只有传一次明确的缺失值，才能看到本来该提示“证据不足”的地方出现了绿灯。</p>
+<h3 id="每次只削弱一处判断">每次只削弱一处判断</h3>
+<p>这种主动改坏一小处、再检查测试能否发现变化的办法叫变异测试。这里把它用在判定函数上。动手时保留一份原函数，每次复制一份做单项修改，跑完就丢弃副本。若一次删掉两个判断，无法知道哪个样本保护了哪条规则。</p>
+<p>给本章开头的函数再补两条检查。它们依赖前面定义的 judge，可以放在那段代码末尾一起运行。</p>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="python"><code><span class="line"><span style="color:#F97583">assert</span><span style="color:#E1E4E8"> judge(</span><span style="color:#9ECBFF">"甲"</span><span style="color:#E1E4E8">, </span><span style="color:#79B8FF">False</span><span style="color:#E1E4E8">, </span><span style="color:#9ECBFF">"乙"</span><span style="color:#E1E4E8">) </span><span style="color:#F97583">==</span><span style="color:#9ECBFF"> "指定动作缺失"</span></span>
+<span class="line"><span style="color:#F97583">assert</span><span style="color:#E1E4E8"> judge(</span><span style="color:#9ECBFF">"甲"</span><span style="color:#E1E4E8">, </span><span style="color:#79B8FF">True</span><span style="color:#E1E4E8">, </span><span style="color:#79B8FF">None</span><span style="color:#E1E4E8">) </span><span style="color:#F97583">==</span><span style="color:#9ECBFF"> "证据不足"</span></span></code></pre>
+<p>如果手里只有“没有找到点击日志”，还不能直接拿它充当 D。把它填成 False，会悄悄假设日志从未丢过事件。要么在教学执行器里主动跳过点击，要么另取一份能证明未选择的完整轨迹。条件不够就填 None，保留未知。</p>
+<p>最后把这张表交给修复者，问他愿意在哪一行宣布测试失败，在哪一行宣布需要补采。两者都不能计入通过，却会把工单交给不同的人。能区分这两个去向，才说明我们的反例也经过了一次像样的验收。</p>
+<h2 id="留给读者">留给读者</h2>
+<ol>
+<li>点选事件缺失，但地址已经变成乙。哪些信息能帮助你判断是动作没做，还是记录丢失？</li>
+<li>把上述判断迁移到“取消收藏”。列表里再也找不到这一项，够了吗？</li>
+</ol>
+<p><strong>自检。</strong> 先看采集器是否完整、事件是否关联同一次尝试、界面是否有独立选中信号。取消收藏前需要确认目标原本已收藏，操作后核对同一对象。空列表可能来自网络失败，列表还可能存在筛选或分页。可以回到详情页检查收藏状态，并保留一项未操作的对照数据。</p>
+<p>当单条用例开始给出可复查的结论，接下来的风险来自它旁边的用例。下一章把两条都要修改地址的脚本交给两台设备，看看它们是否真的可以并行。</p></article> <nav class="pager" aria-label="前后章节"> <a href="/Vigil-Mobile-GUI-Agent/astro/locator/"><small>← 第 8 章</small>两个「经济」，到底点了哪一个？</a> <a class="next" href="/Vigil-Mobile-GUI-Agent/astro/scheduling/"><small>第 10 章 →</small>一条脚本怎样被分到合适的设备？</a> </nav> </div> <aside class="panel" id="sections"> <div class="tools"><strong>本章目录</strong><div class="typeset"><button data-size="-1" aria-label="减小字号">A−</button><button data-size="1" aria-label="增大字号">A+</button></div></div> <nav aria-label="小节导航"><a href="#屏幕上有这行字能证明什么">屏幕上有这行字，能证明什么？</a><a href="#把路径和结果放进同一次判断">把路径和结果放进同一次判断</a><a href="#什么算一步">什么算一步</a><a href="#什么算通过">什么算通过</a><a href="#留下了什么">留下了什么</a><a href="#缺一帧时先别猜是哪一端错了">缺一帧时，先别猜是哪一端错了</a><a href="#一次相反方向的错误">一次相反方向的错误</a><a href="#反过来检查修复">反过来检查修复</a><a href="#反例也需要一次验收">反例也需要一次验收</a><a href="#留给读者">留给读者</a></nav> <a class="up" href="#main">↑　回到章首</a> </aside> </main> <dialog id="zoom"><button data-close aria-label="关闭大图"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" aria-hidden="true" class="close"><path d="M6 6l12 12M6 18 18 6"></path></svg></button><img alt=""></dialog>  <footer class="end wrap"><span>让 UI 测试 Agent 的结果可信 · v0.1</span><a href="#main">回到顶部 ↑</a></footer> <dialog id="finder" aria-labelledby="find-title"> <div class="dialog-head"><strong id="find-title">搜索全书</strong><button data-close aria-label="关闭"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" aria-hidden="true" class="close"><path d="M6 6l12 12M6 18 18 6"></path></svg></button></div> <input id="query" type="search" autocomplete="off" aria-label="检索章节和正文" placeholder="搜索章节和正文，例如「假通过」"> <div id="results" aria-live="polite"></div> </dialog> <script type="module" src="/Vigil-Mobile-GUI-Agent/astro/assets/Layout.astro_astro_type_script_index_0_lang.VjK47alD.js"></script> </body> </html>
